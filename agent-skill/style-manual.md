@@ -30,7 +30,7 @@ A theme is six values: `bg` page, `card` card and tag fill, `ink` page text and 
 
 Nine themes ship in the template: five dark and four light. Dark: `github`, `harbor`, `solarized`, `oledblack`, `ayu`. Light: `vercel`, `tokyonight`, `cursor`, `orng`. Light opens on `vercel`, dark on `github`.
 
-Four mark pairs keep a small shortfall under deuteranopia and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1 and orng checked label 4.00:1. The focus card still reads by 2 px width, the line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.
+Five mark pairs keep a small shortfall under colour-vision simulation and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.
 
 - The agent does not pick, mix or author colors. The theme script in `template.html` writes the six values as CSS custom properties.
 - A diagram carries no colors of its own: no class on a section, no per-section token block, no inline `fill` or `stroke` with a color value.
@@ -126,7 +126,7 @@ Solid arrows connect consecutive main cards. The caption states the condition, p
 | `dash` | dashed, 5 bar with a 4 gap, 1.2, `--muted` | side channel or alternate branch |
 | `loop` | dotted, round 1.6, 6 apart, `--muted` | return edge |
 
-Line and arrowhead are separate objects; the marker path carries the color. Pair `arrow` and `dash` with the muted marker, `arrow-a` with the accent marker. Marker ids are unique per page, prefixed by section (`vidHead`, `sumHead`).
+Line and arrowhead are separate objects; the marker path carries the color. Pair `arrow` and `dash` with the muted marker, `arrow-a` with the accent marker. Marker ids are unique per page, prefixed by section (`vidHead`, `sumHead`). The examples in sections 7 and 10 use `flowHead` and `flowHeadA`; a second diagram on the page renames both with its own prefix.
 
 Marker definition, once per color per diagram:
 
@@ -192,7 +192,7 @@ Two arrows leave the parent bottom at the card centres, 411 and 659, and enter t
 
 - The single column stays the default. A split needs a decision with two named outcomes, and the decision card is the focus.
 - Both children leave the same row and are normal cards with a title and up to two description lines.
-- Both take 28 characters, the 186 px width of a 220 side card, with text at 318 and 566.
+- Both take 28 characters, the 186 px width of a 222 split card, with text at 318 and 566.
 - Captions sit at 425 and 673 and take 18 characters, so each stays inside x=790.
 - The inner edges at 522 and 548 carry no connector. A loop attaches at the outer edge, x=300 or x=770, at a free mark.
 - A side box may sit on a split row, one per side: the left box feeds the left card, the right box the right card.

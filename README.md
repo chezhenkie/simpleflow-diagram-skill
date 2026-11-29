@@ -27,6 +27,10 @@ Nine themes ship with the template.
 - Dark: github, harbor, solarized, oledblack, ayu.
 - Light: vercel, tokyonight, cursor, orng.
 
+### Shared theme names with the foton md html converter
+
+The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) uses the same nine theme names as this template, although it is a separate program. The six values behind each name are tuned separately for the two page types, so a name can resolve to a slightly different palette in each tool; the divergence is deliberate, because a diagram card and a page of running text carry contrast differently, and the two tables must never be copied into each other or aligned value by value. The toolbar is the compatibility layer: a page from either tool reads the mode and both theme names from the link and resolves them through its own table, so the mode and both picks are kept while each palette stays as tuned. The harbor card fill is the one value kept identical across both. An index can list simpleflow diagrams and converted markdown pages together, and the pick follows the reader from the index into a subpage and back.
+
 ## Sample page
 
 Light, dark and print-friendly theming:
@@ -113,7 +117,7 @@ Example request: `Draw the request path as a flow diagram in the house style.`
 | `agent-skill/demo.html` | Filled reference page: card payment flow with a side channel, a split and a return |
 | `agent-skill/style-manual.md` | Theme rules, grid, type scale, card anatomy, connectors, validation |
 | `testing-tools/` | Static checks, page validator and toolbar test |
-| `docs/` | GitHub Pages index, demo copy and screenshots |
+| `docs/` | GitHub Pages index, demo copy, converted documents and screenshots |
 | `CHANGELOG.md` | Version history |
 
 ## Check

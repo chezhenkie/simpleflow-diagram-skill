@@ -346,7 +346,7 @@ footer          empty, draws the closing rule; text is optional</code></pre>
 <div class="rule"></div>
 <p>A theme is six values: <code>bg</code> page, <code>card</code> card and tag fill, <code>ink</code> page text and card titles, <code>muted</code> descriptions, captions, connectors, footer and toolbar ink, <code>line</code> card and tag borders and toolbar lines, <code>accent</code> pill outline, focus border and action arrow.</p>
 <p>Nine themes ship in the template: five dark and four light. Dark: <code>github</code>, <code>harbor</code>, <code>solarized</code>, <code>oledblack</code>, <code>ayu</code>. Light: <code>vercel</code>, <code>tokyonight</code>, <code>cursor</code>, <code>orng</code>. Light opens on <code>vercel</code>, dark on <code>github</code>.</p>
-<p>Four mark pairs keep a small shortfall under deuteranopia and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1 and orng checked label 4.00:1. The focus card still reads by 2 px width, the line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.</p>
+<p>Five mark pairs keep a small shortfall under colour-vision simulation and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.</p>
 <ul>
 <li>The agent does not pick, mix or author colors. The theme script in <code>template.html</code> writes the six values as CSS custom properties.</li>
 <li>A diagram carries no colors of its own: no class on a section, no per-section token block, no inline <code>fill</code> or <code>stroke</code> with a color value.</li>
@@ -421,7 +421,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <tr><td><code>dash</code></td><td>dashed, 5 bar with a 4 gap, 1.2, <code>--muted</code></td><td>side channel or alternate branch</td></tr>
 <tr><td><code>loop</code></td><td>dotted, round 1.6, 6 apart, <code>--muted</code></td><td>return edge</td></tr>
 </tbody></table>
-<p>Line and arrowhead are separate objects; the marker path carries the color. Pair <code>arrow</code> and <code>dash</code> with the muted marker, <code>arrow-a</code> with the accent marker. Marker ids are unique per page, prefixed by section (<code>vidHead</code>, <code>sumHead</code>).</p>
+<p>Line and arrowhead are separate objects; the marker path carries the color. Pair <code>arrow</code> and <code>dash</code> with the muted marker, <code>arrow-a</code> with the accent marker. Marker ids are unique per page, prefixed by section (<code>vidHead</code>, <code>sumHead</code>). The examples in sections 7 and 10 use <code>flowHead</code> and <code>flowHeadA</code>; a second diagram on the page renames both with its own prefix.</p>
 <p>Marker definition, once per color per diagram:</p>
 <pre><code class="language-html">&lt;defs&gt;
   &lt;marker id=&quot;flowHead&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;9&quot; refY=&quot;5&quot;
@@ -469,7 +469,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <ul>
 <li>The single column stays the default. A split needs a decision with two named outcomes, and the decision card is the focus.</li>
 <li>Both children leave the same row and are normal cards with a title and up to two description lines.</li>
-<li>Both take 28 characters, the 186 px width of a 220 side card, with text at 318 and 566.</li>
+<li>Both take 28 characters, the 186 px width of a 222 split card, with text at 318 and 566.</li>
 <li>Captions sit at 425 and 673 and take 18 characters, so each stays inside x=790.</li>
 <li>The inner edges at 522 and 548 carry no connector. A loop attaches at the outer edge, x=300 or x=770, at a free mark.</li>
 <li>A side box may sit on a split row, one per side: the left box feeds the left card, the right box the right card.</li>

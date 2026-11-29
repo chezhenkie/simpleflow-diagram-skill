@@ -9,7 +9,7 @@ A diagram page is one HTML file and runs in a browser with no server, network or
 - An HTTP host must pass the query string to the page, because every local link carries the mode and both theme names. A host that drops or rewrites the query opens each page on the OS mode and the default picks.
 - A UI sans-serif font. The page asks for Segoe UI, then system-ui, then -apple-system, then the browser default; Segoe UI is not required.
 - A viewport of any width. The diagram scales with the column, and below 680 px the toolbar wraps to two rows. No minimum resolution.
-- No storage. The page writes no cookies or localStorage; mode, theme and slider state live in the URL and page memory.
+- No storage. The page writes no cookies or localStorage; the mode and both theme names live in the URL, and the slider positions and print state live in page memory.
 - An embedded page needs an HTML host that can frame it, with the diagram in the host's folder or below, because a `file://` page frames only its own tree. The iframe height is set from the viewBox.
 
 ## Print
