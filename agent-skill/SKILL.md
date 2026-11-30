@@ -32,17 +32,14 @@ The full contract lives in [style-manual.md](style-manual.md). [demo.html](demo.
 
 The page copy follows these writing rules: the subtitle, the group names, the entry names, the document rows and a footer where one is used. They hold for this skill, its manual, the README, the changelog and every page it writes.
 
-- Plain professional English: dry and product focused, without third-person owner references and without decisions and dates scattered through manuals and READMEs. Plain means the register, not the vocabulary: ordinary words for ordinary things, exact words for the thing itself, and no explanation of a word the reader already knows. A header names its subject.
-- No talking down: assume a highly competent reader who may or may not know the topic; name the thing and state the fact.
-- Short: keep what the thing itself shows, such as names, paths, flags, counts and behaviour, and cut everything else; length follows the content, not a fraction of an earlier draft.
-- A line with no fact behind it stays empty; an empty field is a result, not a gap to fill.
-- Say what a thing does for the reader, and name only the parts that change what the reader decides; "the layout, the toolbar, five dark and four light themes" is a spec dump.
-- A fact lives at one depth: the specsheet holds keys, flags, tables and counts, while a README, changelog, release note or handoff says what changed or what the reader can now do, names a part where the behaviour depends on it, and leaves the rest to the specsheet.
-- Labels name the subject in plain nouns, such as speed, testing or diagram size; no taglines such as "Fast and Cheap".
-- A sentence needs a subject and a verb. A bare verb chain such as "run, evaluate, compare, edit, repeat" is a fragment; write the steps into a sentence. A short fragment after a colon may expand the sentence before it without repeating the verb, such as "not only visual loops: no essays".
-- No drama, slogans, "X, not Y" contrasts, punchline fragments, superlatives or sales comparisons.
-- Never insert a manual line break inside a sentence or a paragraph; text wraps by itself in every viewer. Break only between paragraphs, and in a file wrap only when a line exceeds 500 characters.
-- ASCII only, 0x20 to 0x7E plus newline and tab. No em or en dashes, curly quotes, arrows, bullet glyphs, box characters or emojis; a dash is a plain hyphen and a quote is straight.
+- Plain professional English for a competent reader: dry, product focused, no talking down, no third-person owner references, no dates, decision history or version narrative in manuals, READMEs or comparisons. Plain is the register, not the vocabulary: ordinary words for ordinary things, exact words for the thing itself, no explanation of a word the reader knows. A header names its subject.
+- Say what a thing does for the reader, and name only the parts that change a decision. Keep specs in the specsheet; a README, changelog or release note says what changed or what the reader can now do, names the part the behaviour depends on, and leaves the rest.
+- Short: keep what the thing itself shows, such as names, paths, flags, counts and behaviour; cut the rest. Length follows the content, not an earlier draft.
+- A line with no fact behind it stays empty; an empty field is a result.
+- Labels name the subject by its job; a sample is named for what it demonstrates, not the product inside it. No taglines, no drama, slogans, "X, not Y" contrasts, punchline fragments, superlatives or sales comparisons.
+- A sentence needs a subject and a verb. A bare verb chain is a fragment; write the steps into a sentence. A colon may expand the sentence before it without repeating the verb.
+- No manual line breaks inside a sentence or paragraph; text wraps itself. Break between paragraphs, and in a file wrap only when a line exceeds 500 characters.
+- ASCII only: 0x20 to 0x7E plus newline and tab. Straight quotes, hyphen for dash, no arrows, bullets, box characters or emojis.
 
 ## Workflow
 

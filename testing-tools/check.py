@@ -571,8 +571,8 @@ check("ascii only" in low, "skill ascii rule")
 check("diagram body in manual section 10" in low, "skill diagram body")
 check("fill the copy in two edits" in low and "do not edit one section at a time" in low
       and "do not rewrite the whole page" in low, "skill two-edit rule")
-check("## Writing rules" in skill and "No talking down" in skill
-      and "ASCII only, 0x20 to 0x7E" in skill, "skill writing rules chapter")
+check("## Writing rules" in skill and "no talking down" in skill.lower()
+      and "ASCII only: 0x20 to 0x7E" in skill, "skill writing rules chapter")
 check("## Page types" in skill, "skill page types")
 check("manual section 14" in skill and "index.html" in skill and "iframe" in skill,
       "skill index chapter and embed")
