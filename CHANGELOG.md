@@ -5,6 +5,7 @@
 ### New features
 
 * The toolbar gains a back button at its left end: a thin left arrow plus lowercase `go back` at weight 300 in the standard 18 px box. The Navigation API decides whether an earlier page exists. On a `file:` page that the API reports as the first entry, a `?via=1` marker on the arrival link and a `history.length` above 1 prove the Back entry, which covers Firefox local files where each file is its own origin. Browsers without the API fall back to `history.length`. The button rechecks when the page is shown and starts disabled at opacity 0.4 when there is no earlier page.
+* The skill gains a map mode: `freeform-maps.md` drops the flow grid for containers, chips and freeform placement, and `sample-topology.html` is the filled Herdr reference. The shell, themes, toolbar and writing rules stay.
 
 ### Changes
 

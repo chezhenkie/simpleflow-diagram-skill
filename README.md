@@ -3,7 +3,7 @@
 
 # simpleflow diagram
 
-An agent skill that turns a process into a flow diagram on one HTML page. The template already provides everything around the diagram, with nine themes and a print-friendly mode, so a run writes only the cards and captions. Seven themes start from a well-known programmer scheme and two are custom; in every case all the colours are retuned and placed for this page, then checked under colour-vision simulation and edited again. The written copy follows one set of writing rules, carried as its own chapter in the skill: plain professional English, short, ASCII only, no manual line breaks.
+An agent skill that turns a process into a flow diagram, or a system into a map, on one HTML page. The template already provides everything around the diagram, with nine themes and a print-friendly mode, so a run writes only the cards and captions. Seven themes start from a well-known programmer scheme and two are custom; in every case all the colours are retuned and placed for this page, then checked under colour-vision simulation and edited again. The written copy follows one set of writing rules, carried as its own chapter in the skill: plain professional English, short, ASCII only, no manual line breaks.
 
 - Speed and token cost: on the same model, a page built freehand takes 4 to 8 times longer, mostly in checks and revisions. The template is read once and copied, so a page adds a few hundred tokens of text and a second diagram needs no extra setup.
 - Optional index page: gathers several finished diagrams and documents onto one page in sections by subject, with each card a glyph and a name. Demo: [GITHUB INDEX PAGE SIMPLE FLOW SKILL](https://chezhenkie.github.io/simpleflow-diagram-skill/).
@@ -61,7 +61,7 @@ An index page lists the diagram pages and documents in a folder. `agent-skill/in
 
 The toolbar passes the mode and both theme names into every local `.html` link and reads them on load. The link carries names, not colours, and each page resolves them through its own theme table, so a project can tune its palette while the linked pages stay in sync by name. A page opened from the index keeps the theme; print stays a preview and does not travel. A user change rewrites the current history entry and keeps the arrival marker, so Back and a reload keep the pick. Nothing is stored.
 
-The skill is five files. A diagram page copied from an older template still works but ignores the query until its toolbar script is updated.
+The skill is seven files. A diagram page copied from an older template still works but ignores the query until its toolbar script is updated.
 
 <hr>
 <hr>
@@ -69,7 +69,7 @@ The skill is five files. A diagram page copied from an older template still work
 
 ## Install
 
-The skill is five files in `agent-skill/`. Download the zip from the [latest release](https://github.com/chezhenkie/simpleflow-diagram-skill/releases/latest) and unpack it, or clone the repository:
+The skill is seven files in `agent-skill/`. Download the zip from the [latest release](https://github.com/chezhenkie/simpleflow-diagram-skill/releases/latest) and unpack it, or clone the repository:
 
 ```sh
 git clone https://github.com/chezhenkie/simpleflow-diagram-skill.git
@@ -90,7 +90,7 @@ Codex scans `.agents/skills` from the current folder up to the repository root. 
 
 ## Use
 
-Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block.
+Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout rules and `agent-skill/sample-topology.html` is the filled reference.
 
 For an index of several pages and documents, the agent copies `agent-skill/index.html` and fills the page sections and the document tables; manual section 14 covers the glyph rules, the group split and the budgets.
 
@@ -115,6 +115,8 @@ Example request: `Draw the request path as a flow diagram in the house style.`
 | `agent-skill/template.html` | Starting page to copy; marked space for the diagram |
 | `agent-skill/index.html` | Starting page for an index; sectioned groups of link cards and document tables |
 | `agent-skill/demo.html` | Filled reference page: card payment flow with a side channel, a split and a return |
+| `agent-skill/freeform-maps.md` | Map and topology rules for yolo mode |
+| `agent-skill/sample-topology.html` | Filled map reference with a container map and a parts table |
 | `agent-skill/style-manual.md` | Theme rules, grid, type scale, card anatomy, connectors, validation |
 | `testing-tools/` | Static checks, page validator and toolbar test |
 | `docs/` | GitHub Pages index, demo copy, converted documents and screenshots |

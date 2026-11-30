@@ -1,6 +1,6 @@
 ---
 name: simpleflow
-description: "Build a flow diagram as one standalone HTML page: one vertical main path, optional side channels, and a fixed toolbar with nine themes, light/dark switching and a print view already wired up. Built for repeatability: the template carries every repeated decision, so the agent writes only the cards and captions in one pass, and output stays consistent and short. Use when asked for a process flow, request path, pipeline, decision flow, state or lifecycle flow, or to restyle an existing flow diagram to this style. It also builds an index page that lists several diagrams and documents, with small inline SVG glyphs and the same toolbar."
+description: "Build a flow diagram as one standalone HTML page: one vertical main path, optional side channels, and a fixed toolbar with nine themes, light/dark switching and a print view already wired up. Built for repeatability: the template carries every repeated decision, so the agent writes only the cards and captions in one pass, and output stays consistent and short. Use when asked for a process flow, request path, pipeline, decision flow, state or lifecycle flow, a system map or topology, or to restyle an existing flow diagram to this style. It also builds an index page that lists several diagrams and documents, with small inline SVG glyphs and the same toolbar."
 license: MIT
 ---
 
@@ -14,6 +14,10 @@ One self-contained `.html` page per topic, or one page with several diagrams. St
 - Index page: copy `index.html`; manual section 14 applies. It lists the diagram pages and documents of one folder in sections by subject: one link card each with a small inline glyph and its name, no description, and a document table per group. The mode and both theme names travel in every local page link.
 - Embedded page: one finished page can sit inside another HTML page as one iframe placed before the host's closing `</main>`. It keeps its own toolbar and theme, sits in the same folder or below, and takes a height from manual section 14. No second copy.
 
+## yolo mode - making freeform maps
+
+A map page starts from `template.html` and drops the flow grid. Use it when the subject is a system rather than a sequence: containers inside containers, components side by side, a core with its clients. The map is judged by its topology, so the layout may take the room the system needs; the writing rules below still hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout rules, and [sample-topology.html](sample-topology.html) is the filled reference.
+
 ## Goals
 
 - The same result every run. Copy the template, the theme table and the scripts; the grid, the toolbar and one of nine fixed themes do not change.
@@ -26,16 +30,19 @@ The full contract lives in [style-manual.md](style-manual.md). [demo.html](demo.
 
 ## Writing rules
 
-The page copy follows the project's writing rules: the subtitle, the group names, the entry names, the document rows and a footer where one is used. They hold for this skill, its manual, the README and the changelog.
+The page copy follows these writing rules: the subtitle, the group names, the entry names, the document rows and a footer where one is used. They hold for this skill, its manual, the README, the changelog and every page it writes.
 
-- Plain professional English: dry, product focused, without owner or user references and without decisions and dates scattered through the text. A header names its subject.
-- Short: no big prose, no long explanations, no filler and no bloat.
-- State what a thing does as a whole. "The layout, the toolbar, five dark and four light themes" is a spec dump; name the whole instead, and keep inventories in lists and tables.
+- Plain professional English: dry and product focused, without third-person owner references and without decisions and dates scattered through manuals and READMEs. Plain means the register, not the vocabulary: ordinary words for ordinary things, exact words for the thing itself, and no explanation of a word the reader already knows. A header names its subject.
+- No talking down: assume a highly competent reader who may or may not know the topic; name the thing and state the fact.
+- Short: keep what the thing itself shows, such as names, paths, flags, counts and behaviour, and cut everything else; length follows the content, not a fraction of an earlier draft.
+- A line with no fact behind it stays empty; an empty field is a result, not a gap to fill.
+- Say what a thing does for the reader, and name only the parts that change what the reader decides; "the layout, the toolbar, five dark and four light themes" is a spec dump.
+- A fact lives at one depth: the specsheet holds keys, flags, tables and counts, while a README, changelog, release note or handoff says what changed or what the reader can now do, names a part where the behaviour depends on it, and leaves the rest to the specsheet.
 - Labels name the subject in plain nouns, such as speed, testing or diagram size; no taglines such as "Fast and Cheap".
-- A sentence needs a subject and a verb. A bare chain such as "run, evaluate, compare, edit, repeat" is a fragment; write the steps into a sentence.
+- A sentence needs a subject and a verb. A bare verb chain such as "run, evaluate, compare, edit, repeat" is a fragment; write the steps into a sentence. A short fragment after a colon may expand the sentence before it without repeating the verb, such as "not only visual loops: no essays".
 - No drama, slogans, "X, not Y" contrasts, punchline fragments, superlatives or sales comparisons.
 - Never insert a manual line break inside a sentence or a paragraph; text wraps by itself in every viewer. Break only between paragraphs, and in a file wrap only when a line exceeds 500 characters.
-- ASCII only, 0x20 to 0x7E plus newline and tab. No em or en dashes, curly quotes, arrows, bullets, box characters or emojis; a dash is a plain hyphen and a quote is straight.
+- ASCII only, 0x20 to 0x7E plus newline and tab. No em or en dashes, curly quotes, arrows, bullet glyphs, box characters or emojis; a dash is a plain hyphen and a quote is straight.
 
 ## Workflow
 
@@ -70,9 +77,11 @@ The page copy follows the project's writing rules: the subtitle, the group names
 ## Files
 
 - `style-manual.md`: file contract, theme rules, type scale, grid, card anatomy, connectors, branch and loop patterns, diagram body, validation, checklist, toolbar rules, index pages and embeds.
+- `freeform-maps.md`: map layout, copy and check rules for yolo mode.
 - `template.html`: page template to copy; theme table, toolbar, print rules and one marked space for the diagram, no diagram content.
 - `index.html`: index template to copy; grid of link cards with inline glyphs, documents table, same toolbar. Fill the marked copy spaces.
 - `demo.html`: filled reference page with the toolbar, one card payment diagram and the print theme.
+- `sample-topology.html`: filled map reference with a container map and a parts table.
 
 ## Limits
 

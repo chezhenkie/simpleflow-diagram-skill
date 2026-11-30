@@ -41,10 +41,13 @@ files = ["README.md", "agent-skill/SKILL.md", "agent-skill/template.html",
          "docs/demo.html", "docs/SKILL.html", "docs/style-manual.html",
          "docs/context-performance-report.html", "docs/color-vision-audit-comparison.html",
          "docs/sample-one-diagram.html",
-         "docs/sample-build-release.html", "docs/back-button-fix.html",
+         "docs/sample-build-release.html", "docs/sample-topology.html",
+         "docs/freeform-maps.html", "docs/back-button-fix.html",
          "CHANGELOG.md", "LICENSE", "back-button-fix.md",
-         "agent-skill/style-manual.md", "testing-tools/check.py", "testing-tools/validate.py",
-         "testing-tools/harness.js", "testing-tools/README.md"]
+         "agent-skill/style-manual.md", "agent-skill/freeform-maps.md",
+         "agent-skill/sample-topology.html", "testing-tools/check.py",
+         "testing-tools/validate.py", "testing-tools/harness.js",
+         "testing-tools/README.md"]
 for f in files:
     b = read(f)
     check(all(x <= 126 and (x >= 32 or x in (9, 10)) for x in b), f + " ascii")
@@ -363,9 +366,10 @@ check(re.findall(r"<script>(.*?)</script>", live, re.S) == scripts, "pages index
 check(live.count("<h1") == 1 and live.count('<p class="sub">') == 1,
       "pages index copy with subtitle")
 check('href="demo.html"' in live and 'href="sample-one-diagram.html"' in live
-      and 'href="sample-build-release.html"' in live,
+      and 'href="sample-build-release.html"' in live
+      and 'href="sample-topology.html"' in live,
       "pages index page links")
-for doc in ("SKILL.html", "style-manual.html",
+for doc in ("SKILL.html", "style-manual.html", "freeform-maps.html",
             "color-vision-audit-comparison.html", "context-performance-report.html",
             "back-button-fix.html"):
     check('href="%s"' % doc in live, "pages index document " + doc)
@@ -373,8 +377,8 @@ check(live.count('<nav class="grid" aria-label="sample pages">') == 1
       and live.count('<section aria-labelledby="sample-pages">') == 1
       and live.count('<section aria-labelledby="skill-files">') == 1
       and live.count('<section aria-labelledby="other-docs">') == 1, "pages index three sections")
-check(live.count('class="entry"') == 3 and live.count('class="glyph"') == 3, "pages index three entries")
-check(live.count('class="hot"') == 3, "pages index three accent glyph paths")
+check(live.count('class="entry"') == 4 and live.count('class="glyph"') == 4, "pages index four entries")
+check(live.count('class="hot"') == 4, "pages index four accent glyph paths")
 check(live.count('class="docs"') == 2 and ">Document<" in live and ">Covers<" in live,
       "pages index two document tables")
 check('class="desc"' not in live and ".desc {" not in istyles[1], "pages index cards carry no description")
@@ -565,7 +569,7 @@ check("ascii only" in low, "skill ascii rule")
 check("diagram body in manual section 10" in low, "skill diagram body")
 check("fill the copy in two edits" in low and "do not edit one section at a time" in low
       and "do not rewrite the whole page" in low, "skill two-edit rule")
-check("## Writing rules" in skill and "no big prose" in skill
+check("## Writing rules" in skill and "No talking down" in skill
       and "ASCII only, 0x20 to 0x7E" in skill, "skill writing rules chapter")
 check("## Page types" in skill, "skill page types")
 check("manual section 14" in skill and "index.html" in skill and "iframe" in skill,
@@ -645,8 +649,8 @@ for name in DARK + LIGHT:
 # Page validator
 check("800 px" not in man.lower() and "800 px" not in low, "no 800 px check")
 check(not os.path.exists("agent-skill/validate.py"), "validator outside the payload")
-check(sorted(os.listdir("agent-skill")) == ["SKILL.md", "demo.html", "index.html", "style-manual.md", "template.html"],
-      "payload is five files")
+check(sorted(os.listdir("agent-skill")) == ["SKILL.md", "demo.html", "freeform-maps.md", "index.html", "sample-topology.html", "style-manual.md", "template.html"],
+      "payload is seven files")
 check("validate.py" not in skill and "python" not in skill.lower(), "skill free of the validator")
 check("validate.py" not in man and "python" not in man.lower(), "manual free of the validator")
 r = subprocess.run([sys.executable, "testing-tools/validate.py", "agent-skill/demo.html",
@@ -716,7 +720,7 @@ check("## Readability and colour vision" in rd
       "readme colour vision section")
 check("## Optional index page" in rd, "readme index section")
 check("agent-skill/index.html" in rd, "readme index shell")
-check("The skill is five files" in rd and "payload" not in rd, "readme five files")
+check("The skill is seven files" in rd and "payload" not in rd, "readme seven files")
 check("keeps the theme" in rd, "readme theme carry")
 check("no screenshots" in rd.lower() and "no pdfs" in rd.lower(), "readme no render pass")
 check("a few hundred tokens" in rd, "readme token figure")
