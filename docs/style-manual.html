@@ -334,7 +334,7 @@ pre code{background:none;color:inherit;border:0;padding:0}
 <h2><span class="num">2</span>2. Page order</h2>
 <div class="rule"></div>
 <pre><code>div#tb          fixed 24px toolbar: back, print toggle, mode switch, dark theme, light theme
-h1              page title, 22px, console font, 3 px accent bar at the left
+h1              page title, 22px, console font
 p.sub           one sentence naming the whole path, 13px
 section
   div.head      h2 title, console font, accent rule
@@ -350,7 +350,7 @@ footer          empty, draws the closing rule; text is optional</code></pre>
 <ul>
 <li>The agent does not pick, mix or author colors. The theme script in <code>template.html</code> writes the six values as CSS custom properties.</li>
 <li>A diagram carries no colors of its own: no class on a section, no per-section token block, no inline <code>fill</code> or <code>stroke</code> with a color value.</li>
-<li>The h1 and h2 titles are lowercase in a console font, in the page ink. The h1 carries a 3 px accent bar at its left edge with 14 px clearance to the text. The h2 carries a 2 px accent rule under it, left aligned and at least 360 px wide, so a short title and a long title share the same edge.</li>
+<li>The h1 and h2 titles are lowercase in a console font, in the page ink. The h2 carries a 2 px accent rule under it, left aligned and at least 360 px wide, so a short title and a long title share the same edge.</li>
 <li>One theme per page; two diagrams use the same tokens and contrast comes from layout and copy.</li>
 <li>Print is a separate state with fixed tokens: white page, black ink, <code>#333333</code> muted, <code>#9a9a9a</code> line, black accent, and the same console titles with the accents in black.</li>
 </ul>

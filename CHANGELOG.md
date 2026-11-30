@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.2
+
+### Changes
+
+* The page title drops the left accent bar. The console h1 stands alone, aligned with the subtitle and the section titles.
+
 ## 1.7.1
 
 ### Changes

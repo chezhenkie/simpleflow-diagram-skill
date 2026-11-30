@@ -14,7 +14,7 @@ Specsheet for hand-written, single-file flow diagrams with a small toolbar for m
 
 ```
 div#tb          fixed 24px toolbar: back, print toggle, mode switch, dark theme, light theme
-h1              page title, 22px, console font, 3 px accent bar at the left
+h1              page title, 22px, console font
 p.sub           one sentence naming the whole path, 13px
 section
   div.head      h2 title, console font, accent rule
@@ -34,7 +34,7 @@ Five mark pairs keep a small shortfall under colour-vision simulation and are ac
 
 - The agent does not pick, mix or author colors. The theme script in `template.html` writes the six values as CSS custom properties.
 - A diagram carries no colors of its own: no class on a section, no per-section token block, no inline `fill` or `stroke` with a color value.
-- The h1 and h2 titles are lowercase in a console font, in the page ink. The h1 carries a 3 px accent bar at its left edge with 14 px clearance to the text. The h2 carries a 2 px accent rule under it, left aligned and at least 360 px wide, so a short title and a long title share the same edge.
+- The h1 and h2 titles are lowercase in a console font, in the page ink. The h2 carries a 2 px accent rule under it, left aligned and at least 360 px wide, so a short title and a long title share the same edge.
 - One theme per page; two diagrams use the same tokens and contrast comes from layout and copy.
 - Print is a separate state with fixed tokens: white page, black ink, `#333333` muted, `#9a9a9a` line, black accent, and the same console titles with the accents in black.
 
