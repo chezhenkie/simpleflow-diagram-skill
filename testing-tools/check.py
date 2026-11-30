@@ -373,10 +373,12 @@ for doc in ("SKILL.html", "style-manual.html", "freeform-maps.html",
             "color-vision-audit-comparison.html", "context-performance-report.html",
             "back-button-fix.html"):
     check('href="%s"' % doc in live, "pages index document " + doc)
-check(live.count('<nav class="grid" aria-label="sample pages">') == 1
-      and live.count('<section aria-labelledby="sample-pages">') == 1
+check(live.count('<nav class="grid" aria-label="sample diagrams">') == 1
+      and live.count('<section aria-labelledby="sample-diagrams">') == 1
+      and live.count('<nav class="grid" aria-label="yolo map making mode sample">') == 1
+      and live.count('<section aria-labelledby="yolo-map-sample">') == 1
       and live.count('<section aria-labelledby="skill-files">') == 1
-      and live.count('<section aria-labelledby="other-docs">') == 1, "pages index three sections")
+      and live.count('<section aria-labelledby="other-docs">') == 1, "pages index four sections")
 check(live.count('class="entry"') == 4 and live.count('class="glyph"') == 4, "pages index four entries")
 check(live.count('class="hot"') == 4, "pages index four accent glyph paths")
 check(live.count('class="docs"') == 2 and ">Document<" in live and ">Covers<" in live,
