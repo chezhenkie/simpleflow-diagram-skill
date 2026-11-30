@@ -37,6 +37,7 @@ The page copy follows these writing rules: the subtitle, the group names, the en
 - Short: keep what the thing itself shows, such as names, paths, flags, counts and behaviour; cut the rest. Length follows the content, not an earlier draft.
 - A line with no fact behind it stays empty; an empty field is a result.
 - Labels name the subject by its job; a sample is named for what it demonstrates, not the product inside it. No taglines, no drama, slogans, "X, not Y" contrasts, punchline fragments, superlatives or sales comparisons.
+- The page title and every section title are lowercase unless the user asks for another case.
 - A sentence needs a subject and a verb. A bare verb chain is a fragment; write the steps into a sentence. A colon may expand the sentence before it without repeating the verb.
 - No manual line breaks inside a sentence or paragraph; text wraps itself. Break between paragraphs, and in a file wrap only when a line exceeds 500 characters.
 - ASCII only: 0x20 to 0x7E plus newline and tab. Straight quotes, hyphen for dash, no arrows, bullets, box characters or emojis.
@@ -45,7 +46,7 @@ The page copy follows these writing rules: the subtitle, the group names, the en
 
 1. Read `style-manual.md` before writing; it carries every number and rule the page needs. Copy `template.html` to `<topic>-flow.html` in the workspace root unless the user or project rules name another folder. Copy the template as it is. Replace the title and subtitle, then insert diagram sections at the marked space. `demo.html` is an optional filled example.
 2. Keep the page template as it is: head script, token block, toolbar, toolbar script and print rules. Change only the page copy and the diagram bodies.
-3. Fill the copy in two edits. The first replaces the title, h1 and p.sub; the second inserts every diagram section at the marked space in order, head with h2 pill, p.note and svg. Use the diagram body in manual section 10. The space below the diagrams is free for material that does not fit in cards; the width is the page column. Do not edit one section at a time and do not rewrite the whole page, because edits keep the template byte for byte; a further edit is only for a defect found in the read.
+3. Fill the copy in two edits. The first replaces the title, h1 and p.sub; the second inserts every diagram section at the marked space in order, head with the h2 title, p.note and svg. Use the diagram body in manual section 10. The space below the diagrams is free for material that does not fit in cards; the width is the page column. Do not edit one section at a time and do not rewrite the whole page, because edits keep the template byte for byte; a further edit is only for a defect found in the read.
 4. Keep the grid in manual section 5: main column, pitch, card heights, tag, side boxes, split row and merge.
 5. Fill text within the manual section 6 budgets, written three characters under each limit.
 6. Mark one focus card and zero to two accent connectors per diagram. Solid for the main path, dashed for side channels, dotted for returns.

@@ -14,10 +14,10 @@ Specsheet for hand-written, single-file flow diagrams with a small toolbar for m
 
 ```
 div#tb          fixed 24px toolbar: back, print toggle, mode switch, dark theme, light theme
-h1              page title, 22px
+h1              page title, 22px, console font, 3 px accent bar at the left
 p.sub           one sentence naming the whole path, 13px
 section
-  div.head      h2 pill
+  div.head      h2 title, console font, accent rule
   p.note        one or two sentences with the driving rule
   svg           the diagram, viewBox 0 0 1040 H
 section         optional further diagrams, same shape
@@ -26,7 +26,7 @@ footer          empty, draws the closing rule; text is optional
 
 ## 3. Theme
 
-A theme is six values: `bg` page, `card` card and tag fill, `ink` page text and card titles, `muted` descriptions, captions, connectors, footer and toolbar ink, `line` card and tag borders and toolbar lines, `accent` pill outline, focus border and action arrow.
+A theme is six values: `bg` page, `card` card and tag fill, `ink` page text and card titles, `muted` descriptions, captions, connectors, footer and toolbar ink, `line` card and tag borders and toolbar lines, `accent` title rule, focus border and action arrow.
 
 Nine themes ship in the template: five dark and four light. Dark: `github`, `harbor`, `solarized`, `oledblack`, `ayu`. Light: `vercel`, `tokyonight`, `cursor`, `orng`. Light opens on `vercel`, dark on `github`.
 
@@ -34,13 +34,13 @@ Five mark pairs keep a small shortfall under colour-vision simulation and are ac
 
 - The agent does not pick, mix or author colors. The theme script in `template.html` writes the six values as CSS custom properties.
 - A diagram carries no colors of its own: no class on a section, no per-section token block, no inline `fill` or `stroke` with a color value.
-- The pill is transparent with a 2 px accent outline and takes the page ink for its text, in both modes. No theme fills the title box.
+- The h1 and h2 titles are lowercase in a console font, in the page ink. The h1 carries a 3 px accent bar at its left edge with 14 px clearance to the text. The h2 carries a 2 px accent rule under it, left aligned and at least 360 px wide, so a short title and a long title share the same edge.
 - One theme per page; two diagrams use the same tokens and contrast comes from layout and copy.
-- Print is a separate state with fixed tokens: white page, black ink, `#333333` muted, `#9a9a9a` line, black accent, and the same transparent pill with a 2 px black outline and black text.
+- Print is a separate state with fixed tokens: white page, black ink, `#333333` muted, `#9a9a9a` line, black accent, and the same console titles with the accents in black.
 
 ## 4. Type scale
 
-Class sizes: h1 22/400, `.sub` 13, h2 16/600, `.note` 13, `.t` 14.5/600, `.d` 12.5, `.cap` 11.5, `.side` 11.5, footer 12. Body stack `"Segoe UI", system-ui, -apple-system, sans-serif`, 15px/1.45. The budgets leave 10 percent headroom for wider fallback fonts; a size change invalidates them.
+Class sizes: h1 22/600, `.sub` 13, h2 15/600; the h1 and h2 use `ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace`, `.note` 13, `.t` 14.5/600, `.d` 12.5, `.cap` 11.5, `.side` 11.5, footer 12. Body stack `"Segoe UI", system-ui, -apple-system, sans-serif`, 15px/1.45. The budgets leave 10 percent headroom for wider fallback fonts; a size change invalidates them.
 
 ## 5. Grid
 
@@ -201,6 +201,7 @@ Two arrows leave the parent bottom at the card centres, 411 and 659, and enter t
 ## 9. Section copy
 
 - h2 pattern: `subject: outcome`, lowercase, as in `video download: url to file`.
+- The page title and the section titles are lowercase; only the user can ask for another case.
 - Note: the rule that drives the diagram, not a walkthrough.
 - Tag: the invariant or verdict shape in one line, as in `one run ends in one verdict: finished, failed rc, or stopped by escape`.
 - Footer: what the paths share, or the one guarantee that holds across them.
@@ -264,7 +265,7 @@ The template, the toolbar, the themes and the print view are fixed and checked o
 ## 12. Checklist
 
 - [ ] ASCII only, LF endings, straight quotes, hyphen for dashes.
-- [ ] One main, one h1, one sub, one empty footer that draws the closing rule; h2 pill reads `subject: outcome`.
+- [ ] One main, one h1, one sub, one empty footer that draws the closing rule; the h2 reads `subject: outcome` in lowercase.
 - [ ] One or more sections, each with a head, a note and one SVG; `role="img"` and an aria-label on the SVG; no fixed width or height.
 - [ ] Main column x=300 width 470, or two 222 cards at 300 and 548; pitch 108, height 70; viewBox `0 0 1040 H`; card and tag corners rx 3.
 - [ ] Arrows and captions: one arrow at x=535 in a row gap, caption at x=549 at y+18; split arrows at 411 and 659, captions at 425 and 673; a merge back into one 470 card keeps the 411 and 659 pair, captions optional; if one branch ends, the gap holds one arrow at 535.
@@ -304,7 +305,7 @@ A set of finished diagram pages and documents may open on one index page. It is 
 
 Order: toolbar, h1, `.sub`, one or more page sections, zero or more document sections, then an empty footer that draws the closing rule. The subtitle is one sentence at 15 px on the muted ink, larger than the diagram page subtitle; it names the set and its reach and is the only intro. No second note sits under it.
 
-A section opens with a `.head`, an h2 pill naming its group in lowercase, as in `sample pages` or `setup`, then its cards or its table. The pill is the only label. Two to six entries per page section.
+A section opens with a `.head`, a lowercase h2 title with the accent rule naming its group, as in `sample pages` or `setup`, then its cards or its table. The title is the only label. Two to six entries per page section.
 
 An entry is one link card:
 
@@ -323,7 +324,7 @@ An entry is one link card:
 - `href` is the page file name. The toolbar script appends the theme query to every local `.html` link; do not write a query by hand.
 - Name: 1 to 7 words, sentence case, up to 44 characters. No description: the glyph and the name carry the page.
 - Glyph: 104 x 56, shapes between x 2 and 102 and y 4 and 52. Rects and paths only, no text. Muted stroke 1.4; zero or one `.hot` path in accent at 1.6. A few objects that suggest the page, not a legend.
-- Documents: one section per group, the h2 pill and a `.docs` table with `Document` and `Covers` columns, one row per file. The file name links the file. The table is laid out fixed with the first column at 32 percent, so the Document and Covers columns line up across every section on the page whatever the text is; a long name wraps inside its column instead of widening it.
+- Documents: one section per group, the h2 title and a `.docs` table with `Document` and `Covers` columns, one row per file. The file name links the file. The table is laid out fixed with the first column at 32 percent, so the Document and Covers columns line up across every section on the page whatever the text is; a long name wraps inside its column instead of widening it.
 - Split documents by subject once the list passes about six rows or covers more than one subject, as in `user manuals`, `setup`, `operation` and `reference`. Two to eight rows per table; a group below two rows joins its neighbour.
 - The copy follows the writing rules in SKILL.md. A group name and a document name state their subject.
 - The entries, glyphs and names are checked by reading against the bounds above. The template is fixed and checked in the repository; do not re-test the toolbar, both modes or print on the index. Open the index once for the user.

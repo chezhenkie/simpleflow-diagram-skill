@@ -59,14 +59,17 @@
     transition: background .25s, color .25s;
   }
   main { max-width: 1080px; margin: 0 auto; padding: 46px 20px 60px; }
-  h1 { font-size: 22px; font-weight: 400; margin: 0 0 4px; letter-spacing: 0.2px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 12px; letter-spacing: 0.2px;
+       padding-left: 14px; border-left: 3px solid var(--accent);
+       font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
   .sub { color: var(--page-muted); font-size: 13px; margin: 0 0 32px; }
   section { margin: 0 0 42px; }
-  .head { display: flex; align-items: center; margin: 0 0 10px; }
+  .head { display: flex; align-items: flex-end; margin: 0 0 10px; }
   h2 {
-    display: inline-flex; align-items: center; height: 28px; padding: 0 12px 4px;
-    font-size: 16px; font-weight: 600; margin: 0; background: transparent;
-    color: var(--page-ink); border: 2px solid var(--accent); border-radius: 3px;
+    display: inline-block; min-width: 360px; padding: 0 0 6px;
+    font: 600 15px/1.4 ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+    margin: 0; background: transparent;
+    color: var(--page-ink); border: 0; border-bottom: 2px solid var(--accent);
   }
   .note { color: var(--page-muted); font-size: 13px; margin: 0 0 16px; }
   svg { display: block; width: 100%; height: auto; }
@@ -281,7 +284,7 @@
 <main>
 
   <!-- Page copy: replace the title and subtitle. -->
-  <h1>Card payment authorization</h1>
+  <h1>card payment authorization</h1>
   <p class="sub">From the Pay press to the receipt, through the payment request, the fraud check and the issuer decision.</p>
 
   <section>

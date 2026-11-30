@@ -170,8 +170,8 @@ check(re.search(r"\.sl input\[type=range\]::-webkit-slider-thumb\s*\{[^}]*width:
       "slider 10 px thumb")
 check(".tb-btn.on { background: var(--tb-ink); color: var(--page-bg);" in demo, "print active fill")
 check(not re.search(r'<svg\b[^>]*\s(?:width|height)="', demo), "no fixed svg size")
-check(re.search(r"h2\s*\{[^}]*background:\s*transparent;[^}]*color:\s*var\(--page-ink\);[^}]*border:\s*2px solid var\(--accent\)", demo)
-      is not None, "pill is transparent with a 2px accent outline")
+check(re.search(r"h2\s*\{[^}]*display:\s*inline-block;[^}]*font:\s*600 15px/1\.4 ui-monospace[^;]*;[^}]*border-bottom:\s*2px solid var\(--accent\)", demo)
+      is not None, "h2 title uses console font and accent rule")
 
 # Print rules: one palette in :root, aliased by @media print and by the bar script.
 ps = demo.find("@media print {")
@@ -191,10 +191,10 @@ check("--page-bg: var(--print-bg) !important;" in pblock
 check(not re.search(r"#[0-9a-fA-F]{3,6}", pblock), "print block has no literal colors")
 check("body { background: var(--page-bg) !important; color: var(--page-ink) !important; }" in pblock,
       "print white page")
-check("h2 { background: transparent !important" not in pblock, "print pill uses the base outline")
+check("h2 { background: transparent !important" not in pblock, "print title keeps the base rule")
 check(".loop { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-dasharray: 0.1 6; stroke-linecap: round; }" in demo,
       "loop line style")
-check('html[data-print="on"] h2 {' not in demo, "no per-state pill override")
+check('html[data-print="on"] h2 {' not in demo, "no per-state title override")
 check(".card, .tag { fill: var(--card) !important; stroke: var(--line) !important; }" in pblock,
       "print card fill")
 check(".t { fill: var(--ink) !important; }" in pblock, "print title ink")
@@ -262,7 +262,7 @@ for fn in ("function applyTheme", "function applyPrint", "function buildMenu",
            "function setMode", "function setPrint"):
     check(fn in script, "bar script has " + fn[9:])
 check("--pick-ink" in script and "inkOn(accent)" in script, "menu pick ink derived")
-check("0.179" in script, "pill ink contrast threshold")
+check("0.179" in script, "accent ink contrast threshold")
 check("parseInt(el.value, 10)" in script and "Math.max(-3, Math.min(3" in script,
       "slider steps clamped")
 check("b * 0.08" in script and "s * 0.15" in script, "slider step factors")
@@ -566,13 +566,14 @@ check("dark theme` and `light theme` foldouts" in low or "`dark theme` and `ligh
       "skill foldout labels")
 check("sections carry no class" in low, "skill no section colors")
 check("print theme" in low, "skill print mention")
-check("head with h2 pill" in low, "skill section head")
+check("head with the h2 title" in low, "skill section head")
 check("ascii only" in low, "skill ascii rule")
 check("diagram body in manual section 10" in low, "skill diagram body")
 check("fill the copy in two edits" in low and "do not edit one section at a time" in low
       and "do not rewrite the whole page" in low, "skill two-edit rule")
 check("## Writing rules" in skill and "no talking down" in skill.lower()
-      and "ASCII only: 0x20 to 0x7E" in skill, "skill writing rules chapter")
+      and "ASCII only: 0x20 to 0x7E" in skill
+      and "lowercase unless the user" in skill, "skill writing rules chapter")
 check("## Page types" in skill, "skill page types")
 check("manual section 14" in skill and "index.html" in skill and "iframe" in skill,
       "skill index chapter and embed")
@@ -634,7 +635,7 @@ check('<section class="diagram' not in man and "<section>\n  <div class=\"head\"
       "manual plain section body")
 check("palette pair" not in man.lower(), "manual no palette pairs")
 check("--mint" not in man and "P0" not in man, "manual no mint or P0")
-check("transparent with a 2 px accent outline" in man, "manual pill outline")
+check("lowercase in a console font" in man and "at least 360 px wide" in man, "manual title rule")
 check("auto width, 18 px high" in man, "manual print button size")
 check("68 px minimum width" in man, "manual theme button size")
 check("role=\"menu\"" in man and "menuitemradio" in man, "manual menu markup")

@@ -334,29 +334,29 @@ pre code{background:none;color:inherit;border:0;padding:0}
 <h2><span class="num">2</span>2. Page order</h2>
 <div class="rule"></div>
 <pre><code>div#tb          fixed 24px toolbar: back, print toggle, mode switch, dark theme, light theme
-h1              page title, 22px
+h1              page title, 22px, console font, 3 px accent bar at the left
 p.sub           one sentence naming the whole path, 13px
 section
-  div.head      h2 pill
+  div.head      h2 title, console font, accent rule
   p.note        one or two sentences with the driving rule
   svg           the diagram, viewBox 0 0 1040 H
 section         optional further diagrams, same shape
 footer          empty, draws the closing rule; text is optional</code></pre>
 <h2><span class="num">3</span>3. Theme</h2>
 <div class="rule"></div>
-<p>A theme is six values: <code>bg</code> page, <code>card</code> card and tag fill, <code>ink</code> page text and card titles, <code>muted</code> descriptions, captions, connectors, footer and toolbar ink, <code>line</code> card and tag borders and toolbar lines, <code>accent</code> pill outline, focus border and action arrow.</p>
+<p>A theme is six values: <code>bg</code> page, <code>card</code> card and tag fill, <code>ink</code> page text and card titles, <code>muted</code> descriptions, captions, connectors, footer and toolbar ink, <code>line</code> card and tag borders and toolbar lines, <code>accent</code> title rule, focus border and action arrow.</p>
 <p>Nine themes ship in the template: five dark and four light. Dark: <code>github</code>, <code>harbor</code>, <code>solarized</code>, <code>oledblack</code>, <code>ayu</code>. Light: <code>vercel</code>, <code>tokyonight</code>, <code>cursor</code>, <code>orng</code>. Light opens on <code>vercel</code>, dark on <code>github</code>.</p>
 <p>Five mark pairs keep a small shortfall under colour-vision simulation and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.</p>
 <ul>
 <li>The agent does not pick, mix or author colors. The theme script in <code>template.html</code> writes the six values as CSS custom properties.</li>
 <li>A diagram carries no colors of its own: no class on a section, no per-section token block, no inline <code>fill</code> or <code>stroke</code> with a color value.</li>
-<li>The pill is transparent with a 2 px accent outline and takes the page ink for its text, in both modes. No theme fills the title box.</li>
+<li>The h1 and h2 titles are lowercase in a console font, in the page ink. The h1 carries a 3 px accent bar at its left edge with 14 px clearance to the text. The h2 carries a 2 px accent rule under it, left aligned and at least 360 px wide, so a short title and a long title share the same edge.</li>
 <li>One theme per page; two diagrams use the same tokens and contrast comes from layout and copy.</li>
-<li>Print is a separate state with fixed tokens: white page, black ink, <code>#333333</code> muted, <code>#9a9a9a</code> line, black accent, and the same transparent pill with a 2 px black outline and black text.</li>
+<li>Print is a separate state with fixed tokens: white page, black ink, <code>#333333</code> muted, <code>#9a9a9a</code> line, black accent, and the same console titles with the accents in black.</li>
 </ul>
 <h2><span class="num">4</span>4. Type scale</h2>
 <div class="rule"></div>
-<p>Class sizes: h1 22/400, <code>.sub</code> 13, h2 16/600, <code>.note</code> 13, <code>.t</code> 14.5/600, <code>.d</code> 12.5, <code>.cap</code> 11.5, <code>.side</code> 11.5, footer 12. Body stack <code>&quot;Segoe UI&quot;, system-ui, -apple-system, sans-serif</code>, 15px/1.45. The budgets leave 10 percent headroom for wider fallback fonts; a size change invalidates them.</p>
+<p>Class sizes: h1 22/600, <code>.sub</code> 13, h2 15/600; the h1 and h2 use <code>ui-monospace, &quot;Cascadia Mono&quot;, Consolas, &quot;Courier New&quot;, monospace</code>, <code>.note</code> 13, <code>.t</code> 14.5/600, <code>.d</code> 12.5, <code>.cap</code> 11.5, <code>.side</code> 11.5, footer 12. Body stack <code>&quot;Segoe UI&quot;, system-ui, -apple-system, sans-serif</code>, 15px/1.45. The budgets leave 10 percent headroom for wider fallback fonts; a size change invalidates them.</p>
 <h2><span class="num">5</span>5. Grid</h2>
 <div class="rule"></div>
 <p>Coordinates are integers in a <code>1040 x H</code> viewBox.</p>
@@ -479,6 +479,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <div class="rule"></div>
 <ul>
 <li>h2 pattern: <code>subject: outcome</code>, lowercase, as in <code>video download: url to file</code>.</li>
+<li>The page title and the section titles are lowercase; only the user can ask for another case.</li>
 <li>Note: the rule that drives the diagram, not a walkthrough.</li>
 <li>Tag: the invariant or verdict shape in one line, as in <code>one run ends in one verdict: finished, failed rc, or stopped by escape</code>.</li>
 <li>Footer: what the paths share, or the one guarantee that holds across them.</li>
@@ -535,7 +536,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <div class="rule"></div>
 <ul>
 <li>[ ] ASCII only, LF endings, straight quotes, hyphen for dashes.</li>
-<li>[ ] One main, one h1, one sub, one empty footer that draws the closing rule; h2 pill reads <code>subject: outcome</code>.</li>
+<li>[ ] One main, one h1, one sub, one empty footer that draws the closing rule; the h2 reads <code>subject: outcome</code> in lowercase.</li>
 <li>[ ] One or more sections, each with a head, a note and one SVG; <code>role=&quot;img&quot;</code> and an aria-label on the SVG; no fixed width or height.</li>
 <li>[ ] Main column x=300 width 470, or two 222 cards at 300 and 548; pitch 108, height 70; viewBox <code>0 0 1040 H</code>; card and tag corners rx 3.</li>
 <li>[ ] Arrows and captions: one arrow at x=535 in a row gap, caption at x=549 at y+18; split arrows at 411 and 659, captions at 425 and 673; a merge back into one 470 card keeps the 411 and 659 pair, captions optional; if one branch ends, the gap holds one arrow at 535.</li>
@@ -573,7 +574,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <div class="rule"></div>
 <p>A set of finished diagram pages and documents may open on one index page. It is a separate page type: copy <code>index.html</code> instead of <code>template.html</code>. Sections 1 to 13 keep their rules for the diagram pages the index links; this chapter covers the index itself.</p>
 <p>Order: toolbar, h1, <code>.sub</code>, one or more page sections, zero or more document sections, then an empty footer that draws the closing rule. The subtitle is one sentence at 15 px on the muted ink, larger than the diagram page subtitle; it names the set and its reach and is the only intro. No second note sits under it.</p>
-<p>A section opens with a <code>.head</code>, an h2 pill naming its group in lowercase, as in <code>sample pages</code> or <code>setup</code>, then its cards or its table. The pill is the only label. Two to six entries per page section.</p>
+<p>A section opens with a <code>.head</code>, a lowercase h2 title with the accent rule naming its group, as in <code>sample pages</code> or <code>setup</code>, then its cards or its table. The title is the only label. Two to six entries per page section.</p>
 <p>An entry is one link card:</p>
 <pre><code class="language-html">&lt;a class=&quot;entry&quot; href=&quot;page-one.html&quot;&gt;
   &lt;svg class=&quot;glyph&quot; viewBox=&quot;0 0 104 56&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
@@ -588,7 +589,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li><code>href</code> is the page file name. The toolbar script appends the theme query to every local <code>.html</code> link; do not write a query by hand.</li>
 <li>Name: 1 to 7 words, sentence case, up to 44 characters. No description: the glyph and the name carry the page.</li>
 <li>Glyph: 104 x 56, shapes between x 2 and 102 and y 4 and 52. Rects and paths only, no text. Muted stroke 1.4; zero or one <code>.hot</code> path in accent at 1.6. A few objects that suggest the page, not a legend.</li>
-<li>Documents: one section per group, the h2 pill and a <code>.docs</code> table with <code>Document</code> and <code>Covers</code> columns, one row per file. The file name links the file. The table is laid out fixed with the first column at 32 percent, so the Document and Covers columns line up across every section on the page whatever the text is; a long name wraps inside its column instead of widening it.</li>
+<li>Documents: one section per group, the h2 title and a <code>.docs</code> table with <code>Document</code> and <code>Covers</code> columns, one row per file. The file name links the file. The table is laid out fixed with the first column at 32 percent, so the Document and Covers columns line up across every section on the page whatever the text is; a long name wraps inside its column instead of widening it.</li>
 <li>Split documents by subject once the list passes about six rows or covers more than one subject, as in <code>user manuals</code>, <code>setup</code>, <code>operation</code> and <code>reference</code>. Two to eight rows per table; a group below two rows joins its neighbour.</li>
 <li>The copy follows the writing rules in SKILL.md. A group name and a document name state their subject.</li>
 <li>The entries, glyphs and names are checked by reading against the bounds above. The template is fixed and checked in the repository; do not re-test the toolbar, both modes or print on the index. Open the index once for the user.</li>
