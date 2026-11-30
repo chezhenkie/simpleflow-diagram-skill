@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.1
+
+### Changes
+
+* Page and section titles use a console typeface at weight 600 and stay lowercase unless the request asks for another case. The page title carries a 3 px accent bar at its left, with 14 px clearance; the section title carries a 2 px accent rule under it, left aligned and at least 360 px wide.
+* The README toolbar pictures show the back button, and the converted skill and manual pages carry the current title rules.
+
 ## 1.7.0
 
 ### New features
