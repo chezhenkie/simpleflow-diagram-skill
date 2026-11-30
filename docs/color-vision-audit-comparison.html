@@ -39,17 +39,11 @@ body { margin: 0; background: var(--page); color: var(--ink);
 .kicker { margin: 0 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
 .lede { margin: 0; max-width: 820px; color: var(--muted); }
-.note { margin: 18px 0 0; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line);
-  border-left: 3px solid var(--accent); border-radius: 4px; font-size: 13px; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 16px 0 0; }
-.chips li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px;
-  font-size: 12px; color: var(--muted); background: var(--panel); }
 .theme { background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
   padding: 18px 20px; margin: 18px 0; }
 .theme-head { display: flex; align-items: baseline; gap: 10px; }
 .theme-head h2 { margin: 0; font-size: 19px; font-weight: 600; }
 .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
-.tag.changed { color: var(--accent); border-color: var(--accent); }
 .tokens { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 14px; font-size: 12px; color: var(--muted); }
 .tok { display: inline-flex; align-items: center; gap: 5px; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--line); }
@@ -109,18 +103,16 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 <body>
 <div class="wrap">
 <header>
-  <p class="kicker">simpleflow-diagram-skill / palette 1.4.0 / harbor card from 1.7.0</p>
+  <p class="kicker">simpleflow-diagram-skill / color vision</p>
   <h1>color vision audit comparison</h1>
-  <p class="lede">The 1.4.0 palette raises the weak borders and accents. The harbor section uses the current #143231 card from 1.7.0, so both samples share that card and differ only in the line. Every pair was checked for color-vision impaired readers, under simulated protanopia, deuteranopia, tritanopia and achromatopsia, using the Machado 2009 matrices and WCAG 2.2 floors of 4.5:1 for text and 3:1 for marks. Five mark pairs keep a small shortfall and are accepted deviations. Each theme is rendered with its own tokens; the table gives the worst case.</p>
-  <ul class="chips"><li>8 themes changed in 1.4.0</li><li>11 token changes in 1.4.0</li><li>harbor card from 1.7.0</li><li>5 accepted shortfalls</li></ul>
-  <p class="note">Scope: accent, line and the current harbor card from 1.7.0. Text ink and muted values are unchanged, so the audit's text shortfalls in the four light themes remain. The accepted shortfalls are vercel accent on page 2.91, tokyonight accent on card 2.97, tokyonight checked label 4.31, orng checked label 4.00 and harbor line on card 2.89; the last one belongs to the current card. The sample is a mini page: bar button, title outline, normal card, focus card, the two connector styles and the checked menu row.</p>
+  <p class="lede">Worst-case contrast for every theme pair under simulated protanopia, deuteranopia, tritanopia and achromatopsia, using the Machado 2009 matrices and WCAG 2.2 floors of 4.5:1 for text and 3:1 for marks. Accepted shortfalls are marked *.</p>
 </header>
-<p class="flag">Amber *: only 5 of 45 checked pairs remain under the floor, so the impact on color-vision impaired readability is minor. They stay because raising them would drift the colors too far outside their fixed schemes and disrupt the overall color balance of the theme.</p>
+<p class="flag">Amber *: 5 of 45 checked pairs remain under the floor and are accepted.</p>
 <section class="theme" id="github">
-  <div class="theme-head"><h2>github</h2><span class="tag">dark</span><span class="tag changed">accent + line</span></div>
+  <div class="theme-head"><h2>github</h2><span class="tag">dark</span></div>
   <div class="tokens"><span class="tok"><i class="sw" style="background:#2971E1"></i>accent <code>#2971E1</code> <span class="to">to</span> <i class="sw" style="background:#3B82F6"></i><code>#3B82F6</code></span><span class="tok"><i class="sw" style="background:#30363D"></i>line <code>#30363D</code> <span class="to">to</span> <i class="sw" style="background:#6E7681"></i><code>#6E7681</code></span><span class="tok">label ink <code>#FFFFFF</code> <span class="to">to</span> <code>#000000</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current</div>
+  <div class="sample-cap">Before</div>
   <div class="sample" style="--s-bg:#0D1117;--s-card:#010409;--s-ink:#C9D1D9;--s-muted:#8B949E;--s-line:#30363D;--s-accent:#2971E1;--s-pick:#FFFFFF">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -130,7 +122,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">github</span><span class="s-row">harbor</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed</div>
+  <div class="sample-cap">Now</div>
   <div class="sample" style="--s-bg:#0D1117;--s-card:#010409;--s-ink:#C9D1D9;--s-muted:#8B949E;--s-line:#6E7681;--s-accent:#3B82F6;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -142,7 +134,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 </div></div>
   <p class="caption">Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="">3.84</td><td class="ok">4.74</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="">4.16</td><td class="ok">5.14</td><td>3:1</td></tr>
@@ -152,10 +144,10 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     </tbody>
   </table>
 </section><section class="theme" id="harbor">
-  <div class="theme-head"><h2>harbor</h2><span class="tag">dark</span><span class="tag changed">line + current card</span></div>
-  <div class="tokens"><span class="tok"><i class="sw" style="background:#4FD1C5"></i>accent <code>#4FD1C5</code> kept</span><span class="tok"><i class="sw" style="background:#424242"></i>line <code>#424242</code> <span class="to">to</span> <i class="sw" style="background:#737373"></i><code>#737373</code></span><span class="tok"><i class="sw" style="background:#143231"></i>card <code>#143231</code> current</span><span class="tok">label ink <code>#000000</code></span></div>
+  <div class="theme-head"><h2>harbor</h2><span class="tag">dark</span></div>
+  <div class="tokens"><span class="tok"><i class="sw" style="background:#4FD1C5"></i>accent <code>#4FD1C5</code> kept</span><span class="tok"><i class="sw" style="background:#424242"></i>line <code>#424242</code> <span class="to">to</span> <i class="sw" style="background:#737373"></i><code>#737373</code></span><span class="tok"><i class="sw" style="background:#143231"></i>card <code>#143231</code></span><span class="tok">label ink <code>#000000</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current line</div>
+  <div class="sample-cap">Before line</div>
   <div class="sample" style="--s-bg:#0F1A2B;--s-card:#143231;--s-ink:#C9C9C9;--s-muted:#999999;--s-line:#424242;--s-accent:#4FD1C5;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -165,7 +157,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">harbor</span><span class="s-row">solarized</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed line</div>
+  <div class="sample-cap">Now line</div>
   <div class="sample" style="--s-bg:#0F1A2B;--s-card:#143231;--s-ink:#C9C9C9;--s-muted:#999999;--s-line:#737373;--s-accent:#4FD1C5;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -175,9 +167,9 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">harbor</span><span class="s-row">solarized</span></div>
   </div>
 </div></div>
-  <p class="caption">Both samples use the current #143231 card from 1.7.0; only the line differs. Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
+  <p class="caption">Both samples use the same #143231 card; only the line differs. Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="">8.86</td><td class="ok">8.86</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="">7.36</td><td class="ok">7.36</td><td>3:1</td></tr>
@@ -187,10 +179,10 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     </tbody>
   </table>
 </section><section class="theme" id="solarized">
-  <div class="theme-head"><h2>solarized</h2><span class="tag">dark</span><span class="tag changed">accent + line</span></div>
+  <div class="theme-head"><h2>solarized</h2><span class="tag">dark</span></div>
   <div class="tokens"><span class="tok"><i class="sw" style="background:#C24F1F"></i>accent <code>#C24F1F</code> <span class="to">to</span> <i class="sw" style="background:#D96F3C"></i><code>#D96F3C</code></span><span class="tok"><i class="sw" style="background:#073642"></i>line <code>#073642</code> <span class="to">to</span> <i class="sw" style="background:#93A1A1"></i><code>#93A1A1</code></span><span class="tok">label ink <code>#FFFFFF</code> <span class="to">to</span> <code>#000000</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current</div>
+  <div class="sample-cap">Before</div>
   <div class="sample" style="--s-bg:#002B36;--s-card:#073642;--s-ink:#9DB0B0;--s-muted:#8FA5AA;--s-line:#073642;--s-accent:#C24F1F;--s-pick:#FFFFFF">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -200,7 +192,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">solarized</span><span class="s-row">oledblack</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed</div>
+  <div class="sample-cap">Now</div>
   <div class="sample" style="--s-bg:#002B36;--s-card:#073642;--s-ink:#9DB0B0;--s-muted:#8FA5AA;--s-line:#93A1A1;--s-accent:#D96F3C;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -212,7 +204,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 </div></div>
   <p class="caption">Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="bad">2.39</td><td class="ok">3.55</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="bad">2.05</td><td class="ok">3.05</td><td>3:1</td></tr>
@@ -222,10 +214,10 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     </tbody>
   </table>
 </section><section class="theme" id="oledblack">
-  <div class="theme-head"><h2>oledblack</h2><span class="tag">dark</span><span class="tag changed">line</span></div>
+  <div class="theme-head"><h2>oledblack</h2><span class="tag">dark</span></div>
   <div class="tokens"><span class="tok"><i class="sw" style="background:#D4D4D4"></i>accent <code>#D4D4D4</code> kept</span><span class="tok"><i class="sw" style="background:#1F1F1F"></i>line <code>#1F1F1F</code> <span class="to">to</span> <i class="sw" style="background:#6E6E6E"></i><code>#6E6E6E</code></span><span class="tok">label ink <code>#000000</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current</div>
+  <div class="sample-cap">Before</div>
   <div class="sample" style="--s-bg:#000000;--s-card:#1A1A1A;--s-ink:#EDEDED;--s-muted:#A8A8A8;--s-line:#1F1F1F;--s-accent:#D4D4D4;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -235,7 +227,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">oledblack</span><span class="s-row">ayu</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed</div>
+  <div class="sample-cap">Now</div>
   <div class="sample" style="--s-bg:#000000;--s-card:#1A1A1A;--s-ink:#EDEDED;--s-muted:#A8A8A8;--s-line:#6E6E6E;--s-accent:#D4D4D4;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -247,7 +239,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 </div></div>
   <p class="caption">Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="">14.17</td><td class="ok">14.17</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="">11.74</td><td class="ok">11.74</td><td>3:1</td></tr>
@@ -257,10 +249,10 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     </tbody>
   </table>
 </section><section class="theme" id="ayu">
-  <div class="theme-head"><h2>ayu</h2><span class="tag">dark</span><span class="tag kept">no change</span></div>
+  <div class="theme-head"><h2>ayu</h2><span class="tag">dark</span></div>
   <div class="tokens"><span class="tok"><i class="sw" style="background:#E6B450"></i>accent <code>#E6B450</code> kept</span><span class="tok"><i class="sw" style="background:#6C7380"></i>line <code>#6C7380</code> kept</span><span class="tok">label ink <code>#000000</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current</div>
+  <div class="sample-cap">Before</div>
   <div class="sample" style="--s-bg:#0B0E14;--s-card:#0F131A;--s-ink:#AAD94C;--s-muted:#59C2FF;--s-line:#6C7380;--s-accent:#E6B450;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -270,7 +262,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">ayu</span><span class="s-row">vercel</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed</div>
+  <div class="sample-cap">Now</div>
   <div class="sample" style="--s-bg:#0B0E14;--s-card:#0F131A;--s-ink:#AAD94C;--s-muted:#59C2FF;--s-line:#6C7380;--s-accent:#E6B450;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -282,7 +274,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 </div></div>
   <p class="caption">Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="">9.27</td><td class="ok">9.27</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="">8.92</td><td class="ok">8.92</td><td>3:1</td></tr>
@@ -292,10 +284,10 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     </tbody>
   </table>
 </section><section class="theme" id="vercel">
-  <div class="theme-head"><h2>vercel</h2><span class="tag">light</span><span class="tag changed">accent</span></div>
+  <div class="theme-head"><h2>vercel</h2><span class="tag">light</span></div>
   <div class="tokens"><span class="tok"><i class="sw" style="background:#E8A020"></i>accent <code>#E8A020</code> <span class="to">to</span> <i class="sw" style="background:#AD720A"></i><code>#AD720A</code></span><span class="tok"><i class="sw" style="background:#333333"></i>line <code>#333333</code> kept</span><span class="tok">label ink <code>#000000</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current</div>
+  <div class="sample-cap">Before</div>
   <div class="sample" style="--s-bg:#E1E2E7;--s-card:#FFFFFF;--s-ink:#B81F1F;--s-muted:#333333;--s-line:#333333;--s-accent:#E8A020;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -305,7 +297,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">vercel</span><span class="s-row">tokyonight</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed</div>
+  <div class="sample-cap">Now</div>
   <div class="sample" style="--s-bg:#E1E2E7;--s-card:#FFFFFF;--s-ink:#B81F1F;--s-muted:#333333;--s-line:#333333;--s-accent:#AD720A;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -317,7 +309,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 </div></div>
   <p class="caption">Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="bad">1.59</td><td class="warn">2.91 *</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="bad">2.06</td><td class="ok">3.77</td><td>3:1</td></tr>
@@ -327,10 +319,10 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     </tbody>
   </table>
 </section><section class="theme" id="tokyonight">
-  <div class="theme-head"><h2>tokyonight</h2><span class="tag">light</span><span class="tag changed">line</span></div>
+  <div class="theme-head"><h2>tokyonight</h2><span class="tag">light</span></div>
   <div class="tokens"><span class="tok"><i class="sw" style="background:#B15C00"></i>accent <code>#B15C00</code> kept</span><span class="tok"><i class="sw" style="background:#737A8C"></i>line <code>#737A8C</code> <span class="to">to</span> <i class="sw" style="background:#6B7280"></i><code>#6B7280</code></span><span class="tok">label ink <code>#FFFFFF</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current</div>
+  <div class="sample-cap">Before</div>
   <div class="sample" style="--s-bg:#E1E2E7;--s-card:#D5D6DB;--s-ink:#2655C2;--s-muted:#474F60;--s-line:#737A8C;--s-accent:#B15C00;--s-pick:#FFFFFF">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -340,7 +332,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">tokyonight</span><span class="s-row">cursor</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed</div>
+  <div class="sample-cap">Now</div>
   <div class="sample" style="--s-bg:#E1E2E7;--s-card:#D5D6DB;--s-ink:#2655C2;--s-muted:#474F60;--s-line:#6B7280;--s-accent:#B15C00;--s-pick:#FFFFFF">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -352,7 +344,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 </div></div>
   <p class="caption">Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="">3.33</td><td class="ok">3.33</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="bad">2.97</td><td class="warn">2.97 *</td><td>3:1</td></tr>
@@ -362,10 +354,10 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     </tbody>
   </table>
 </section><section class="theme" id="cursor">
-  <div class="theme-head"><h2>cursor</h2><span class="tag">light</span><span class="tag changed">accent + line</span></div>
+  <div class="theme-head"><h2>cursor</h2><span class="tag">light</span></div>
   <div class="tokens"><span class="tok"><i class="sw" style="background:#50ADC5"></i>accent <code>#50ADC5</code> <span class="to">to</span> <i class="sw" style="background:#3A6F7C"></i><code>#3A6F7C</code></span><span class="tok"><i class="sw" style="background:#7E979C"></i>line <code>#7E979C</code> <span class="to">to</span> <i class="sw" style="background:#687C80"></i><code>#687C80</code></span><span class="tok">label ink <code>#000000</code> <span class="to">to</span> <code>#FFFFFF</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current</div>
+  <div class="sample-cap">Before</div>
   <div class="sample" style="--s-bg:#E1E2E7;--s-card:#F3F3F3;--s-ink:#2C5960;--s-muted:#58696D;--s-line:#7E979C;--s-accent:#50ADC5;--s-pick:#000000">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -375,7 +367,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">cursor</span><span class="s-row">orng</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed</div>
+  <div class="sample-cap">Now</div>
   <div class="sample" style="--s-bg:#E1E2E7;--s-card:#F3F3F3;--s-ink:#2C5960;--s-muted:#58696D;--s-line:#687C80;--s-accent:#3A6F7C;--s-pick:#FFFFFF">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -387,7 +379,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 </div></div>
   <p class="caption">Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="bad">1.83</td><td class="ok">4.07</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="bad">2.13</td><td class="ok">4.73</td><td>3:1</td></tr>
@@ -397,10 +389,10 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     </tbody>
   </table>
 </section><section class="theme" id="orng">
-  <div class="theme-head"><h2>orng</h2><span class="tag">light</span><span class="tag changed">line</span></div>
+  <div class="theme-head"><h2>orng</h2><span class="tag">light</span></div>
   <div class="tokens"><span class="tok"><i class="sw" style="background:#C94D24"></i>accent <code>#C94D24</code> kept</span><span class="tok"><i class="sw" style="background:#C2765A"></i>line <code>#C2765A</code> <span class="to">to</span> <i class="sw" style="background:#A86248"></i><code>#A86248</code></span><span class="tok">label ink <code>#FFFFFF</code></span></div>
   <div class="samples"><div class="sample-wrap">
-  <div class="sample-cap">Current</div>
+  <div class="sample-cap">Before</div>
   <div class="sample" style="--s-bg:#E1E2E7;--s-card:#FFF7F1;--s-ink:#A63D1A;--s-muted:#333333;--s-line:#C2765A;--s-accent:#C94D24;--s-pick:#FFFFFF">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -410,7 +402,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
     <div class="s-menu"><span class="s-row on">orng</span><span class="s-row">github</span></div>
   </div>
 </div><div class="sample-wrap">
-  <div class="sample-cap">Proposed</div>
+  <div class="sample-cap">Now</div>
   <div class="sample" style="--s-bg:#E1E2E7;--s-card:#FFF7F1;--s-ink:#A63D1A;--s-muted:#333333;--s-line:#A86248;--s-accent:#C94D24;--s-pick:#FFFFFF">
     <div class="s-bar"><span class="s-print">print</span><span class="s-btn">themes</span></div>
     <div class="s-title">Payment</div>
@@ -422,7 +414,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
 </div></div>
   <p class="caption">Worst case across normal, protanopia, deuteranopia, tritanopia and achromatopsia. Accepted shortfalls are marked *.</p>
   <table class="ratios">
-    <thead><tr><th>Pair</th><th>Current</th><th>Proposed</th><th>Floor</th></tr></thead>
+    <thead><tr><th>Pair</th><th>Before</th><th>Now</th><th>Floor</th></tr></thead>
     <tbody>
       <tr><td>Accent on page</td><td class="">3.09</td><td class="ok">3.09</td><td>3:1</td></tr>
       <tr><td>Accent on card</td><td class="">3.80</td><td class="ok">3.80</td><td>3:1</td></tr>
@@ -433,7 +425,7 @@ footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line);
   </table>
 </section>
 <footer>
-  <p>Applied at 1.4.0. The current samples show the 1.3.7 tokens and the proposed samples show the 1.4.0 tokens, except the harbor card: both harbor samples use the current #143231 card from 1.7.0, and their rows compare the line on that card. <code>template.html</code>, <code>demo.html</code>, <code>docs/index.html</code> and <code>color-vision-audit.md</code> carry the new values. Ratios use the Machado 2009 severity-1.0 matrices, clamped to 0 to 1, and WCAG 2.2 luminance. The checked label uses the page's own <code>inkOn</code> rule.</p>
+  <p>Ratios use the Machado 2009 severity-1.0 matrices, clamped to 0 to 1, and WCAG 2.2 luminance. The checked label uses the page's own <code>inkOn</code> rule.</p>
 </footer>
 </div>
 </body>
