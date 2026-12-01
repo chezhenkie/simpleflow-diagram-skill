@@ -27,9 +27,9 @@ Nine themes ship with the template.
 - Dark: github, harbor, solarized, oledblack, ayu.
 - Light: vercel, tokyonight, cursor, orng.
 
-### Shared theme names with the foton md html converter
+### Shared theme names with the foton converter
 
-The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) uses the same nine theme names as this template, although it is a separate program. The six values behind each name are tuned separately for the two page types, so a name can resolve to a slightly different palette in each tool; the divergence is deliberate, because a diagram card and a page of running text carry contrast differently, and the two tables must never be copied into each other or aligned value by value. The toolbar is the compatibility layer: a page from either tool reads the mode and both theme names from the link and resolves them through its own table, so the mode and both picks are kept while each palette stays as tuned. The harbor card fill is the one value kept identical across both. An index can list simpleflow diagrams and converted markdown pages together, and the pick follows the reader from the index into a subpage and back.
+The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) is a separate program with the same nine theme names. Each tool keeps its own six values per theme, tuned for its page type, so one name can resolve to a slightly different palette in the two. A link between the tools carries the mode and both names, and each page resolves them through its own table, so a theme picked in one tool opens in the other. One index can list diagram pages and converted markdown pages together.
 
 ## Sample page
 
@@ -40,9 +40,9 @@ Light, dark and print-friendly theming:
 <a href="https://chezhenkie.github.io/simpleflow-diagram-skill/"><img src="docs/demo-light.png" width="280" alt="Card payment flow in vercel light"></a> <a href="https://chezhenkie.github.io/simpleflow-diagram-skill/"><img src="docs/demo-dark.png" width="280" alt="Card payment flow in ayu dark"></a><br>
 <a href="https://chezhenkie.github.io/simpleflow-diagram-skill/"><img src="docs/demo-github.png" width="280" alt="Card payment flow in github dark"></a> <a href="https://chezhenkie.github.io/simpleflow-diagram-skill/"><img src="docs/demo-print-friendly.png" width="280" alt="Card payment flow in print friendly mode"></a>
 
-## Page controls - Tool Bar
+## Toolbar
 
-Seven native controls, all keyboard operable: `go back` at the left end follows browser history, using the Navigation API where it exists, a `?via=1` arrival marker for local files in Firefox and `history.length` as the fallback, and greys out when there is no earlier page; `print friendly` previews the printed look and restores the theme when off, the mode switch picks light or dark and follows the OS, `dark theme` and `light theme` open a menu where each mode keeps its own pick, and brightness and saturation shift the current theme in seven steps each. The sliders leave the saved theme pick alone. On a phone the bar wraps to two rows, the controls first and the sliders second; the print and back labels and the dividers drop away.
+The toolbar holds seven controls. `go back` sits at the left end, follows browser history and greys out when there is no earlier page. `print friendly` shows the printed colours and restores the theme when switched off. The mode switch picks light or dark, and the page follows the OS until the reader picks. The `dark theme` and `light theme` menus list five and four names, and each mode keeps its own pick. Brightness and saturation shift the current theme in seven steps each and leave the saved pick alone. On a phone the bar wraps to two rows, the controls first and the sliders second, and the back and print labels and the dividers drop. Every local `.html` link carries the mode and both theme names, so a page opened from an index keeps the reader's pick; nothing is stored.
 
 <img src="docs/bar-dark.png" alt="Toolbar in dark mode"><br>
 <img src="docs/bar-light.png" alt="Toolbar in light mode"><br>
@@ -51,13 +51,9 @@ Seven native controls, all keyboard operable: `go back` at the left end follows 
 <img src="docs/slider-dark.png" alt="Brightness and saturation sliders in dark mode"><br>
 <img src="docs/slider-light.png" alt="Brightness and saturation sliders at -1 and +2 in light mode">
 
-## Optional index page
+## Index page
 
-An index page lists the diagram pages and documents in a folder. `agent-skill/index.html` is the template; every page gets a link card with a small inline SVG glyph and its name, so the page loads nothing external. Pages and documents sit in sections by subject, each with a boxed heading; a document list splits into groups such as skill files and other docs. Every document table uses the same fixed column rule, so the Document and Covers columns line up down the page. The project index is live at https://chezhenkie.github.io/simpleflow-diagram-skill/.
-
-The toolbar passes the mode and both theme names into every local `.html` link and reads them on load. The link carries names, not colours, and each page resolves them through its own theme table, so a project can tune its palette while the linked pages stay in sync by name. A page opened from the index keeps the theme; print stays a preview and does not travel. A user change rewrites the current history entry and keeps the arrival marker, so Back and a reload keep the pick. Nothing is stored.
-
-The skill is seven files. A diagram page copied from an older template still works but ignores the query until its toolbar script is updated.
+A folder of finished diagram pages and documents can open on one index page. `agent-skill/index.html` is the template: copy it and fill the page sections and the document tables. Each page becomes a link card with a small inline SVG glyph and its name, so the index loads no external assets. Pages sit in sections by subject, each with a heading over an accent rule, and a document list splits into groups such as skill files and other docs. Every document table uses the same fixed column rule, so the Document and Covers columns line up down the page.
 
 <hr>
 <hr>
