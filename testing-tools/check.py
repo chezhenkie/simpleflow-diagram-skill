@@ -681,7 +681,7 @@ check(not re.search(r"\bv\d+\.\d+", cl), "changelog bare versions")
 check("theme" in cl.lower() and "menu" in cl.lower(), "changelog theme wording")
 
 # README
-check("## Page controls" in rd, "readme page controls")
+check("## Toolbar" in rd, "readme page controls")
 rimgs = [a or b for a, b in re.findall(r'!\[[^\]]*\]\(([^)]+)\)|<img[^>]+src="([^"]+)"', rd)]
 check(len(rimgs) == 11 and all(os.path.isfile(x) for x in rimgs), "readme images")
 check(rd.startswith('<img src="docs/top-toolbar.png"'), "readme opens with the toolbar strip")
@@ -697,7 +697,7 @@ check("docs/demo-dark.png" in rd and "docs/demo-github.png" in rd
 check(rd.count('href="https://chezhenkie.github.io/simpleflow-diagram-skill/"') == 4
       and "CLICK IMAGES TO GO TO GITHUB INDEX PAGE WITH SAMPLES AND DOCS" in rd,
       "readme thumbnails and caps link to the live index")
-check("The project index is live at https://chezhenkie.github.io/simpleflow-diagram-skill/." in rd,
+check("[GITHUB INDEX PAGE SIMPLE FLOW SKILL](https://chezhenkie.github.io/simpleflow-diagram-skill/)" in rd,
       "readme live index link")
 check("CLICK HERE" not in rd and "<table>" not in rd, "readme no index box")
 check("@simpleflow" in rd and "$simpleflow" in rd
@@ -721,10 +721,10 @@ check("## Readability and colour vision" in rd
       and "color-vision-audit-comparison.html" in rd
       and "color-vision-audit.html" not in rd,
       "readme colour vision section")
-check("## Optional index page" in rd, "readme index section")
+check("## Index page" in rd, "readme index section")
 check("agent-skill/index.html" in rd, "readme index shell")
 check("The skill is seven files" in rd and "payload" not in rd, "readme seven files")
-check("keeps the theme" in rd, "readme theme carry")
+check("keeps the reader's pick" in rd, "readme theme carry")
 check("no screenshots" in rd.lower() and "no pdfs" in rd.lower(), "readme no render pass")
 check("a few hundred tokens" in rd, "readme token figure")
 check("written part stays small" in man, "manual cost note")
