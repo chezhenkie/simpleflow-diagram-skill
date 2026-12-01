@@ -48,10 +48,6 @@ Seven native controls, all keyboard operable: `go back` at the left end follows 
 <img src="docs/bar-light.png" alt="Toolbar in light mode"><br>
 <img src="docs/bar-print-friendly.png" alt="Toolbar with print friendly on">
 
-The toolbar in dark, in light and with print friendly on.
-
-The sliders in dark, and in light at -1 and +2:
-
 <img src="docs/slider-dark.png" alt="Brightness and saturation sliders in dark mode"><br>
 <img src="docs/slider-light.png" alt="Brightness and saturation sliders at -1 and +2 in light mode">
 
