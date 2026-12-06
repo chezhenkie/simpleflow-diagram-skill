@@ -688,9 +688,9 @@ check("theme" in cl.lower() and "menu" in cl.lower(), "changelog theme wording")
 # README
 check("## Toolbar" in rd, "readme page controls")
 rimgs = [a or b for a, b in re.findall(r'!\[[^\]]*\]\(([^)]+)\)|<img[^>]+src="([^"]+)"', rd)]
-check(len(rimgs) == 11 and all(os.path.isfile(x) for x in rimgs), "readme images")
-check(rd.startswith('<img src="docs/top-toolbar.png"'), "readme opens with the toolbar strip")
-check('<img src="docs/top-diagram.png" alt=' in rd.split('\n\n')[0], "readme diagram strip under the bar")
+check(len(rimgs) == 10 and all(os.path.isfile(x) for x in rimgs), "readme images")
+check(rd.startswith('<a href="https://chezhenkie.github.io/simpleflow-diagram-skill/"><img src="docs/readme-hero.png"'), "readme opens with the linked hero")
+check('alt="Card payment flow page split into four diagonal bands:' in rd.split('\n\n')[0], "readme hero names the split")
 check(rd.count('width="280"') == 4, "readme sample thumbnails")
 check(rd.count('width="400"') == 0, "readme closeups unscaled")
 check("docs/bar-dark.png" in rd and "docs/bar-light.png" in rd
@@ -699,9 +699,9 @@ check("docs/slider-dark.png" in rd and "docs/slider-light.png" in rd,
       "readme slider closeups")
 check("docs/demo-dark.png" in rd and "docs/demo-github.png" in rd
       and "docs/demo-print-friendly.png" in rd, "readme demo states")
-check(rd.count('href="https://chezhenkie.github.io/simpleflow-diagram-skill/"') == 4
+check(rd.count('href="https://chezhenkie.github.io/simpleflow-diagram-skill/"') == 5
       and "CLICK IMAGES TO GO TO GITHUB INDEX PAGE WITH SAMPLES AND DOCS" in rd,
-      "readme thumbnails and caps link to the live index")
+      "readme hero and thumbnails link to the live index")
 check("[GITHUB INDEX PAGE SIMPLE FLOW SKILL](https://chezhenkie.github.io/simpleflow-diagram-skill/)" in rd,
       "readme live index link")
 check("CLICK HERE" not in rd and "<table>" not in rd, "readme no index box")

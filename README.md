@@ -1,5 +1,4 @@
-<img src="docs/top-toolbar.png" width="682" alt="Toolbar with go back, print friendly, the mode switch, the two theme menus and the brightness and saturation sliders">
-<img src="docs/top-diagram.png" alt="Card payment flow with a risk score side channel and the issuer response card">
+<a href="https://chezhenkie.github.io/simpleflow-diagram-skill/"><img src="docs/readme-hero.png" alt="Card payment flow page split into four diagonal bands: harbor dark, vercel light, ayu dark and print friendly"></a>
 
 # simpleflow diagram
 
