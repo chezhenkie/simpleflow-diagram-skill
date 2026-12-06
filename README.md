@@ -42,10 +42,13 @@ Light, dark and print-friendly theming:
 
 ## Toolbar
 
-The toolbar holds seven controls. `go back` sits at the left end, follows browser history and greys out when there is no earlier page. `print friendly` shows the printed colours and restores the theme when switched off. The mode switch picks light or dark, and the page follows the OS until the reader picks. The `dark theme` and `light theme` menus list five and four names, and each mode keeps its own pick. Brightness and saturation shift the current theme in seven steps each and leave the saved pick alone. On a phone the bar wraps to two rows, the controls first and the sliders second, and the back and print labels and the dividers drop. Every local `.html` link carries the mode and both theme names, so a page opened from an index keeps the reader's pick; nothing is stored.
+The toolbar holds seven controls. `go back` sits at the left end, follows browser history and greys out when there is no earlier page. The mode switch picks light or dark, and the page follows the OS until the reader picks. The `dark theme` and `light theme` menus list five and four names, and each mode keeps its own pick. Brightness and saturation shift the current theme in seven steps each and leave the saved pick alone. On a phone the bar wraps to two rows, the controls first and the sliders second, and the back and print labels and the dividers drop. Every local `.html` link carries the mode and both theme names, so a page opened from an index keeps the reader's pick; nothing is stored.
 
 <img src="docs/bar-dark.png" alt="Toolbar in dark mode"><br>
-<img src="docs/bar-light.png" alt="Toolbar in light mode"><br>
+<img src="docs/bar-light.png" alt="Toolbar in light mode">
+
+`print friendly` shows the printed colours and restores the theme when switched off.
+
 <img src="docs/bar-print-friendly.png" alt="Toolbar with print friendly on">
 
 <img src="docs/slider-dark.png" alt="Brightness and saturation sliders in dark mode"><br>
