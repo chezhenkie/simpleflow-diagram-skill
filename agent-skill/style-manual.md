@@ -30,6 +30,8 @@ A theme is six values: `bg` page, `card` card and tag fill, `ink` page text and 
 
 Nine themes ship in the template: five dark and four light. Dark: `harbor`, `github`, `solarized`, `oledblack`, `ayu`. Light: `vercel`, `tokyonight`, `cursor`, `orng`. Light opens on `vercel`, dark on `harbor`.
 
+The nine names are shared with the foton md html converter for interoperability; the six values are not. Each tool tunes and applies its own table for its page, and the toolbars differ: the converter has a serif switch and sets running text, while a diagram page has no font control and carries cards and captions. The two tables stay apart; never copy one into the other or align them value by value.
+
 Five mark pairs keep a small shortfall under colour-vision simulation and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.
 
 - The agent does not pick, mix or author colors. The theme script in `template.html` writes the six values as CSS custom properties.

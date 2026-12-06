@@ -29,7 +29,7 @@ Nine themes ship with the template.
 
 ### Shared theme names with the foton converter
 
-The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) is a separate program with the same nine theme names. Each tool keeps its own six values per theme, tuned for its page type, so one name can resolve to a slightly different palette in the two. A link between the tools carries the mode and both names, and each page resolves them through its own table, so a theme picked in one tool opens in the other. One index can list diagram pages and converted markdown pages together.
+The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) is a separate program with the same nine theme names. The names are shared for interoperability: a link carries the mode and both names, and each page resolves them through its own table, so a theme picked in one tool opens in the other. The six values behind a name are tuned and applied for the page itself, and the two toolbars differ: the converter has a serif switch and sets running text, while a diagram page has no font control and carries cards and captions. The two tables stay apart; they are never copied into each other or aligned value by value. One index can list diagram pages and converted markdown pages together.
 
 ## Sample page
 
