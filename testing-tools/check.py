@@ -158,6 +158,11 @@ check(re.search(r"\.menu\s*\{[^}]*top:\s*21px", demo) is not None, "menu below b
 check(re.search(r"\.menu\.open\s*\{\s*display:\s*flex;\s*\}", demo) is not None, "menu open state")
 check(re.search(r'\.menu button\[aria-checked="true"\]\s*\{[^}]*background:\s*var\(--accent\)', demo)
       is not None, "menu selected uses accent")
+check(re.search(r'html\[data-theme="dark"\] \.menu button:hover:not\(\[aria-checked="true"\]\),\s*'
+                r'html\[data-theme="dark"\] \.menu button:focus-visible:not\(\[aria-checked="true"\]\)\s*'
+                r'\{[^}]*background:\s*color-mix\(in srgb,\s*var\(--accent\) 20%,\s*var\(--page-bg\)\)'
+                r'[^}]*color:\s*var\(--page-ink\)', demo) is not None,
+      "dark menu hover takes the accent tint")
 check(re.search(r"\.toggle\s*\{[^}]*width:\s*44px;[^}]*height:\s*20px", demo) is not None,
       "mode switch 44 x 20")
 check(re.search(r"\.toggle-thumb\s*\{[^}]*width:\s*16px;[^}]*height:\s*16px", demo) is not None,
@@ -228,7 +233,7 @@ if raw:
     except Exception:
         themes = {}
 check(set(themes) == {"dark", "light"}, "theme table has two modes")
-DARK = ["github", "harbor", "solarized", "oledblack", "ayu"]
+DARK = ["harbor", "github", "solarized", "oledblack", "ayu"]
 LIGHT = ["vercel", "tokyonight", "cursor", "orng"]
 check(list(themes.get("dark", {})) == DARK, "five dark themes in order")
 check(list(themes.get("light", {})) == LIGHT, "four light themes in order")
@@ -243,11 +248,11 @@ for mode in ("dark", "light"):
 root_css = re.search(r":root\s*\{(.*?)\}", demo, re.S).group(1)
 dark_css = re.search(r'html\[data-theme="dark"\]\s*\{(.*?)\}', demo, re.S).group(1)
 cur = themes.get("light", {}).get("vercel", {})
-ayu = themes.get("dark", {}).get("github", {})
+harb = themes.get("dark", {}).get("harbor", {})
 for key, var in (("bg", "page-bg"), ("card", "card"), ("ink", "ink"),
                  ("muted", "muted"), ("line", "line"), ("accent", "accent")):
     check(one_hex(root_css, var) == cur.get(key, "").lower(), "vercel default " + var)
-    check(one_hex(dark_css, var) == ayu.get(key, "").lower(), "github default " + var)
+    check(one_hex(dark_css, var) == harb.get(key, "").lower(), "harbor default " + var)
 check("--mint" not in demo and "--page-mint" not in demo, "no mint token")
 check(".diagram" not in demo, "no per-section palette class")
 check(not re.search(r'\.d\d\s*\{', demo), "no palette slot rules")
@@ -674,7 +679,7 @@ check(r.returncode == 1 and "main row" in r.stdout, "validator catches an off-gr
 
 # Changelog
 versions = re.findall(r"^## (\d+\.\d+\.\d+)$", cl, re.M)
-check(versions == ["1.7.2", "1.7.1", "1.7.0", "1.6.1", "1.6.0", "1.5.2", "1.5.1", "1.5.0", "1.4.0", "1.3.7", "1.3.6", "1.3.5", "1.3.4", "1.3.3", "1.3.2", "1.3.1", "1.3.0", "1.2.0", "1.1.0", "1.0.0", "0.7.0", "0.6.0", "0.5.0", "0.4.0", "0.3.0", "0.2.0", "0.1.0"],
+check(versions == ["1.7.3", "1.7.2", "1.7.1", "1.7.0", "1.6.1", "1.6.0", "1.5.2", "1.5.1", "1.5.0", "1.4.0", "1.3.7", "1.3.6", "1.3.5", "1.3.4", "1.3.3", "1.3.2", "1.3.1", "1.3.0", "1.2.0", "1.1.0", "1.0.0", "0.7.0", "0.6.0", "0.5.0", "0.4.0", "0.3.0", "0.2.0", "0.1.0"],
       "changelog versions newest first")
 check(not re.search(r"\b(19|20)\d\d\b", cl), "changelog no dates")
 check(not re.search(r"\bv\d+\.\d+", cl), "changelog bare versions")

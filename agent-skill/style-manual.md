@@ -28,7 +28,7 @@ footer          empty, draws the closing rule; text is optional
 
 A theme is six values: `bg` page, `card` card and tag fill, `ink` page text and card titles, `muted` descriptions, captions, connectors, footer and toolbar ink, `line` card and tag borders and toolbar lines, `accent` title rule, focus border and action arrow.
 
-Nine themes ship in the template: five dark and four light. Dark: `github`, `harbor`, `solarized`, `oledblack`, `ayu`. Light: `vercel`, `tokyonight`, `cursor`, `orng`. Light opens on `vercel`, dark on `github`.
+Nine themes ship in the template: five dark and four light. Dark: `harbor`, `github`, `solarized`, `oledblack`, `ayu`. Light: `vercel`, `tokyonight`, `cursor`, `orng`. Light opens on `vercel`, dark on `harbor`.
 
 Five mark pairs keep a small shortfall under colour-vision simulation and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.
 

@@ -127,7 +127,7 @@ function names(el) {
   return el.children.map(function (c) { return c.textContent; }).join(',');
 }
 
-var DARK = 'github,harbor,solarized,oledblack,ayu';
+var DARK = 'harbor,github,solarized,oledblack,ayu';
 var LIGHT = 'vercel,tokyonight,cursor,orng';
 
 var c = makeContext(false);
@@ -138,11 +138,11 @@ ok(c.mode.classList.contains('on') === true, 'initial light thumb');
 ok(c.bg() === '#E1E2E7', 'initial vercel background');
 ok(names(c.darkMenu) === DARK, 'dark menu names');
 ok(names(c.lightMenu) === LIGHT, 'light menu names');
-ok(c.darkMenu.children[0].getAttribute('aria-checked') === 'true', 'dark default github marked');
+ok(c.darkMenu.children[0].getAttribute('aria-checked') === 'true', 'dark default harbor marked');
 ok(c.darkMenu.children[4].getAttribute('aria-checked') === 'false', 'ayu not marked by default');
 ok(c.lightMenu.children[0].getAttribute('aria-checked') === 'true', 'light default vercel marked');
 ok(c.lightMenu.children[1].getAttribute('aria-checked') === 'false', 'tokyonight not marked by default');
-ok(c.link.getAttribute('href') === 'other-page.html?mode=light&dark=github&light=vercel&via=1',
+ok(c.link.getAttribute('href') === 'other-page.html?mode=light&dark=harbor&light=vercel&via=1',
    'link carries the initial picks');
 ok(c.docLink.getAttribute('href') === 'notes.md', 'non-page links untouched');
 ok(c.back.disabled === true, 'back disabled with no earlier page');
@@ -169,7 +169,7 @@ ok(c.root.style.props['--accent'] === '#AD720A', 'saturation back to the shipped
 c.mq.set(true);
 ok(c.root.getAttribute('data-theme') === 'dark', 'os change to dark');
 ok(c.mode.getAttribute('aria-checked') === 'false', 'os dark aria');
-ok(c.bg() === '#0D1117', 'os dark uses github');
+ok(c.bg() === '#0F1A2B', 'os dark uses harbor');
 c.mq.set(false);
 ok(c.bg() === '#E1E2E7', 'os back to vercel');
 
@@ -189,27 +189,27 @@ ok(c.darkBtn.focused === true, 'escape returns focus to the theme button');
 
 c.darkBtn.click();
 c.darkMenu.children[0].click();
-ok(c.root.getAttribute('data-theme') === 'dark', 'pick github switches to dark');
-ok(c.bg() === '#0D1117', 'github background applied');
-ok(c.darkMenu.children[0].getAttribute('aria-checked') === 'true', 'github marked');
+ok(c.root.getAttribute('data-theme') === 'dark', 'pick harbor switches to dark');
+ok(c.bg() === '#0F1A2B', 'harbor background applied');
+ok(c.darkMenu.children[0].getAttribute('aria-checked') === 'true', 'harbor marked');
 ok(c.darkMenu.children[4].getAttribute('aria-checked') === 'false', 'ayu unmarked');
 ok(c.darkMenu.classList.contains('open') === false, 'menu closes after pick');
 ok(c.darkBtn.getAttribute('aria-expanded') === 'false', 'button collapsed after pick');
 
 c.mode.click();
 ok(c.bg() === '#E1E2E7', 'mode switch returns to vercel');
-ok(c.window.history.url === '?mode=light&dark=github&light=vercel',
+ok(c.window.history.url === '?mode=light&dark=harbor&light=vercel',
    'mode change rewrites the history entry');
 c.lightBtn.click();
 c.lightMenu.children[1].click();
 ok(c.root.style.props['--line'] === '#6B7280', 'tokyonight light line applied');
-ok(c.link.getAttribute('href') === 'other-page.html?mode=light&dark=github&light=tokyonight&via=1',
+ok(c.link.getAttribute('href') === 'other-page.html?mode=light&dark=harbor&light=tokyonight&via=1',
    'link follows a theme pick');
-ok(c.window.history.url === '?mode=light&dark=github&light=tokyonight',
+ok(c.window.history.url === '?mode=light&dark=harbor&light=tokyonight',
    'theme pick rewrites the history entry');
 c.mode.click();
-ok(c.bg() === '#0D1117', 'github remembered across mode switch');
-ok(c.window.history.url === '?mode=dark&dark=github&light=tokyonight',
+ok(c.bg() === '#0F1A2B', 'harbor remembered across mode switch');
+ok(c.window.history.url === '?mode=dark&dark=harbor&light=tokyonight',
    'mode change from a pick rewrites the entry');
 c.mq.set(true);
 c.mq.set(false);
@@ -228,7 +228,7 @@ c.bri.value = '0';
 c.bri.handlers.input();
 c.print.click();
 ok(c.root.getAttribute('data-print') === 'off', 'print off');
-ok(c.bg() === '#0D1117', 'print off restores github');
+ok(c.bg() === '#0F1A2B', 'print off restores harbor');
 ok(c.root.style.props['--thumb'] === '#2E2E2E', 'print off restores dark thumb');
 ok(c.root.style.props['--thumb-line'] === '#777777', 'print off restores dark thumb line');
 ok(c.print.getAttribute('aria-pressed') === 'false', 'print aria off');
@@ -243,14 +243,14 @@ ok(b.back.disabled === false, 'back enabled with an earlier page');
 b.back.click();
 ok(b.window.history.backCalled === true, 'back calls browser history');
 
-var n = makeContext(false, '?mode=light&dark=github&light=vercel&via=1', 2);
+var n = makeContext(false, '?mode=light&dark=harbor&light=vercel&via=1', 2);
 n.window.navigation = { canGoBack: false };
 n.window.location.protocol = 'file:';
 run(n);
 ok(n.back.disabled === false, 'back enabled by the marker on a local file');
 ok(n.back.title === 'Go back', 'marker title follows the state');
 
-var nl = makeContext(false, '?mode=light&dark=github&light=vercel&via=1', 1);
+var nl = makeContext(false, '?mode=light&dark=harbor&light=vercel&via=1', 1);
 nl.window.navigation = { canGoBack: false };
 nl.window.location.protocol = 'file:';
 run(nl);
@@ -261,7 +261,7 @@ na.window.navigation = { canGoBack: true };
 run(na);
 ok(na.back.disabled === false, 'navigation api reports a back entry');
 
-var nx = makeContext(false, '?mode=light&dark=github&light=vercel&via=1', 2);
+var nx = makeContext(false, '?mode=light&dark=harbor&light=vercel&via=1', 2);
 nx.window.navigation = { canGoBack: false };
 run(nx);
 ok(nx.back.disabled === true, 'marker ignored outside a local file');
@@ -281,7 +281,7 @@ ok(s.back.title === 'Go back', 'back title follows the state');
 var d = makeContext(true);
 run(d);
 ok(d.root.getAttribute('data-theme') === 'dark', 'initial os dark theme');
-ok(d.bg() === '#0D1117', 'initial os dark github');
+ok(d.bg() === '#0F1A2B', 'initial os dark harbor');
 ok(d.mode.getAttribute('aria-checked') === 'false', 'initial os dark aria');
 ok(d.print.getAttribute('aria-pressed') === 'false', 'initial print off');
 d.mq.set(false);
@@ -310,7 +310,7 @@ ok(!('change' in p.mq.handlers), 'no os listener when the link carries the mode'
 p.mq.set(false);
 ok(p.root.getAttribute('data-theme') === 'dark', 'link state survives an os change');
 p.darkMenu.children[0].click();
-ok(p.window.history.url === '?mode=dark&dark=github&light=cursor&via=1',
+ok(p.window.history.url === '?mode=dark&dark=harbor&light=cursor&via=1',
    'arrival marker survives a theme pick');
 
 if (failures) {

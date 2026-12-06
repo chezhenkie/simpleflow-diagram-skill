@@ -24,7 +24,7 @@ The direct link to the palette corrections under colour vision simulation.
 
 Nine themes ship with the template.
 
-- Dark: github, harbor, solarized, oledblack, ayu.
+- Dark: harbor, github, solarized, oledblack, ayu.
 - Light: vercel, tokyonight, cursor, orng.
 
 ### Shared theme names with the foton converter

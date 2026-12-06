@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.3
+
+### Changes
+
+* Dark mode opens on `harbor`, which is first in the dark theme menu; light mode still opens on `vercel`.
+* A dark theme menu row takes the accent at 20 percent over the page fill, with page ink for the label, on hover or focus. The checked row keeps its accent fill.
+
 ## 1.7.2
 
 ### Changes
