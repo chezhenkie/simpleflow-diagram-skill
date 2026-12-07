@@ -11,7 +11,7 @@ An agent skill that turns a process into a flow diagram, or a system into a map,
 - Testing: multiple sub-agent runs followed a fixed cycle of run, evaluate, compare, edit, repeat, and the defects became rules, budgets and checklist lines.
 - Diagram size: one main path of up to seven rows, with a fork or side boxes only where needed; a longer flow becomes a second diagram on the same page without reading the template again.
 - Switching themes: light, dark and print friendly are one click away, and the choice carries into linked pages.
-- Checks: no screenshots, no PDFs, no renders per theme; the agent checks the cards by reading and opens the page once for you.
+- Checks: one light screenshot after the read for both modes, plus one confirmation shot after a repair; a map gets a second edit and a third shot; no PDFs and no renders per theme.
 
 ## Readability and colour vision
 
@@ -86,7 +86,7 @@ Codex scans `.agents/skills` from the current folder up to the repository root. 
 
 ## Use
 
-Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout rules and `agent-skill/sample-topology.html` is the filled reference.
+Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout rules, manual section 15 holds the runtime container and small label box rules, and `agent-skill/sample-topology.html` is the filled reference.
 
 For an index of several pages and documents, the agent copies `agent-skill/index.html` and fills the page sections and the document tables; manual section 14 covers the glyph rules, the group split and the budgets.
 
@@ -111,9 +111,9 @@ Example request: `Draw the request path as a flow diagram in the house style.`
 | `agent-skill/template.html` | Starting page to copy; marked space for the diagram |
 | `agent-skill/index.html` | Starting page for an index; sectioned groups of link cards and document tables |
 | `agent-skill/demo.html` | Filled reference page: card payment flow with a side channel, a split and a return |
-| `agent-skill/freeform-maps.md` | Map and topology rules for yolo mode |
-| `agent-skill/sample-topology.html` | Filled map reference with a container map and a parts table |
-| `agent-skill/style-manual.md` | Theme rules, grid, type scale, card anatomy, connectors, validation |
+| `agent-skill/freeform-maps.md` | Freeform map mode layout, copy and check rules |
+| `agent-skill/sample-topology.html` | Filled map reference with a system map and a parts table |
+| `agent-skill/style-manual.md` | Theme rules, grid, type scale, card anatomy, connectors, runtime containers, label boxes, validation |
 | `testing-tools/` | Static checks, page validator and toolbar test |
 | `docs/` | GitHub Pages index, demo copy, converted documents and screenshots |
 | `CHANGELOG.md` | Version history |

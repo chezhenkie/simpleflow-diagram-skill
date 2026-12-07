@@ -486,6 +486,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>Note: the rule that drives the diagram, not a walkthrough.</li>
 <li>Tag: the invariant or verdict shape in one line, as in <code>one run ends in one verdict: finished, failed rc, or stopped by escape</code>.</li>
 <li>Footer: what the paths share, or the one guarantee that holds across them.</li>
+<li>A planned step is marked planned; a proposed or rejected shape is a separate section marked not adopted, never a step in the current path.</li>
 <li>The copy follows the writing rules in SKILL.md; keys and literal input render in straight single quotes: &#39;s&#39;, &#39;0&#39;, &#39;ready&#39;.</li>
 </ul>
 <h2><span class="num">10</span>10. Diagram body</h2>
@@ -533,8 +534,8 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <p>Below the last diagram the page has free space. Fill it only when the content needs it: a table, two tables side by side, a paragraph with its own header, an inline chart, or any mix. The only constraint is the content width; there is no class set and no further rule. <code>docs/sample-build-release.html</code> is one use.</p>
 <h2><span class="num">11</span>11. Validation</h2>
 <div class="rule"></div>
-<p>The page is right when it follows the numbers in sections 5 to 8 and keeps <code>template.html</code> unchanged: head script, token block, toolbar, toolbar script and print rules. Check the written part by reading it once, by eye: geometry, arrows and captions, text baselines and budgets, the tag and viewBox height, the focus and accents, the loop lanes and the marker ids. Do not count, grep, diff or hash the page with commands, and do not compare it against the template; a check is a read, not a measurement. A diagram added to a page that already holds one needs only its own section checked. A defect found in the read gets one repair edit, and a defect that survives that edit is named in the reply to the user rather than chased in another pass.</p>
-<p>The template, the toolbar, the themes and the print view are fixed and checked once in the repository. Do not re-check them per page, take screenshots or make PDFs. Open the finished page once for the user; the user&#39;s eye is the last check.</p>
+<p>The page is right when it follows the numbers in sections 5 to 8 and keeps <code>template.html</code> unchanged: head script, token block, toolbar, toolbar script and print rules. Check the written part by reading it once, by eye: geometry, arrows and captions, text baselines and budgets, the tag and viewBox height, the focus and accents, the loop lanes and the marker ids. Do not count, grep, diff or hash the page with commands, and do not compare it against the template; a check is a read, not a measurement. A diagram added to a page that already holds one needs only its own section checked. Take one light screenshot with <code>?mode=light</code> after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives that edit is named in the reply to the user rather than chased in another pass; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md, which allows a second edit and a third shot.</p>
+<p>The template, the toolbar, the themes and the print view are fixed and checked once in the repository. Do not re-check them per page and make no PDFs or theme-by-theme renders; the page check is the read and the one light screenshot described above. Open the finished page once for the user; the user&#39;s eye is the last check.</p>
 <h2><span class="num">12</span>12. Checklist</h2>
 <div class="rule"></div>
 <ul>
@@ -551,7 +552,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>[ ] Tag optional at 300, 470 wide, 26 high, last top + 98 with viewBox at tag y + 32, or last top + 102; tag text at y+17.</li>
 <li>[ ] Marker ids unique on the page, prefixed by section, and defined for every arrowhead.</li>
 <li>[ ] One theme for the page, no section class, no per-diagram colors; two inline scripts, template copied byte for byte; no external assets, network URLs or storage.</li>
-<li>[ ] Written part checked by reading; the page opened once for the user; no per-page theme, menu or print pass.</li>
+<li>[ ] Written part checked by reading; one light shot after the read, one repair edit and one confirmation shot; the page opened once for the user; no per-page theme, menu or print pass.</li>
 </ul>
 <h2><span class="num">13</span>13. Toolbar and modes</h2>
 <div class="rule"></div>
@@ -606,6 +607,31 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>Height comes from the viewBox, not from the eye: <code>330 + (iframe width - 42) * H / 1040</code>, rounded up to the next 20, where <code>H</code> is the viewBox height. The 330 is the page chrome outside the svg: main padding, title, subtitle, section head and note, with room for an optional footer. An 808-high diagram in a 926 px column lands on 1020.</li>
 <li>The box keeps the page&#39;s own toolbar and theme. The host&#39;s mode is not pushed into it, and the toolbar scrolls with the box, not the window.</li>
 <li>A host rebuilt from Markdown loses the line, so it is added again after conversion. No print variant and no second copy.</li>
+</ul>
+<h2><span class="num">15</span>15. Runtime containers and label boxes</h2>
+<div class="rule"></div>
+<p>These rules apply to a flow page or a map page when the element appears. A flow page keeps its grid; a map page places the elements freely and the map guide covers the placement.</p>
+<p>A stack is a large solid card that groups parts; it is not a runtime container. A runtime container is the Docker or Podman container that runs the workload.</p>
+<ul>
+<li>A stack and a nested panel use a solid 1.2 px <code>var(--line)</code> border, <code>rx=&quot;6&quot;</code> for a stack and <code>rx=&quot;3&quot;</code> for a panel; a focus stack keeps the shape and takes the 2 px accent border. A stack never gets a dashed border.</li>
+<li>A runtime container uses a <code>card</code> rect at <code>rx=&quot;3&quot;</code> with <code>var(--line)</code>, <code>stroke-width=&quot;3&quot;</code> and <code>stroke-dasharray=&quot;10 6&quot;</code>. One dashed border per runtime container. The border is never the accent or focus colour.</li>
+<li>The runtime container&#39;s title sits inside the card; do not put a top-edge label on it. An inline label may name the runtime.</li>
+<li>A focus card is never a runtime container; mark the part inside that owns the state. The accent border marks one focus only.</li>
+<li>A connector stops before a runtime container border. To reach a box inside a stack, cross the stack border only at a gap between boxes.</li>
+</ul>
+<p>The small label box is a <code>tag</code> rect with <code>.side</code> text: a top-edge label on a stack or focus card, an inline label inside a card, or a technology badge. It is not the flow tag, which carries the verdict line. It is the only text that is forced lower case.</p>
+<table><thead><tr><th>box</th><th>height</th><th>left/right</th><th>top/bottom</th><th>baseline</th></tr></thead><tbody>
+<tr><td>top-edge label</td><td>26</td><td>12</td><td>6</td><td>+16</td></tr>
+<tr><td>inline label</td><td>22</td><td>8</td><td>4</td><td>+15</td></tr>
+<tr><td>technology badge</td><td>16</td><td>6</td><td>2</td><td>+12</td></tr>
+</tbody></table>
+<ul>
+<li>Every small label box is lower case, including acronyms and product names. Card titles and descriptions keep their normal spelling.</li>
+<li>Size the box from the text: a top-edge label is text width plus 24, an inline label text width plus 16, and a technology badge is the fixed 26 x 16 shape with a short label such as <code>js</code>. At the 11.5 px label size, estimate 6 px per character plus the insets, then measure.</li>
+<li>The box also keeps its left and right inset from the parent card: 12 px for a 26 px top-edge label and 8 px for a 22 px inline label. A label box flush with the parent&#39;s side is a defect. If the text does not fit inside the parent width minus twice the inset, widen the parent or shorten the label; never push the box to the edge.</li>
+<li>Keep one line. If it does not fit, widen the box or cut a word; never shrink the text, add an ellipsis or let the label leave its parent.</li>
+<li>A top-edge label carries the product and stack, or the stack name: <code>product   stack</code> with three spaces. A focus card label follows the same rule. An inline label carries one fact: a version, runtime, state or count. A badge names one technology.</li>
+<li>A label is not a sentence: no trailing period and no marketing line. Name a product stack with its current product name, not a repository folder or a superseded name.</li>
 </ul>
   </main>
 </div>

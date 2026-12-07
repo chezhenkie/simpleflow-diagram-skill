@@ -380,8 +380,8 @@ for doc in ("SKILL.html", "style-manual.html", "freeform-maps.html",
     check('href="%s"' % doc in live, "pages index document " + doc)
 check(live.count('<nav class="grid" aria-label="sample diagrams">') == 1
       and live.count('<section aria-labelledby="sample-diagrams">') == 1
-      and live.count('<nav class="grid" aria-label="yolo map making mode sample">') == 1
-      and live.count('<section aria-labelledby="yolo-map-sample">') == 1
+      and live.count('<nav class="grid" aria-label="freeform map mode sample">') == 1
+      and live.count('<section aria-labelledby="freeform-map-sample">') == 1
       and live.count('<section aria-labelledby="skill-files">') == 1
       and live.count('<section aria-labelledby="other-docs">') == 1, "pages index four sections")
 check(live.count('class="entry"') == 4 and live.count('class="glyph"') == 4, "pages index four entries")
@@ -583,7 +583,7 @@ check("## Writing rules" in skill and "Plain English for a competent colleague" 
 check("## Page types" in skill, "skill page types")
 check("manual section 14" in skill and "index.html" in skill and "iframe" in skill,
       "skill index chapter and embed")
-check("no screenshots" in low and "no pdf" in low, "skill no render pass")
+check("one light screenshot" in low and "no pdf" in low, "skill render rule")
 check("by reading" in low and "manual section 11 holds the check rules" in low,
       "skill step 7 names the read method")
 check("count, grep, diff or hash" in man.lower()
@@ -619,6 +619,9 @@ check("## 14. Index pages" in man and "### Embedding a page" in man, "manual ind
 check("copy `index.html` instead of `template.html`" in man, "manual index shell")
 check('class="glyph"' in man and "104 x 56" in man, "manual glyph rules")
 check("?mode=...&dark=...&light=..." in man, "manual index link query")
+check("## 15. Runtime containers and label boxes" in man, "manual container and label section")
+check('stroke-dasharray="10 6"' in man, "manual runtime container border")
+check("flush with the parent's side" in man, "manual label parent inset")
 check("empty `footer`" in skill and "empty `<footer>`" in man,
       "skill and manual keep the footer line")
 check("space below the diagrams is free" in skill.lower() and "free space" in man.lower(),
@@ -631,7 +634,7 @@ check("first column at 32 percent" in man and "line up across every section" in 
       "manual shared document columns")
 check("## Writing rules" in skill and "writing rules in SKILL.md" in man,
       "skill and manual name the writing rules")
-check("screenshots" in man.lower() and "pdfs" in man.lower(), "manual no render pass")
+check("one light screenshot" in man.lower() and "pdfs" in man.lower(), "manual render rule")
 check("Switch light and dark" not in man, "manual no per-page theme pass")
 check("both foldouts opened" not in man, "manual checklist no per-page render")
 check("demo.html" in man and "template.html" in man, "manual file references")
@@ -731,7 +734,7 @@ check("## Index page" in rd, "readme index section")
 check("agent-skill/index.html" in rd, "readme index shell")
 check("The skill is seven files" in rd and "payload" not in rd, "readme seven files")
 check("keeps the reader's pick" in rd, "readme theme carry")
-check("no screenshots" in rd.lower() and "no pdfs" in rd.lower(), "readme no render pass")
+check("one light screenshot" in rd.lower() and "no pdfs" in rd.lower(), "readme render rule")
 check("a few hundred tokens" in rd, "readme token figure")
 check("written part stays small" in man, "manual cost note")
 

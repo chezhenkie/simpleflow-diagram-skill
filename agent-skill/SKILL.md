@@ -14,9 +14,9 @@ One self-contained `.html` page per topic, or one page with several diagrams. St
 - Index page: copy `index.html`; manual section 14 applies. It lists the diagram pages and documents of one folder in sections by subject: one link card each with a small inline glyph and its name, no description, and a document table per group. The mode and both theme names travel in every local page link.
 - Embedded page: one finished page can sit inside another HTML page as one iframe placed before the host's closing `</main>`. It keeps its own toolbar and theme, sits in the same folder or below, and takes a height from manual section 14. No second copy.
 
-## yolo mode - making freeform maps
+## freeform map mode
 
-A map page starts from `template.html` and drops the flow grid. Use it when the subject is a system rather than a sequence: containers inside containers, components side by side, a core with its clients. The map is judged by its topology, so the layout may take the room the system needs; the writing rules below still hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout rules, and [sample-topology.html](sample-topology.html) is the filled reference.
+A map page starts from `template.html` and drops the flow grid. Use it when the subject is a system rather than a sequence: stacks or zones inside a host, a runtime container inside its stack, components side by side, a core with its clients. The map is judged by its topology, so the layout may take the room the system needs; the writing rules below still hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout rules, manual section 15 holds the runtime container and label box rules, and [sample-topology.html](sample-topology.html) is the filled reference.
 
 ## Goals
 
@@ -50,7 +50,7 @@ The page copy follows these writing rules: the subtitle, the group names, the en
 4. Keep the grid in manual section 5: main column, pitch, card heights, tag, side boxes, split row and merge.
 5. Fill text within the manual section 6 budgets, written three characters under each limit.
 6. Mark one focus card and zero to two accent connectors per diagram. Solid for the main path, dashed for side channels, dotted for returns.
-7. Check the written part by reading it once, by eye, against the manual section 12 checklist; manual section 11 holds the check rules. On a page that already holds a diagram, read only the new section. A defect found in the read gets one repair edit; a defect that survives it is named in the reply to the user. Open the page once when it is done; if it is already open, let the user refresh.
+7. Check the written part by reading it once, by eye, against the manual section 12 checklist; manual section 11 holds the check rules. On a page that already holds a diagram, read only the new section. Take one light screenshot with `?mode=light` after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives it is named in the reply to the user; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md, which allows a second edit and a third shot. Open the page once when it is done; if it is already open, let the user refresh.
 8. After the user has viewed the page, ask whether the diagram file can be deleted. Do not delete it unasked.
 
 ## Themes and modes
@@ -70,12 +70,12 @@ The page copy follows these writing rules: the subtitle, the group names, the en
 - Toolbar: fixed, 24 px high, page background fill, no divider. Back button with a thin left arrow and lowercase `go back` at the left end, disabled until the tab has an earlier page; the other controls right aligned: print toggle labelled `print friendly`, mode switch, the `dark theme` and `light theme` menus, and the brightness and saturation sliders. Native controls, keyboard operable, labeled.
 - Colors only through `var(--...)`. Tokens live on `:root`; the print override comes last.
 - Marker ids unique per page, prefixed by section. Pair each line class with the matching arrowhead.
-- Open a finished page once for the user. No screenshots, no PDFs, no theme-by-theme renders; the template is checked in the repository, not on every page.
+- Open a finished page once for the user. Take one light screenshot after the read with `?mode=light`, fix what it shows in one edit and take one confirmation shot; a map page gets a second edit and a third shot. No theme-by-theme renders, no PDFs; the template is checked in the repository, not on every page.
 
 ## Files
 
 - `style-manual.md`: file contract, theme rules, type scale, grid, card anatomy, connectors, branch and loop patterns, diagram body, validation, checklist, toolbar rules, index pages and embeds.
-- `freeform-maps.md`: map layout, copy and check rules for yolo mode.
+- `freeform-maps.md`: freeform map layout, copy and check rules.
 - `template.html`: page template to copy; theme table, toolbar, print rules and one marked space for the diagram, no diagram content.
 - `index.html`: index template to copy; grid of link cards with inline glyphs, documents table, same toolbar. Fill the marked copy spaces.
 - `demo.html`: filled reference page with the toolbar, one card payment diagram and the print theme.
