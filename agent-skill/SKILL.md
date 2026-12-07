@@ -32,15 +32,15 @@ The full contract lives in [style-manual.md](style-manual.md). [demo.html](demo.
 
 The page copy follows these writing rules: the subtitle, the group names, the entry names, the document rows and a footer where one is used. They hold for this skill, its manual, the README, the changelog and every page it writes.
 
-- Plain professional English for a competent reader: dry, product focused, no talking down, no third-person owner references, no dates, decision history or version narrative in manuals, READMEs or comparisons. Plain is the register, not the vocabulary: ordinary words for ordinary things, exact words for the thing itself, no explanation of a word the reader knows. A header names its subject.
-- Say what a thing does for the reader, and name only the parts that change a decision. Keep specs in the specsheet; a README, changelog or release note says what changed or what the reader can now do, names the part the behaviour depends on, and leaves the rest.
-- Short: keep what the thing itself shows, such as names, paths, flags, counts and behaviour; cut the rest. Length follows the content, not an earlier draft.
-- A line with no fact behind it stays empty; an empty field is a result.
-- Labels name the subject by its job; a sample is named for what it demonstrates, not the product inside it. No taglines, no drama, slogans, "X, not Y" contrasts, punchline fragments, superlatives or sales comparisons.
-- The page title and every section title are lowercase unless the user asks for another case.
-- A sentence needs a subject and a verb. A bare verb chain is a fragment; write the steps into a sentence. A colon may expand the sentence before it without repeating the verb.
-- No manual line breaks inside a sentence or paragraph; text wraps itself. Break between paragraphs, and in a file wrap only when a line exceeds 500 characters.
-- ASCII only: 0x20 to 0x7E plus newline and tab. Straight quotes, hyphen for dash, no arrows, bullets, box characters or emojis.
+- Plain English for a competent colleague: short sentences, concrete verbs, real names. Cut jargon and abstract placeholders such as "the reader", "the parts", "the value" or "the surface".
+- Keep specifications in the specsheet. A README, changelog or release note says what changed and what it lets someone do; it does not repeat the spec.
+- No dates, decision history or version narrative in READMEs, manuals or comparisons. Say what the thing does or what changed.
+- Keep only what is needed: names, paths, flags, counts, behaviour. Length follows the content, not an earlier draft.
+- Every line needs a fact behind it. An empty field is a valid result.
+- Name files, processes, messages and recipients exactly. No taglines, slogans, "X, not Y" contrasts, fragments or sales comparisons.
+- Write full sentences with a subject and a verb. Do not chain verbs without a subject.
+- Do not hard-wrap sentences or paragraphs. In a file, wrap only when a line exceeds 500 characters.
+- ASCII only: 0x20 to 0x7E, newline and tab. Straight quotes, hyphen for dash, no arrows, bullet symbols, box characters or emojis.
 
 ## Workflow
 
