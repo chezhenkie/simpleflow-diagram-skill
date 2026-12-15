@@ -1,0 +1,5 @@
+Use the simpleflow skill installed at <installed-skill-dir>. Read SKILL.md first and follow its freeform map mode rules (freeform-maps.md and style-manual.md section 15).
+
+Create a freeform map page that is a showpiece: a cutaway map of an eccentric ocean research vessel, the Beluga Deep, during a night dive. Go all out. Be creative. Add unusual elements and a surprising layout: the hull, bridge, dive bay, wet lab, galley, engine room, sonar dome, sample freezer, moon pool, and the expedition crew's routines, with the routes people, samples, power and data take through the ship. Make it feel like a poster someone would frame, while staying inside the skill's shell, themes, classes and writing rules. Use only the facts you invent for the page; keep labels plain and concrete.
+
+Save the page at <workspace>/scratch/dogfood2/<agent>/beluga-deep.html. Follow the skill's full workflow and visual check with real browser screenshots; open the page once when done; do not edit any other files. Reply with the file path and what the screenshot check showed and changed.

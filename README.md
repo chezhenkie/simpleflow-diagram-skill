@@ -117,6 +117,7 @@ Example request: `Draw the request path as a flow diagram in the house style.`
 | `agent-skill/freeform-maps.md` | Freeform map mode layout, canvas, theme, copy and screenshot check rules |
 | `agent-skill/style-manual.md` | Theme rules, grid, type scale, card anatomy, connectors, runtime containers, label boxes, validation |
 | `testing-tools/` | Static checks, page validator and toolbar test |
+| `testing-results/` | Dogfood test entries, recovered pages, screenshots, prompts and reports |
 | `docs/` | GitHub Pages index, demo copy, public map sample, converted documents and screenshots |
 | `CHANGELOG.md` | Version history |
 

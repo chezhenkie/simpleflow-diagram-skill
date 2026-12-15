@@ -1,0 +1,8 @@
+You are building a test page with the simpleflow skill installed at <installed-skill-dir>. Read SKILL.md there first, follow its workflow for a freeform map page, and read freeform-maps.md and style-manual.md section 15 as the skill directs.
+
+Subject: three deployment environments shown on one page, each environment as its own system in its own theme from the nine on the shared neutral grey field; the page shell keeps its own theme. Facts:
+development: browser -> web app (http); web app -> api (json); api -> sqlite (sql); api -> local disk (uploads).
+staging: browser -> edge proxy (https); edge proxy -> api (http); api -> postgres (sql); api -> redis cache (cache reads); api -> mail catcher (smtp).
+production: dns -> load balancer (A record); load balancer -> api (http); api -> postgres primary (sql); postgres primary -> postgres replica (streaming); api -> redis cache (cache reads); api -> job queue (enqueue); job queue -> worker (dequeue); worker -> object store (uploads).
+
+Use only these parts and relations; write labels in plain words. Save the finished page at <workspace>/scratch/dogfood/agent-a/environments.html. Follow the skill's check including the screenshots it requires in a real browser, open the page once when done, and do not edit any other files. Reply with the file path and a short note of what the screenshot check showed and changed.

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-print="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>beluga deep: night dive cutaway</title>
+<script>
+  (function () {
+    var p = /[?&]mode=(dark|light)\b/.exec(window.location.search || '');
+    var d = p ? p[1] === 'dark'
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+  })();
+</script>
+<style>
+  /* Default tokens: vercel theme for light, github for dark. The bar script replaces them. */
+  :root {
+    color-scheme: light;
+    --page-bg: #E1E2E7;
+    --page-ink: #B81F1F;
+    --page-muted: #333333;
+    --page-line: #333333;
+    --card: #FFFFFF;
+    --ink: #B81F1F;
+    --muted: #333333;
+    --line: #333333;
+    --accent: #AD720A;
+    --pick-ink: #000000;
+    --tb-ink: #333333;
+    --tb-line: #333333;
+    /* Print palette: written once here, aliased by the toggle and by the print stylesheet. */
+    --print-bg: #FFFFFF;
+    --print-ink: #000000;
+    --print-muted: #333333;
+    --print-line: #9A9A9A;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #0F1A2B;
+    --page-ink: #C9C9C9;
+    --page-muted: #999999;
+    --page-line: #737373;
+    --card: #143231;
+    --ink: #C9C9C9;
+    --muted: #999999;
+    --line: #737373;
+    --accent: #4FD1C5;
+    --pick-ink: #000000;
+    --tb-ink: #999999;
+    --tb-line: #737373;
+  }
+  html[data-print="on"] { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--page-ink);
+    font: 15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+    transition: background .25s, color .25s;
+  }
+  main { max-width: 1660px; margin: 0 auto; padding: 46px 20px 60px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 12px; letter-spacing: 0.2px;
+       font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+  .sub { color: var(--page-muted); font-size: 13px; margin: 0 0 32px; }
+  section { margin: 0 0 42px; }
+  .head { display: flex; align-items: flex-end; margin: 0 0 10px; }
+  h2 {
+    display: inline-block; min-width: 360px; padding: 0 0 6px;
+    font: 600 15px/1.4 ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+    margin: 0; background: transparent;
+    color: var(--page-ink); border: 0; border-bottom: 2px solid var(--accent);
+  }
+  .note { color: var(--page-muted); font-size: 13px; margin: 0 0 16px; }
+  svg { display: block; width: 100%; height: auto; }
+  .card { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+  .focus { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+  .t { fill: var(--ink); font-size: 14.5px; font-weight: 600; }
+  .d { fill: var(--muted); font-size: 12.5px; }
+  .cap { fill: var(--muted); font-size: 11.5px; }
+  .side { fill: var(--muted); font-size: 11.5px; }
+  .arrow { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+  .arrow-a { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+  .dash { stroke: var(--muted); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+  .loop { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-dasharray: 0.1 6; stroke-linecap: round; }
+  .tag { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+  .card, .focus, .tag { transition: fill .25s, stroke .25s; }
+  .t, .d, .cap, .side { transition: fill .25s; }
+  h2 { transition: background .25s, color .25s, border-color .25s; }
+  footer {
+    color: var(--page-muted); font-size: 12px;
+    border-top: 1px solid var(--page-line); padding-top: 12px;
+  }
+
+  #tb {
+    position: fixed; top: 0; left: 0; right: 0; height: 24px; z-index: 10;
+    display: flex; align-items: center; justify-content: flex-end; gap: 7px;
+    padding: 0 28px; background: var(--page-bg); color: var(--tb-ink);
+    font: 10px/1 "Segoe UI", system-ui, -apple-system, sans-serif;
+    user-select: none; transition: background .25s, color .25s;
+  }
+  .s { width: 1px; height: 12px; background: var(--tb-line); }
+  .brk { display: none; }
+  .tb-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    height: 18px; padding: 0 6px 3px; cursor: pointer;
+    color: inherit; background: transparent;
+    border: 1px solid var(--tb-line); border-radius: 2px;
+    white-space: nowrap;
+  }
+  .tb-btn svg { width: 13px; height: 13px; }
+  .tb-btn.on { background: var(--tb-ink); color: var(--page-bg); border-color: var(--tb-ink); }
+  .tb-btn:disabled { opacity: 0.4; cursor: default; }
+  .tb-btn.back { font-weight: 300; letter-spacing: 0.2px; margin-right: auto; }
+  .tb-btn.back svg { transform: translateY(1px); }
+  .tb-btn.fold { min-width: 68px; }
+  .tb-btn.fold::after {
+    content: ""; width: 0; height: 0; margin-left: 4px;
+    border-left: 3px solid transparent; border-right: 3px solid transparent;
+    border-top: 4px solid currentColor;
+  }
+  .group { position: relative; display: inline-flex; }
+  .menu {
+    display: none; position: absolute; top: 21px; right: 0; z-index: 20;
+    flex-direction: column; min-width: 100%; padding: 2px;
+    background: var(--page-bg); border: 1px solid var(--tb-line); border-radius: 2px;
+  }
+  .menu.open { display: flex; }
+  .menu button {
+    height: 16px; padding: 0 6px; cursor: pointer; text-align: left;
+    font: inherit; color: inherit; background: transparent; border: 0; border-radius: 1px;
+    white-space: nowrap;
+  }
+  .menu button:hover, .menu button:focus-visible { background: var(--tb-line); }
+  html[data-theme="dark"] .menu button:hover:not([aria-checked="true"]),
+  html[data-theme="dark"] .menu button:focus-visible:not([aria-checked="true"]) {
+    background: color-mix(in srgb, var(--accent) 20%, var(--page-bg));
+    color: var(--page-ink);
+  }
+  .menu button[aria-checked="true"] { background: var(--accent); color: var(--pick-ink); }
+  .toggle {
+    position: relative; width: 44px; height: 20px; padding: 0; cursor: pointer;
+    background: transparent; border: 0; color: inherit;
+  }
+  .toggle-thumb {
+    position: absolute; top: 2px; left: 5px; width: 16px; height: 16px;
+    border-radius: 2px; background: var(--thumb); border: 1px solid var(--thumb-line);
+    transition: transform .25s cubic-bezier(.4, 0, .2, 1), background .25s, border-color .25s;
+  }
+  .toggle.on .toggle-thumb { transform: translateX(17px); }
+  .toggle svg {
+    position: absolute; top: 50%; width: 12px; height: 12px;
+    transform: translateY(-50%); pointer-events: none;
+    transition: opacity .25s;
+  }
+  .toggle .ico-l { left: 7px; opacity: 1; }
+  .toggle .ico-r { right: 8px; opacity: 0.45; }
+  .toggle.on .ico-l { opacity: 0.45; }
+  .toggle.on .ico-r { opacity: 1; }
+  .sl { display: inline-flex; align-items: center; gap: 4px; }
+  .sl svg { width: 10px; height: 10px; flex-shrink: 0; }
+  .sl input[type=range] {
+    -webkit-appearance: none; appearance: none; width: 48px; height: 3px;
+    padding: 0; margin: 0; cursor: pointer; outline: none;
+    background: var(--tb-line); border: 1px solid var(--tb-line); border-radius: 2px;
+  }
+  .sl input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 10px; height: 10px;
+    background: var(--page-bg); border: 1px solid var(--tb-ink); border-radius: 2px;
+    cursor: pointer;
+  }
+  .sl input[type=range]::-moz-range-thumb {
+    width: 10px; height: 10px; background: var(--page-bg);
+    border: 1px solid var(--tb-ink); border-radius: 2px; cursor: pointer;
+  }
+  .sl .v { min-width: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+  .tb-btn:focus-visible, .toggle:focus-visible, .sl input:focus-visible, .menu button:focus-visible {
+    outline: 2px solid var(--tb-ink); outline-offset: 1px;
+  }
+  @media (max-width: 680px) {
+    #tb {
+      height: auto; min-height: 44px; flex-wrap: wrap;
+      justify-content: flex-start; padding: 3px 10px; gap: 4px;
+    }
+    #tb .s { display: none; }
+    #tb .tb-btn span { display: none; }
+    #tb .tb-btn.back { margin-right: 0; }
+    #tb .brk { display: block; flex-basis: 100%; height: 0; }
+    main { padding-top: 66px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  @media print {
+    @page { margin: 12mm; }
+    :root {
+      color-scheme: light !important;
+      --page-bg: var(--print-bg) !important;
+      --page-ink: var(--print-ink) !important;
+      --page-muted: var(--print-muted) !important;
+      --page-line: var(--print-line) !important;
+      --card: var(--print-bg) !important;
+      --ink: var(--print-ink) !important;
+      --muted: var(--print-muted) !important;
+      --line: var(--print-line) !important;
+      --accent: var(--print-ink) !important;
+      --pick-ink: var(--print-bg) !important;
+      --tb-ink: var(--print-muted) !important;
+      --tb-line: var(--print-line) !important;
+    }
+    #tb { display: none; }
+    main { max-width: none; padding: 0; }
+    body { background: var(--page-bg) !important; color: var(--page-ink) !important; }
+    h1, .sub, .note, footer { color: var(--page-ink) !important; }
+    .card, .tag { fill: var(--card) !important; stroke: var(--line) !important; }
+    .focus { fill: var(--card) !important; stroke: var(--accent) !important; }
+    .t { fill: var(--ink) !important; }
+    .d, .cap, .side { fill: var(--muted) !important; }
+    .arrow, .dash, .loop { stroke: var(--muted) !important; }
+    .arrow-a { stroke: var(--accent) !important; }
+    footer { border-top-color: var(--line) !important; }
+    section { break-inside: avoid; margin-bottom: 24px; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div id="tb" role="group" aria-label="Page controls">
+  <button class="tb-btn back" id="back" type="button" disabled aria-label="Go back" title="Go back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 12H5M11 6l-6 6 6 6"/>
+    </svg>
+    <span>go back</span>
+  </button>
+  <button class="tb-btn" id="print" type="button" aria-pressed="false" aria-label="Print friendly" title="Print friendly">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9V3h12v6"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8" rx="1"/>
+    </svg>
+    <span>print friendly</span>
+  </button>
+  <span class="s" aria-hidden="true"></span>
+  <button class="toggle on" id="mode" type="button" role="switch" aria-checked="true" aria-label="Light mode" title="Light or dark mode">
+    <span class="toggle-thumb" aria-hidden="true"></span>
+    <svg class="ico-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <svg class="ico-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+  </button>
+  <span class="s" aria-hidden="true"></span>
+  <div class="group">
+    <button class="tb-btn fold" id="dark-theme" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dark-menu" title="Dark theme">dark theme</button>
+    <div class="menu" id="dark-menu" role="menu" aria-label="Dark theme"></div>
+  </div>
+  <div class="group">
+    <button class="tb-btn fold" id="light-theme" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="light-menu" title="Light theme">light theme</button>
+    <div class="menu" id="light-menu" role="menu" aria-label="Light theme"></div>
+  </div>
+  <span class="s" aria-hidden="true"></span>
+  <span class="brk" aria-hidden="true"></span>
+  <div class="sl">
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <rect x="1" y="1" width="10" height="10"/>
+      <polygon points="1,1 11,1 1,11" fill="currentColor"/>
+    </svg>
+    <input type="range" id="brightness" min="-3" max="3" step="1" value="0" aria-label="Brightness">
+    <span class="v" id="brightness-value" aria-hidden="true">0</span>
+  </div>
+  <div class="sl">
+    <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+      <circle cx="6" cy="3" r="1.8"/>
+      <circle cx="3.5" cy="7.5" r="1.8"/>
+      <circle cx="8.5" cy="7.5" r="1.8"/>
+    </svg>
+    <input type="range" id="saturation" min="-3" max="3" step="1" value="0" aria-label="Saturation">
+    <span class="v" id="saturation-value" aria-hidden="true">0</span>
+  </div>
+</div>
+
+<main>
+
+  <h1>beluga deep: night dive cutaway</h1>
+  <p class="sub">The research vessel Beluga Deep is on a night dive at 02:40; the cutaway shows the rooms inside its hull, the routines of the middle watch and the routes people, samples, power and data take through the ship.</p>
+
+  <section>
+    <div class="head">
+      <h2>beluga deep: rooms and routes on a night dive</h2>
+    </div>
+    <p class="note">Dive control coordinates the dive: the supervisor keeps the bridge informed, runs the winch over the moon pool and starts the 9-minute sample clock when the cage lands back on deck. Solid arrows mark main transfers, dashed arrows mark a side run and dotted arrows mark the return receipt from the shore archive.</p>
+    <svg viewBox="0 0 1620 1280" role="img" aria-label="Cutaway map of the research vessel Beluga Deep at night: bridge, galley, dive bay with dive control, moon pool, wet lab, sample freezer, engine room with generators, switchboard and shaft motor, data locker, sonar dome, hull, dive cage and shore archive, with arrows for people, samples, power and data routes.">
+      <defs>
+        <marker id="bdHead" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="bdBoth" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="bdHeadA" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+
+      <!-- poster sheet and inner rule -->
+      <rect x="2" y="2" width="1616" height="1276" rx="6" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/>
+      <rect x="20" y="20" width="1580" height="1240" rx="3" fill="none" stroke="var(--line)" stroke-width="0.8"/>
+
+      <!-- night sky -->
+      <path d="M 44 58 H 52 M 48 53 V 63" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+      <circle cx="70" cy="112" r="1.1" fill="var(--muted)"/>
+      <circle cx="52" cy="168" r="1.3" fill="var(--muted)"/>
+      <circle cx="38" cy="238" r="1.0" fill="var(--muted)"/>
+      <circle cx="60" cy="300" r="1.5" fill="var(--muted)"/>
+      <circle cx="42" cy="372" r="1.2" fill="var(--muted)"/>
+      <circle cx="68" cy="430" r="1.0" fill="var(--muted)"/>
+      <circle cx="140" cy="40" r="1.2" fill="var(--muted)"/>
+      <circle cx="430" cy="34" r="1.3" fill="var(--muted)"/>
+      <circle cx="480" cy="60" r="1.0" fill="var(--muted)"/>
+      <path d="M 536 34 H 544 M 540 29 V 39" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+      <circle cx="520" cy="134" r="1.0" fill="var(--muted)"/>
+      <circle cx="480" cy="150" r="1.1" fill="var(--muted)"/>
+      <circle cx="760" cy="34" r="1.4" fill="var(--muted)"/>
+      <circle cx="700" cy="36" r="1.1" fill="var(--muted)"/>
+      <circle cx="790" cy="128" r="1.1" fill="var(--muted)"/>
+      <circle cx="760" cy="146" r="0.9" fill="var(--muted)"/>
+      <circle cx="860" cy="140" r="1.2" fill="var(--muted)"/>
+      <circle cx="930" cy="132" r="1.0" fill="var(--muted)"/>
+      <circle cx="990" cy="146" r="1.2" fill="var(--muted)"/>
+      <circle cx="1050" cy="128" r="0.9" fill="var(--muted)"/>
+      <path d="M 1101 58 H 1109 M 1105 53 V 63" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+      <circle cx="1140" cy="100" r="1.0" fill="var(--muted)"/>
+      <circle cx="1100" cy="170" r="1.1" fill="var(--muted)"/>
+      <circle cx="1130" cy="230" r="1.4" fill="var(--muted)"/>
+      <circle cx="1108" cy="290" r="1.0" fill="var(--muted)"/>
+      <circle cx="1122" cy="318" r="1.2" fill="var(--muted)"/>
+      <circle cx="1290" cy="44" r="1.3" fill="var(--muted)"/>
+      <circle cx="1340" cy="34" r="1.0" fill="var(--muted)"/>
+      <circle cx="1402" cy="46" r="1.5" fill="var(--muted)"/>
+      <circle cx="1450" cy="74" r="1.1" fill="var(--muted)"/>
+      <circle cx="1500" cy="38" r="1.2" fill="var(--muted)"/>
+      <path d="M 1556 58 H 1564 M 1560 53 V 63" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+      <circle cx="1436" cy="96" r="1.2" fill="var(--muted)"/>
+      <circle cx="1478" cy="64" r="1.0" fill="var(--muted)"/>
+      <circle cx="1548" cy="118" r="1.3" fill="var(--muted)"/>
+      <circle cx="1568" cy="188" r="1.0" fill="var(--muted)"/>
+      <circle cx="1438" cy="150" r="0.9" fill="var(--muted)"/>
+      <circle cx="1470" cy="224" r="1.2" fill="var(--muted)"/>
+      <circle cx="1550" cy="232" r="0.9" fill="var(--muted)"/>
+      <circle cx="1578" cy="300" r="1.2" fill="var(--muted)"/>
+      <circle cx="1552" cy="336" r="0.9" fill="var(--muted)"/>
+      <circle cx="1574" cy="400" r="1.4" fill="var(--muted)"/>
+      <circle cx="1542" cy="452" r="1.0" fill="var(--muted)"/>
+      <circle cx="1572" cy="488" r="1.1" fill="var(--muted)"/>
+      <path d="M 176 60 L 200 44 L 250 38 L 292 44 L 320 28 M 292 44 L 320 58 M 250 38 L 250 66 L 176 60 M 250 66 L 234 74" fill="none" stroke="var(--line)" stroke-width="0.9"/>
+      <circle cx="176" cy="60" r="2" fill="var(--muted)"/><circle cx="200" cy="44" r="2" fill="var(--muted)"/><circle cx="250" cy="38" r="2" fill="var(--muted)"/><circle cx="292" cy="44" r="2" fill="var(--muted)"/><circle cx="320" cy="28" r="2" fill="var(--muted)"/><circle cx="320" cy="58" r="2" fill="var(--muted)"/><circle cx="250" cy="66" r="2" fill="var(--muted)"/><circle cx="234" cy="74" r="2" fill="var(--muted)"/>
+      <text class="cap" x="332" y="48">beluga</text>
+      <circle cx="1215" cy="168" r="54" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 7"/>
+      <circle cx="1215" cy="168" r="38" fill="var(--card)" stroke="var(--line)" stroke-width="1.8"/>
+      <circle cx="1199" cy="154" r="7" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="1228" cy="180" r="5" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="1210" cy="142" r="3.5" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="1225" cy="157" r="3" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="1206" cy="186" r="4" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <path d="M 36 280 q 14 -8 28 0 t 28 0" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+      <path d="M 28 468 q 12 -6 24 0 t 24 0" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+      <path d="M 1446 310 q 14 -7 28 0 t 28 0 t 28 0" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+
+      <!-- sea surface -->
+      <path d="M 126 512 q 11 -6 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0" fill="none" stroke="var(--line)" stroke-width="1.6"/>
+      <path d="M 126 523 q 15 -4 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 8"/>
+      <path d="M 1548 520 q 10 -6 20 0" fill="none" stroke="var(--line)" stroke-width="1.3"/>
+
+      <!-- hull and deckhouse -->
+      <path d="M 86 370 C 106 424 116 466 138 512 C 154 564 166 626 206 682 C 240 728 288 744 352 754 L 1420 754 C 1472 754 1508 736 1522 698 C 1538 648 1542 572 1536 512 C 1532 458 1524 404 1516 356 L 108 356 C 98 360 90 364 86 370 Z" fill="var(--card)" stroke="var(--line)" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 164 356 V 176 Q 164 166 174 166 H 810 Q 820 166 820 176 V 356" fill="var(--card)" stroke="var(--line)" stroke-width="2.2" stroke-linejoin="round"/>
+
+      <!-- lantern mast, radar mast, herb house, workboat, railing, funnel, flagstaff -->
+      <line x1="112" y1="356" x2="112" y2="118" stroke="var(--line)" stroke-width="2.2"/>
+      <line x1="94" y1="150" x2="130" y2="150" stroke="var(--line)" stroke-width="1.6"/>
+      <rect x="98" y="90" width="28" height="28" rx="2" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/>
+      <path d="M 98 90 L 112 76 L 126 90 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M 112 98 L 116 104 L 112 110 L 108 104 Z" fill="var(--muted)"/>
+      <path d="M 88 92 L 80 86 M 88 114 L 80 118 M 76 104 H 66 M 112 68 V 62" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linecap="round"/>
+      <text class="cap" x="138" y="104">buoy lantern, 1928</text>
+      <line x1="292" y1="166" x2="292" y2="100" stroke="var(--line)" stroke-width="2"/>
+      <rect x="262" y="96" width="60" height="7" rx="3" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+      <line x1="292" y1="96" x2="292" y2="82" stroke="var(--line)" stroke-width="1.4"/>
+      <circle cx="292" cy="81" r="3" fill="var(--muted)"/>
+      <rect x="566" y="138" width="88" height="28" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/>
+      <path d="M 560 138 L 610 118 L 660 138 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M 588 138 V 166 M 610 138 V 166 M 632 138 V 166" fill="none" stroke="var(--line)" stroke-width="1"/>
+      <path d="M 578 162 V 152 M 578 156 l -4 -4 M 578 156 l 4 -4 M 600 162 V 150 M 600 154 l -4 -4 M 600 154 l 4 -4 M 622 162 V 152 M 622 156 l -4 -4 M 622 156 l 4 -4 M 644 162 V 150 M 644 154 l -4 -4 M 644 154 l 4 -4" fill="none" stroke="var(--line)" stroke-width="1.1" stroke-linecap="round"/>
+      <text class="cap" x="672" y="150">herb house</text>
+      <path d="M 926 356 V 336 M 1014 356 V 336 M 916 356 H 936 M 1004 356 H 1024" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+      <rect x="944" y="304" width="52" height="14" rx="2" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+      <path d="M 892 318 H 1048 L 1030 338 Q 1024 342 1014 342 H 926 Q 916 342 910 338 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1.8" stroke-linejoin="round"/>
+      <text class="cap" x="892" y="292">workboat, 7 m</text>
+      <path d="M 1060 340 H 1314 M 1064 340 V 356 M 1106 340 V 356 M 1148 340 V 356 M 1190 340 V 356 M 1232 340 V 356 M 1274 340 V 356 M 1314 340 V 356" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <path d="M 1430 340 H 1490 M 1430 340 V 356 M 1460 340 V 356 M 1490 340 V 356" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <path d="M 1316 356 L 1330 122 Q 1332 112 1342 112 H 1398 Q 1408 112 1410 122 L 1424 356 Z" fill="var(--card)" stroke="var(--line)" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="1331" y1="134" x2="1409" y2="134" stroke="var(--line)" stroke-width="1.4"/>
+      <path d="M 1334 212 C 1334 197 1347 188 1363 190 C 1376 192 1385 200 1394 206 C 1399 205 1403 200 1406 193 C 1406 201 1402 209 1396 215 C 1401 219 1405 226 1407 234 C 1400 231 1393 226 1386 222 C 1371 232 1350 233 1340 221 C 1336 218 1334 215 1334 212 Z" fill="none" stroke="var(--line)" stroke-width="1.7" stroke-linejoin="round"/>
+      <circle cx="1348" cy="207" r="2" fill="var(--line)"/>
+      <path d="M 1336 217 C 1342 221 1348 221 1354 219 M 1354 226 C 1358 236 1368 240 1377 238 C 1369 234 1363 228 1359 224" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round"/>
+      <text class="cap" x="1436" y="196">exhaust casing</text>
+      <line x1="1500" y1="356" x2="1500" y2="248" stroke="var(--line)" stroke-width="2"/>
+      <path d="M 1500 250 H 1552 L 1538 262 L 1552 274 H 1500 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round"/>
+
+      <!-- deep water: moon pool mouth, sonar arcs, ripples, fish, whales, depth scale -->
+      <rect x="762" y="748" width="72" height="12" fill="var(--card)"/>
+      <path d="M 762 748 V 770 M 834 748 V 770" fill="none" stroke="var(--line)" stroke-width="1.6"/>
+      <path d="M 766 760 q 8 -4 16 0 t 16 0 t 16 0 t 16 0" fill="none" stroke="var(--line)" stroke-width="1.3"/>
+      <path d="M 772 767 q 7 -3 14 0 t 14 0 t 14 0" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+      <path d="M 286 836 A 16 16 0 0 0 318 836 M 272 836 A 30 30 0 0 0 332 836 M 258 836 A 44 44 0 0 0 346 836" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <text class="cap" x="360" y="856">200 kHz sweep</text>
+      <path d="M 128 952 q 7 -4 14 0 t 14 0 M 246 1096 q 7 -4 14 0 t 14 0 M 452 1002 q 7 -4 14 0 t 14 0 M 544 1136 q 7 -4 14 0 t 14 0 M 604 1226 q 7 -4 14 0 t 14 0 M 982 1198 q 7 -4 14 0 t 14 0 M 1280 1176 q 7 -4 14 0 t 14 0 M 1440 976 q 7 -4 14 0 t 14 0 M 1500 1092 q 7 -4 14 0 t 14 0 M 1390 1216 q 7 -4 14 0 t 14 0" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+      <path d="M 486 934 c 3 -4 7 -4 10 0 c -3 4 -7 4 -10 0 z M 486 934 l -4 -3 v 6 z M 516 952 c 3 -4 7 -4 10 0 c -3 4 -7 4 -10 0 z M 516 952 l -4 -3 v 6 z M 544 930 c 3 -4 7 -4 10 0 c -3 4 -7 4 -10 0 z M 544 930 l -4 -3 v 6 z M 568 962 c 3 -4 7 -4 10 0 c -3 4 -7 4 -10 0 z M 568 962 l -4 -3 v 6 z M 598 940 c 3 -4 7 -4 10 0 c -3 4 -7 4 -10 0 z M 598 940 l -4 -3 v 6 z M 622 956 c 3 -4 7 -4 10 0 c -3 4 -7 4 -10 0 z M 622 956 l -4 -3 v 6 z" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="648" cy="850" r="3.4" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="634" cy="834" r="2.4" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="652" cy="816" r="4" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="784" cy="820" r="3" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="772" cy="804" r="4.2" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="780" cy="786" r="2.5" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <path d="M 1106 982 q -12 14 0 28 M 1098 972 q -20 24 0 48 M 1090 962 q -28 34 0 68" fill="none" stroke="var(--line)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M 1118 1006 C 1114 982 1142 958 1186 954 C 1234 950 1282 966 1318 994 C 1330 1002 1342 1004 1354 998 C 1368 988 1378 972 1392 958 C 1392 976 1384 994 1370 1008 C 1382 1016 1394 1030 1400 1046 C 1382 1042 1362 1030 1342 1020 C 1304 1044 1252 1060 1200 1058 C 1162 1056 1134 1038 1122 1012 Z" fill="var(--card)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 1206 1048 C 1216 1068 1238 1078 1262 1074 C 1246 1062 1234 1050 1228 1038 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="1158" cy="1000" r="3" fill="var(--line)"/>
+      <path d="M 1120 1018 C 1130 1024 1142 1026 1154 1023 M 1140 1034 C 1160 1046 1186 1052 1214 1052" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M 1030 1084 C 1028 1072 1042 1062 1064 1060 C 1088 1058 1110 1066 1126 1078 C 1132 1082 1138 1082 1144 1078 C 1150 1072 1154 1064 1160 1058 C 1160 1068 1156 1078 1148 1086 C 1154 1090 1160 1098 1164 1106 C 1154 1104 1144 1098 1134 1092 C 1116 1104 1090 1110 1066 1108 C 1048 1106 1032 1098 1030 1084 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M 1070 1100 C 1076 1110 1088 1114 1100 1112 C 1090 1106 1084 1100 1082 1094 Z" fill="var(--card)" stroke="var(--line)" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="1044" cy="1082" r="1.8" fill="var(--line)"/>
+      <path d="M 1032 1090 C 1040 1094 1048 1094 1054 1092" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linecap="round"/>
+      <text class="cap" x="1016" y="1142">beluga pair passes below the cage at 02:38</text>
+      <line x1="64" y1="512" x2="64" y2="1202" stroke="var(--line)" stroke-width="1.2"/>
+      <path d="M 64 512 H 76 M 64 650 H 76 M 64 788 H 76 M 64 926 H 76 M 64 1064 H 76 M 64 1202 H 76 M 64 581 H 70 M 64 719 H 70 M 64 857 H 70 M 64 995 H 70 M 64 1133 H 70" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <text class="cap" x="82" y="496">depth</text>
+      <text class="cap" x="82" y="516">0 m</text>
+      <text class="cap" x="82" y="654">20 m</text>
+      <text class="cap" x="82" y="792">40 m</text>
+      <text class="cap" x="82" y="930">60 m</text>
+      <text class="cap" x="82" y="1068">80 m</text>
+      <text class="cap" x="82" y="1206">100 m</text>
+      <text class="cap" x="82" y="1242">RV Beluga Deep: 76 m ice-class hull, 22 people and Nansen the cat</text>
+
+      <!-- stacks -->
+      <rect class="card" x="340" y="374" width="250" height="164" rx="6"/>
+      <rect class="tag" x="352" y="358" width="70" height="26" rx="3"/>
+      <text class="side" x="364" y="374">dive bay</text>
+      <rect class="card" x="1250" y="374" width="240" height="292" rx="6"/>
+      <rect class="tag" x="1262" y="358" width="90" height="26" rx="3"/>
+      <text class="side" x="1274" y="374">engine room</text>
+
+      <!-- rooms and parts -->
+      <rect class="card" x="180" y="180" width="280" height="108" rx="3"/>
+      <text class="t" x="196" y="206">Bridge</text>
+      <text class="d" x="196" y="224">keeps station over Beluga Ridge</text>
+      <text class="d" x="196" y="239">plots the ridge and tracks the cage</text>
+      <text class="d" x="196" y="254">queues the 03:00 shore uplink</text>
+
+      <rect class="card" x="520" y="192" width="260" height="108" rx="3"/>
+      <text class="t" x="536" y="218">Galley</text>
+      <text class="d" x="536" y="236">soup and cocoa for the middle watch</text>
+      <text class="d" x="536" y="251">herb house on the roof adds mint</text>
+      <text class="d" x="536" y="266">Nansen the cat holds the warm bench</text>
+
+      <rect class="card" x="820" y="48" width="260" height="56" rx="3"/>
+      <text class="t" x="836" y="72">Shore archive</text>
+      <text class="d" x="836" y="91">receives the sonar mosaic at 03:00</text>
+
+      <rect class="focus" x="354" y="398" width="222" height="88" rx="3"/>
+      <text class="t" x="370" y="424">Dive control</text>
+      <text class="d" x="370" y="442">supervisor tracks both divers</text>
+      <text class="d" x="370" y="457">winch pays out 46 m cable</text>
+      <text class="d" x="370" y="472">clock starts on cage landing</text>
+      <rect class="card" x="354" y="494" width="222" height="32" rx="3"/>
+      <text class="d" x="368" y="514">winch: 46 m of 180 m out</text>
+
+      <rect class="card" x="722" y="374" width="152" height="96" rx="3"/>
+      <text class="t" x="738" y="400">Moon pool</text>
+      <text class="d" x="738" y="418">open to the sea</text>
+      <text class="d" x="738" y="433">shaft 3.4 m square</text>
+      <text class="d" x="738" y="448">cage down at 46 m</text>
+
+      <rect class="card" x="994" y="374" width="220" height="96" rx="3"/>
+      <text class="t" x="1010" y="400">Wet lab</text>
+      <text class="d" x="1010" y="418">bench logs and slices cores</text>
+      <text class="d" x="1010" y="433">water filtered for DNA</text>
+      <text class="d" x="1010" y="448">vouchers to freezer, 9 min</text>
+
+      <rect class="card" x="994" y="592" width="220" height="96" rx="3"/>
+      <text class="t" x="1010" y="618">Sample freezer</text>
+      <text class="d" x="1010" y="636">push cores held at -80 C</text>
+      <text class="d" x="1010" y="651">door alarm after 20 seconds</text>
+      <text class="d" x="1010" y="666">voucher list taped to door</text>
+
+      <rect class="card" x="224" y="592" width="240" height="96" rx="3"/>
+      <text class="t" x="240" y="618">Data locker</text>
+      <text class="d" x="240" y="636">sonar frames staged as 14 tiles</text>
+      <text class="d" x="240" y="651">lab log arrives at 02:58</text>
+      <text class="d" x="240" y="666">uplink queue opens at 03:00</text>
+
+      <rect class="card" x="176" y="740" width="252" height="96" rx="3"/>
+      <text class="t" x="192" y="766">Sonar dome</text>
+      <text class="d" x="192" y="784">200 kHz multibeam maps the ridge</text>
+      <text class="d" x="192" y="799">hydrophone hears beluga clicks</text>
+      <text class="d" x="192" y="814">sound speed at sonar: 1,502 m/s</text>
+
+      <rect class="card" x="524" y="654" width="236" height="72" rx="3"/>
+      <text class="t" x="540" y="680">Hull</text>
+      <text class="d" x="540" y="698">ice belt 42 mm on the bow</text>
+      <text class="d" x="540" y="713">six watertight doors, all shut</text>
+
+      <rect class="card" x="668" y="830" width="260" height="56" rx="3"/>
+      <text class="t" x="684" y="854">Dive cage</text>
+      <text class="d" x="684" y="873">two divers, one lamp, six core tubes</text>
+
+      <rect class="card" x="1264" y="398" width="212" height="72" rx="3"/>
+      <text class="t" x="1280" y="424">Generators</text>
+      <text class="d" x="1280" y="442">A online at 1,200 kW</text>
+      <text class="d" x="1280" y="457">B standby, starts in 9 s</text>
+      <rect class="card" x="1264" y="498" width="212" height="72" rx="3"/>
+      <text class="t" x="1280" y="524">Switchboard</text>
+      <text class="d" x="1280" y="542">440 V bus, six feeders</text>
+      <text class="d" x="1280" y="557">winch, lab and freezer</text>
+      <rect class="card" x="1264" y="598" width="212" height="56" rx="3"/>
+      <text class="t" x="1280" y="622">Shaft motor</text>
+      <text class="d" x="1280" y="641">turns the single screw</text>
+
+      <!-- connectors -->
+      <line class="arrow" x1="290" y1="740" x2="290" y2="688" marker-end="url(#bdHead)"/>
+      <line class="arrow" x1="290" y1="592" x2="290" y2="288" marker-end="url(#bdHead)"/>
+      <path class="arrow" d="M 426 180 V 76 H 820" marker-end="url(#bdHead)"/>
+      <path class="loop" d="M 820 90 H 442 V 180" marker-end="url(#bdHead)"/>
+      <line class="arrow-a" x1="434" y1="398" x2="434" y2="288" marker-start="url(#bdHeadA)" marker-end="url(#bdHeadA)"/>
+      <line class="arrow-a" x1="576" y1="450" x2="722" y2="450" marker-end="url(#bdHeadA)"/>
+      <line class="dash" x1="560" y1="300" x2="560" y2="398" marker-end="url(#bdHead)"/>
+      <line class="arrow" x1="798" y1="830" x2="798" y2="470" marker-start="url(#bdBoth)" marker-end="url(#bdBoth)"/>
+      <line class="arrow" x1="874" y1="432" x2="994" y2="432" marker-end="url(#bdHead)"/>
+      <line class="arrow" x1="1104" y1="470" x2="1104" y2="592" marker-end="url(#bdHead)"/>
+      <line class="arrow" x1="1284" y1="470" x2="1284" y2="498" marker-end="url(#bdHead)"/>
+      <line class="arrow" x1="1284" y1="570" x2="1284" y2="598" marker-end="url(#bdHead)"/>
+      <path class="arrow" d="M 1264 534 H 1232 V 570 H 1170 V 592" marker-end="url(#bdHead)"/>
+
+      <!-- route captions -->
+      <text class="cap" x="422" y="343" text-anchor="end">dive status on vhf channel 6</text>
+      <text class="cap" x="656" y="441" text-anchor="middle">winch: 46 m out</text>
+      <text class="cap" x="572" y="340">cocoa flask for dive control</text>
+      <text class="cap" x="810" y="802">cage down 02:20, up 02:50</text>
+      <text class="cap" x="934" y="423" text-anchor="middle">cores to bench</text>
+      <text class="cap" x="1092" y="530" text-anchor="end">vouchers: cores to -80 C</text>
+      <text class="cap" x="1296" y="488">1,200 kW at 440 V</text>
+      <text class="cap" x="1296" y="588">440 V to the shaft motor</text>
+      <text class="cap" x="1222" y="561" text-anchor="end">440 V to freezer</text>
+      <text class="cap" x="302" y="720">raw sonar frames, 2 GB/h</text>
+      <text class="cap" x="276" y="452" text-anchor="end">sonar mosaic, 14 tiles</text>
+      <text class="cap" x="600" y="66">03:00 satellite uplink</text>
+      <text class="cap" x="458" y="108">uplink receipt, 03:01</text>
+    </svg>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>routes: people, samples, power and data</h2>
+    </div>
+    <p class="note">Four routes run through the hull, each with its own clock and handover point. The table lists the moves drawn on the cutaway together with the feeders and log traffic that follow the same routes.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+  <thead>
+    <tr style="text-align:left;border-bottom:1px solid var(--page-line)">
+      <th style="padding:8px 14px 8px 0;font-weight:600">Route</th>
+      <th style="padding:8px 14px 8px 0;font-weight:600">Payload</th>
+      <th style="padding:8px 14px 8px 0;font-weight:600">From</th>
+      <th style="padding:8px 14px 8px 0;font-weight:600">To</th>
+      <th style="padding:8px 14px 8px 0;font-weight:600">Rule or time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">People</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Officer of the watch</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Bridge</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Galley</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The officer collects cocoa at 02:15; the able seaman holds the helm.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">People</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Dive team</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Dive bay</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Dive cage</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The team musters at 02:10; two divers start down in cage 2 at 02:20.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">People</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Duty engineer</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Engine room</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Bridge</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The duty engineer walks the 02:00 round, then rings the bridge with the log.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Samples</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Six push cores</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Dive cage</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Wet lab</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The cage comes up at 02:50; cores are on the bench at 02:56.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Samples</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Voucher set</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Wet lab</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Sample freezer</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The voucher set is sealed and stored at 02:59, within the 9-minute limit.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Power</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">1,200 kW</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Generators</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Switchboard</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Generator A runs; generator B starts in 9 s if A trips.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Power</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">440 V bus</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Switchboard</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Shaft motor</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The motor turns the single screw through the dive.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Power</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">440 V feeder</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Switchboard</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Sample freezer</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The freezer takes one of six house feeders; the others serve the winch, wet lab, sonar dome, bridge and galley.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Data</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Raw sonar frames</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Sonar dome</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Data locker</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The dome sends 2 GB per hour, staged as 14 tiles.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Data</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Lab log</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Wet lab</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Data locker</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The lab syncs its log at 02:58 and queues it for the same uplink.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Data</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Sonar mosaic</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Data locker</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Bridge</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The locker queues 14 tiles for the 03:00 uplink.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">Data</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Uplink</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Bridge</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Shore archive</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The satellite link opens at 03:00; the receipt returns at 03:01.</td>
+    </tr>
+  </tbody>
+</table>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>routines: the middle watch board</h2>
+    </div>
+    <p class="note">The middle watch runs from midnight to 04:00 and the night dive fills its second half. Each entry is logged in ship's time at the station that owns the move.</p>
+<table style="width:100%;border-collapse:collapse;font-size:13px">
+  <thead>
+    <tr style="text-align:left;border-bottom:1px solid var(--page-line)">
+      <th style="padding:8px 14px 8px 0;font-weight:600">Time</th>
+      <th style="padding:8px 14px 8px 0;font-weight:600">Station</th>
+      <th style="padding:8px 14px 8px 0;font-weight:600">Routine</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:00</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Engine room</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The duty engineer walks the round and rings the bridge.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:10</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Dive bay</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The supervisor musters two divers and checks cage 2, lamps and air.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:15</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Bridge and galley</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The watch keeper collects cocoa; the able seaman holds the helm.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:20</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Moon pool</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The winch lowers cage 2; the supervisor calls cable depth every 5 m.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:36</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Bridge</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The hydrophone hears beluga clicks; the officer logs the bearing and holds station.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:38</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Dive cage</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">A beluga pair passes below; the divers hold still for 40 seconds.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:50</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Moon pool</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The winch hauls cage 2 up with two divers and six cores.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:56</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Wet lab</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The bench logs and slices the six cores.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">02:59</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Sample freezer</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The voucher set is sealed and stored at -80 C.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">03:00</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Bridge</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The uplink opens; the sonar mosaic leaves for the shore archive.</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--page-line)">
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">03:05</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Wet lab</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The bench filters water samples for DNA; the dive log closes.</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;white-space:nowrap;">04:00</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">Bridge</td>
+      <td style="padding:8px 14px 8px 0;vertical-align:top;">The watch changes; the new officer takes the bridge.</td>
+    </tr>
+  </tbody>
+</table>
+  </section>
+
+  <footer></footer>
+
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var modeBtn = document.getElementById('mode');
+    var printBtn = document.getElementById('print');
+    var bri = document.getElementById('brightness');
+    var sat = document.getElementById('saturation');
+    var briOut = document.getElementById('brightness-value');
+    var satOut = document.getElementById('saturation-value');
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var manual = false;
+    var savedMode = null;
+
+    var THEMES = {
+      dark: {
+        harbor:     { bg: '#0F1A2B', card: '#143231', ink: '#C9C9C9', muted: '#999999', line: '#737373', accent: '#4FD1C5' },
+        github:     { bg: '#0D1117', card: '#010409', ink: '#C9D1D9', muted: '#8B949E', line: '#6E7681', accent: '#3B82F6' },
+        solarized:  { bg: '#002B36', card: '#073642', ink: '#9DB0B0', muted: '#8FA5AA', line: '#93A1A1', accent: '#D96F3C' },
+        oledblack:  { bg: '#000000', card: '#1A1A1A', ink: '#EDEDED', muted: '#A8A8A8', line: '#6E6E6E', accent: '#D4D4D4' },
+        ayu:        { bg: '#0B0E14', card: '#0F131A', ink: '#AAD94C', muted: '#59C2FF', line: '#6C7380', accent: '#E6B450' }
+      },
+      light: {
+        vercel:      { bg: '#E1E2E7', card: '#FFFFFF', ink: '#B81F1F', muted: '#333333', line: '#333333', accent: '#AD720A' },
+        tokyonight:  { bg: '#E1E2E7', card: '#D5D6DB', ink: '#2655C2', muted: '#474F60', line: '#6B7280', accent: '#B15C00' },
+        cursor:      { bg: '#E1E2E7', card: '#F3F3F3', ink: '#2C5960', muted: '#58696D', line: '#687C80', accent: '#3A6F7C' },
+        orng:        { bg: '#E1E2E7', card: '#FFF7F1', ink: '#A63D1A', muted: '#333333', line: '#A86248', accent: '#C94D24' }
+      }
+    };
+    var chosen = { dark: 'harbor', light: 'vercel' };
+    var THUMB = {
+      dark: { bg: '#2E2E2E', line: '#777777' },
+      light: { bg: '#CBCBCB', line: '#888888' }
+    };
+
+    function readParams() {
+      var s = (window.location && window.location.search) || '';
+      if (s.charAt(0) === '?') s = s.slice(1);
+      if (!s) return null;
+      var out = {};
+      s.split('&').forEach(function (p) {
+        var i = p.indexOf('=');
+        if (i > 0) out[p.slice(0, i)] = p.slice(i + 1);
+      });
+      if (THEMES.dark[out.dark]) chosen.dark = out.dark;
+      if (THEMES.light[out.light]) chosen.light = out.light;
+      if (THEMES.dark[out.dark] || THEMES.light[out.light] ||
+          out.mode === 'dark' || out.mode === 'light') manual = true;
+      return out.mode === 'dark' || out.mode === 'light' ? out.mode : null;
+    }
+
+    function pickQuery() {
+      return '?mode=' + (isDark() ? 'dark' : 'light') +
+             '&dark=' + chosen.dark + '&light=' + chosen.light;
+    }
+
+    function syncUrl() {
+      try {
+        if (window.history && window.history.replaceState) {
+          var via = /[?&]via=1\b/.test(window.location.search) ? '&via=1' : '';
+          window.history.replaceState(null, '', pickQuery() + via + window.location.hash);
+        }
+      } catch (e) {}
+    }
+
+    function syncLinks() {
+      var nodes = document.querySelectorAll ? document.querySelectorAll('a[href]') : [];
+      for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i];
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) === '#' || href.slice(0, 2) === '//') continue;
+        if (/^[a-z][a-z0-9+.-]*:/i.test(href)) continue;
+        var cut = href.search(/[?#]/);
+        var path = cut < 0 ? href : href.slice(0, cut);
+        var hash = href.indexOf('#') < 0 ? '' : href.slice(href.indexOf('#'));
+        if (!/\.html$/.test(path)) continue;
+        a.setAttribute('href', path + pickQuery() + '&via=1' + hash);
+      }
+    }
+
+    var startMode = readParams();
+
+    function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+    function isPrint() { return root.getAttribute('data-print') === 'on'; }
+
+    function inkOn(hex) {
+      var s = hex.replace('#', '');
+      if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+      var c = [0, 2, 4].map(function (i) {
+        var v = parseInt(s.slice(i, i + 2), 16) / 255;
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      var l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      return l > 0.179 ? '#000000' : '#FFFFFF';
+    }
+
+    function stepOf(el) {
+      var n = parseInt(el.value, 10);
+      if (isNaN(n)) n = 0;
+      return Math.max(-3, Math.min(3, n));
+    }
+
+    function rgbOf(hex) {
+      return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); });
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      var max = Math.max(r, g, b), min = Math.min(r, g, b);
+      var h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        var d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return [h * 360, s, l];
+    }
+
+    function hslToRgb(h, s, l) {
+      h /= 360;
+      var r, g, b;
+      function hue(p, q, t) {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      }
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        var p = 2 * l - q;
+        r = hue(p, q, h + 1 / 3);
+        g = hue(p, q, h);
+        b = hue(p, q, h - 1 / 3);
+      }
+      return [r * 255, g * 255, b * 255];
+    }
+
+    function rgbToHex(rgb) {
+      return '#' + rgb.map(function (v) {
+        var s = Math.max(0, Math.min(255, Math.round(v))).toString(16).toUpperCase();
+        return s.length === 1 ? '0' + s : s;
+      }).join('');
+    }
+
+    function adjustHex(hex, b, s) {
+      if (!b && !s) return hex;
+      var rgb = rgbOf(hex);
+      if (b) rgb = rgb.map(function (v) { return v * (1 + b * 0.08); });
+      if (s) {
+        var hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+        rgb = hslToRgb(hsl[0], Math.max(0, Math.min(1, hsl[1] * (1 + s * 0.15))), hsl[2]);
+      }
+      return rgbToHex(rgb);
+    }
+
+    function syncSliders() {
+      var b = stepOf(bri), s = stepOf(sat);
+      bri.value = b;
+      sat.value = s;
+      briOut.textContent = String(b);
+      satOut.textContent = String(s);
+    }
+
+    function applyTheme() {
+      if (isPrint()) return;
+      var mode = isDark() ? 'dark' : 'light';
+      var t = THEMES[mode][chosen[mode]];
+      var b = stepOf(bri), s = stepOf(sat);
+      var bg = adjustHex(t.bg, b, s), card = adjustHex(t.card, b, s);
+      var ink = adjustHex(t.ink, b, s), muted = adjustHex(t.muted, b, s);
+      var line = adjustHex(t.line, b, s), accent = adjustHex(t.accent, b, s);
+      var vars = {
+        '--page-bg': bg, '--page-ink': ink, '--page-muted': muted, '--page-line': line,
+        '--card': card, '--ink': ink, '--muted': muted, '--line': line,
+        '--accent': accent, '--pick-ink': inkOn(accent),
+        '--tb-ink': muted, '--tb-line': line,
+        '--thumb': THUMB[mode].bg, '--thumb-line': THUMB[mode].line
+      };
+      for (var k in vars) root.style.setProperty(k, vars[k]);
+      syncLinks();
+    }
+
+    function applyPrint() {
+      var vars = {
+        '--page-bg': 'var(--print-bg)', '--page-ink': 'var(--print-ink)',
+        '--page-muted': 'var(--print-muted)', '--page-line': 'var(--print-line)',
+        '--card': 'var(--print-bg)', '--ink': 'var(--print-ink)',
+        '--muted': 'var(--print-muted)', '--line': 'var(--print-line)',
+        '--accent': 'var(--print-ink)', '--pick-ink': 'var(--print-bg)',
+        '--tb-ink': 'var(--print-muted)', '--tb-line': 'var(--print-line)',
+        '--thumb': THUMB.light.bg, '--thumb-line': THUMB.light.line
+      };
+      for (var k in vars) root.style.setProperty(k, vars[k]);
+    }
+
+    function setMode(dark) {
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      modeBtn.setAttribute('aria-checked', String(!dark));
+      modeBtn.setAttribute('aria-label', dark ? 'Dark mode' : 'Light mode');
+      modeBtn.classList.toggle('on', !dark);
+      applyTheme();
+    }
+
+    function setPrint(on) {
+      if (on && savedMode === null) savedMode = isDark() ? 'dark' : 'light';
+      root.setAttribute('data-print', on ? 'on' : 'off');
+      printBtn.setAttribute('aria-pressed', String(on));
+      printBtn.classList.toggle('on', on);
+      if (on) applyPrint();
+      if (!on && savedMode !== null) {
+        setMode(savedMode === 'dark');
+        savedMode = null;
+      }
+    }
+
+    function buildMenu(id, mode) {
+      var menu = document.getElementById(id);
+      Object.keys(THEMES[mode]).forEach(function (name) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'menuitemradio');
+        b.setAttribute('aria-checked', String(chosen[mode] === name));
+        b.textContent = name;
+        b.addEventListener('click', function () {
+          manual = true;
+          chosen[mode] = name;
+          syncMenus();
+          closeMenus();
+          setMode(mode === 'dark');
+          syncUrl();
+          document.getElementById(mode === 'dark' ? 'dark-theme' : 'light-theme').focus();
+        });
+        menu.appendChild(b);
+      });
+    }
+
+    function syncMenus() {
+      [['dark', 'dark-menu'], ['light', 'light-menu']].forEach(function (pair) {
+        var menu = document.getElementById(pair[1]);
+        Array.prototype.forEach.call(menu.children, function (b) {
+          b.setAttribute('aria-checked', String(b.textContent === chosen[pair[0]]));
+        });
+      });
+    }
+
+    function closeMenus() {
+      [['dark-theme', 'dark-menu'], ['light-theme', 'light-menu']].forEach(function (pair) {
+        document.getElementById(pair[1]).classList.remove('open');
+        document.getElementById(pair[0]).setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function toggleMenu(btnId, menuId) {
+      var btn = document.getElementById(btnId);
+      var menu = document.getElementById(menuId);
+      var open = !menu.classList.contains('open');
+      closeMenus();
+      if (open) {
+        menu.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        var items = Array.prototype.slice.call(menu.children);
+        var pick = items.filter(function (b) {
+          return b.getAttribute('aria-checked') === 'true';
+        })[0] || items[0];
+        if (pick) pick.focus();
+      }
+    }
+
+    function menuKey(e) {
+      var items = Array.prototype.slice.call(this.children);
+      var n = items.length;
+      var i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        items[(i + (e.key === 'ArrowDown' ? 1 : -1) + n) % n].focus();
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        items[e.key === 'Home' ? 0 : n - 1].focus();
+      }
+    }
+
+    modeBtn.addEventListener('click', function () {
+      manual = true;
+      if (isPrint()) setPrint(false);
+      setMode(!isDark());
+      syncUrl();
+    });
+    printBtn.addEventListener('click', function () {
+      setPrint(!isPrint());
+    });
+    var backBtn = document.getElementById('back');
+    if (backBtn) {
+      var syncBack = function () {
+        var nav = window.navigation;
+        var can;
+        if (nav && typeof nav.canGoBack === 'boolean') {
+          can = nav.canGoBack;
+          // Firefox gives each file:// page its own origin, so a page opened
+          // from a local link reports no back entry. The via marker proves the
+          // link; history.length proves it did not open in a new tab.
+          if (!can && window.location.protocol === 'file:' &&
+              window.history.length > 1 &&
+              /[?&]via=1\b/.test(window.location.search)) can = true;
+        } else {
+          can = window.history.length > 1;
+        }
+        backBtn.disabled = !can;
+        backBtn.title = can ? 'Go back' : 'No earlier page';
+        backBtn.setAttribute('aria-label', backBtn.title);
+      };
+      syncBack();
+      if (window.addEventListener) window.addEventListener('pageshow', syncBack);
+      backBtn.addEventListener('click', function () { window.history.back(); });
+    }
+    bri.addEventListener('input', function () { syncSliders(); applyTheme(); });
+    sat.addEventListener('input', function () { syncSliders(); applyTheme(); });
+    document.getElementById('dark-theme').addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleMenu('dark-theme', 'dark-menu');
+    });
+    document.getElementById('light-theme').addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleMenu('light-theme', 'light-menu');
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.group')) closeMenus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var openBtn = null;
+      [['dark-theme', 'dark-menu'], ['light-theme', 'light-menu']].forEach(function (pair) {
+        if (document.getElementById(pair[1]).classList.contains('open')) {
+          openBtn = document.getElementById(pair[0]);
+        }
+      });
+      closeMenus();
+      if (openBtn) openBtn.focus();
+    });
+
+    buildMenu('dark-menu', 'dark');
+    buildMenu('light-menu', 'light');
+    document.getElementById('dark-menu').addEventListener('keydown', menuKey);
+    document.getElementById('light-menu').addEventListener('keydown', menuKey);
+    syncSliders();
+    applyTheme();
+
+    if (startMode) {
+      setMode(startMode === 'dark');
+    } else if (mq) {
+      setMode(mq.matches);
+      var onChange = function (e) { if (!manual) setMode(e.matches); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  })();
+</script>
+</body>
+</html>

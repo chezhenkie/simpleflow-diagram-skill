@@ -1,0 +1,6 @@
+You are building a test page with the simpleflow skill installed at <installed-skill-dir>. Read SKILL.md there first, follow its workflow for a freeform map page, and read freeform-maps.md and style-manual.md section 15 as the skill directs.
+
+Subject: one container platform map with these parts and relations:
+users -> ingress (https); ingress -> api (http); ingress -> admin ui (https); api -> postgres primary (sql); postgres primary -> postgres replica (streaming); api -> redis cache (cache reads); api -> job queue (enqueue); job queue -> worker (dequeue); worker -> object store (uploads); api -> object store (signed urls); api -> metrics (counters); scheduler -> job queue (scheduled jobs).
+
+Use only these parts and relations; write labels in plain words. Save the finished page at <workspace>/scratch/dogfood/agent-b/platform.html. Follow the skill's check including the screenshots it requires in a real browser, open the page once when done, and do not edit any other files. Reply with the file path and a short note of what the screenshot check showed and changed.
