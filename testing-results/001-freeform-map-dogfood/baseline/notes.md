@@ -1,6 +1,6 @@
 # Baseline notes
 
-The baseline pages and screenshots were deleted after the owner reviewed them in Firefox. These notes preserve the observed facts and verdicts.
+The baseline Agent A page and screenshot were deleted after the owner reviewed them in Firefox. Agent B's first-run `platform.html` was restored from the original agent session and kept in `agent-b/` with `platform-light.png`. These notes preserve the observed facts and verdicts.
 
 ## Skill state
 
@@ -22,7 +22,7 @@ The exact prompts, with machine paths genericized, are in `../prompts/round1-age
 
 ## Agent B result
 
-- Page: `platform.html`, 32,320 bytes, viewBox 1280 x 570, `main` max-width 1320 px.
+- Page: `agent-b/platform.html`, 32,320 bytes, viewBox 1280 x 570, `main` max-width 1320 px; restored from the original session content, with `agent-b/platform-light.png` at 1800 px wide.
 - Content: 12 parts and 12 labelled links, one light theme.
 - Screenshot check: one light-mode whole-map shot and 100 percent crops read clean; no repair edit needed.
 - Owner verdict: boring but functional; it demonstrated going wider at 1:1, while still staying narrow in height within the skill.

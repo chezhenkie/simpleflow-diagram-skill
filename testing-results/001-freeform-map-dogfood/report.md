@@ -1,6 +1,6 @@
 # Freeform map dogfood test
 
-![Beluga Deep v2 poster](sample-free/agent-a/beluga-deep-v2-light.png)
+[![Beluga Deep v2 poster](sample-free/agent-a/beluga-deep-v2-light.png)](sample-free/agent-a/beluga-deep-v2.html)
 
 ## Summary
 
@@ -59,7 +59,7 @@ Save the page at <workspace>/scratch/dogfood2/<agent>/beluga-deep.html. Follow t
 
 ## Baseline run
 
-Artifacts were deleted after review at the owner's request; details are recorded in `baseline/notes.md`.
+Agent A's baseline artifacts were deleted after review at the owner's request. Agent B's first-run `platform.html` was restored from the original agent session and kept in `baseline/agent-b/` with a light screenshot; details are recorded in `baseline/notes.md`.
 
 - Agent A: one 1240 x 1880 SVG with 20 parts and 17 relations, three themes (`ayu`, `solarized`, `harbor`) scoped per system, 19 hex values in the body, `main` at 1280 px. Its screenshot check found one defect and fixed the grey field and a note. Owner verdict: terrible, themed out completely.
 - Agent B: 1280 x 570 map with 12 parts and 12 labelled links, one light theme, `main` at 1320 px; the screenshot check needed no repair. Owner verdict: boring but functional; it showed width works at 1:1 but stayed narrow in height.
@@ -104,8 +104,8 @@ Agent A's retained page kept the template scripts byte for byte. Its style block
 - Decide whether to remove or soften the per-system theme example in `freeform-maps.md`; evidence from the baseline says it invites themed-out pages.
 - If the sample's effect matters beyond this entry, rerun the same creative prompt against a skill copy that still contains `sample-topology.html` and compare the results.
 
-## Original pass
+## First run: dull but functional
 
-The earlier, less detailed Beluga Deep page is kept in `sample-free/agent-a/beluga-deep.html` beside the v2 detail pass.
+The first-run Agent B container platform map, kept as the plain baseline page.
 
-![Beluga Deep original poster](sample-free/agent-a/beluga-deep-light.png)
+[![Platform map from the first run](baseline/agent-b/platform-light.png)](baseline/agent-b/platform.html)
