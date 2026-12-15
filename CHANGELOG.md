@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0
+
+### Changes
+
+* The skill payload drops `sample-topology.html`; its six files are `SKILL.md`, `style-manual.md`, `freeform-maps.md`, `template.html`, `index.html` and `demo.html`. Freeform map pages plan from the topology rules and the screenshot Check. The Herdr map stays in `docs/sample-topology.html` as a public sample.
+* The Writing rules chapter follows the merged Interaction and writing rules: write only what exists named as it exists, specsheet and changelog wording, 700-character line limit with sentence-end wrapping, and no broken paragraphs.
+* The README, requirements, docs index and converted docs reflect the six-file payload and the writing rules.
+
 ## 1.8.0
 
 ### Changes

@@ -19,11 +19,11 @@ A diagram page is one HTML file and runs in a browser with no server, network or
 
 ## Skill
 
-- Seven files: `SKILL.md`, `style-manual.md`, `freeform-maps.md`, `template.html`, `index.html`, `demo.html` and `sample-topology.html`, copied as one folder named `simpleflow`. The folder name must match `name` in `SKILL.md`.
+- Six files: `SKILL.md`, `style-manual.md`, `freeform-maps.md`, `template.html`, `index.html` and `demo.html`, copied as one folder named `simpleflow`. The folder name must match `name` in `SKILL.md`.
 - An agent that loads skills from a folder, reads those files and writes `.html` in the workspace. Building a page needs no install script, package, compiler or network access.
 - One clone or release zip to obtain the files; after that the skill runs offline.
 - A map page copies `template.html` and follows `freeform-maps.md`; the shell, themes, toolbar and writing rules stay. The canvas may grow in height or width to fit the system, and several systems on one page may each carry one theme on a grey field.
-- Index pages and embedded pages add no dependency beyond the same seven files and a browser.
+- Index pages and embedded pages add no dependency beyond the same six files and a browser.
 
 ## Verification
 

@@ -17,7 +17,7 @@ One self-contained `.html` page per topic, or one page with several diagrams. St
 ## freeform map mode
 
 A map page starts from `template.html` and drops the flow grid. Use it when the subject is a system rather than a sequence: stacks or zones inside a host, a runtime container inside its stack, components side by side, a core with its clients. The map is judged by its topology, so the canvas takes the room the subject needs: spread out in height first, widen when columns need it, and use a larger board for a combined systems map or a video or presentation frame. Several systems on one page may each carry one theme from the nine on a grey field.
-The writing rules below hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout, theme and check rules, manual section 15 holds the runtime container and label box rules, and [sample-topology.html](sample-topology.html) is the filled reference.
+The writing rules below hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout, theme and check rules, and manual section 15 holds the runtime container and label box rules.
 
 ## Goals
 
@@ -81,7 +81,6 @@ A map page follows the Check in freeform-maps.md: take whole-map screenshots in 
 - `template.html`: page template to copy; theme table, toolbar, print rules and one marked space for the diagram, no diagram content.
 - `index.html`: index template to copy; grid of link cards with inline glyphs, documents table, same toolbar. Fill the marked copy spaces.
 - `demo.html`: filled reference page with the toolbar, one card payment diagram and the print theme.
-- `sample-topology.html`: filled map reference with a container map and a parts table.
 
 ## Limits
 

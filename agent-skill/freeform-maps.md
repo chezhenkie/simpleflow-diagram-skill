@@ -89,12 +89,6 @@ The writing rules in SKILL.md hold for every line here.
 - Put a parts table below the map when the roles, owners or states do not fit on the drawing without crowding it. Name the columns for what they hold and keep the rows in map order. A table is not a dashboard.
 - A link names what the target page covers.
 
-## Example
-
-`sample-topology.html` beside this file is the reference: a 1040 x 680 map with the desktop app as a stack holding spaces, agents, tabs, pane and status panels, each with a js badge; the config folder to its right with a dashed arrow into the app; herdr-core below with three terminal chips; remote machines to its right with two host chips; dashed two-way links with outward arrowheads at both ends between app and core and between core and machines; `socket, json` on the first link.
-
-Below the map the same page carries a table of parts, because the roles do not fit on the drawing without crowding it.
-
 ## Check
 
 The check is visual. The rendered page at 100% zoom is the measurement; do not work out spacing on paper or build a number table.

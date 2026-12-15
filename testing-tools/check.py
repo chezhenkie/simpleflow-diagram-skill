@@ -46,7 +46,7 @@ files = ["README.md", "agent-skill/SKILL.md", "agent-skill/template.html",
          "docs/freeform-maps.html", "docs/back-button-fix.html",
          "CHANGELOG.md", "LICENSE",
          "agent-skill/style-manual.md", "agent-skill/freeform-maps.md",
-         "agent-skill/sample-topology.html", "testing-tools/check.py",
+         "testing-tools/check.py",
          "testing-tools/validate.py", "testing-tools/harness.js",
          "testing-tools/README.md"]
 for f in files:
@@ -64,7 +64,7 @@ man = text("agent-skill/style-manual.md")
 cl = text("CHANGELOG.md")
 rd = text("README.md")
 fm = text("agent-skill/freeform-maps.md")
-topo = text("agent-skill/sample-topology.html")
+topo = text("docs/sample-topology.html")
 pages = text("docs/demo.html")
 
 # Page structure
@@ -687,14 +687,12 @@ check("second edit" not in fm.lower() and "third shot" not in fm.lower(),
       "map guide drops old shot cap")
 check("tpBoth" in topo and topo.count('marker-start="url(#tpBoth)"') == 2
       and 'orient="auto-start-reverse"' in topo, "sample topology two-way links")
-check(read("docs/sample-topology.html") == read("agent-skill/sample-topology.html"),
-      "pages sample topology matches source")
 
 # Page validator
 check("800 px" not in man.lower() and "800 px" not in low, "no 800 px check")
 check(not os.path.exists("agent-skill/validate.py"), "validator outside the payload")
-check(sorted(os.listdir("agent-skill")) == ["SKILL.md", "demo.html", "freeform-maps.md", "index.html", "sample-topology.html", "style-manual.md", "template.html"],
-      "payload is seven files")
+check(sorted(os.listdir("agent-skill")) == ["SKILL.md", "demo.html", "freeform-maps.md", "index.html", "style-manual.md", "template.html"],
+      "payload is six files")
 check("validate.py" not in skill and "python" not in skill.lower(), "skill free of the validator")
 check("validate.py" not in man and "python" not in man.lower(), "manual free of the validator")
 r = subprocess.run([sys.executable, "testing-tools/validate.py", "agent-skill/demo.html",
@@ -715,7 +713,7 @@ check(r.returncode == 1 and "main row" in r.stdout, "validator catches an off-gr
 
 # Changelog
 versions = re.findall(r"^## (\d+\.\d+\.\d+)$", cl, re.M)
-check(versions == ["1.8.0", "1.7.3", "1.7.2", "1.7.1", "1.7.0", "1.6.1", "1.6.0", "1.5.2", "1.5.1", "1.5.0", "1.4.0", "1.3.7", "1.3.6", "1.3.5", "1.3.4", "1.3.3", "1.3.2", "1.3.1", "1.3.0", "1.2.0", "1.1.0", "1.0.0", "0.7.0", "0.6.0", "0.5.0", "0.4.0", "0.3.0", "0.2.0", "0.1.0"],
+check(versions == ["1.9.0", "1.8.0", "1.7.3", "1.7.2", "1.7.1", "1.7.0", "1.6.1", "1.6.0", "1.5.2", "1.5.1", "1.5.0", "1.4.0", "1.3.7", "1.3.6", "1.3.5", "1.3.4", "1.3.3", "1.3.2", "1.3.1", "1.3.0", "1.2.0", "1.1.0", "1.0.0", "0.7.0", "0.6.0", "0.5.0", "0.4.0", "0.3.0", "0.2.0", "0.1.0"],
       "changelog versions newest first")
 check(not re.search(r"\b(19|20)\d\d\b", cl), "changelog no dates")
 check(not re.search(r"\bv\d+\.\d+", cl), "changelog bare versions")
@@ -768,7 +766,7 @@ check("## Readability and colour vision" in rd
       "readme colour vision section")
 check("## Index page" in rd, "readme index section")
 check("agent-skill/index.html" in rd, "readme index shell")
-check("The skill is seven files" in rd and "payload" not in rd, "readme seven files")
+check("The skill is six files" in rd and "payload" not in rd, "readme six files")
 check("keeps the reader's pick" in rd, "readme theme carry")
 check("one light screenshot" in rd.lower() and "no pdfs" in rd.lower(), "readme render rule")
 check("a few hundred tokens" in rd, "readme token figure")

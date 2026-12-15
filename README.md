@@ -68,7 +68,7 @@ A folder of finished diagram pages and documents can open on one index page. `ag
 
 ## Install
 
-The skill is seven files in `agent-skill/`. Download the zip from the [latest release](https://github.com/chezhenkie/simpleflow-diagram-skill/releases/latest) and unpack it, or clone the repository:
+The skill is six files in `agent-skill/`. Download the zip from the [latest release](https://github.com/chezhenkie/simpleflow-diagram-skill/releases/latest) and unpack it, or clone the repository:
 
 ```sh
 git clone https://github.com/chezhenkie/simpleflow-diagram-skill.git
@@ -89,7 +89,7 @@ Codex scans `.agents/skills` from the current folder up to the repository root. 
 
 ## Use
 
-Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout, canvas, theme and screenshot check rules, manual section 15 holds the runtime container and small label box rules, and `agent-skill/sample-topology.html` is the filled reference. A map spreads out in height before widening, may grow into a large combined systems board, and may give each system on one page its own theme on a grey field.
+Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout, canvas, theme and screenshot check rules, and manual section 15 holds the runtime container and small label box rules. A map spreads out in height before widening, may grow into a large combined systems board, and may give each system on one page its own theme on a grey field. `docs/sample-topology.html` shows one finished map on the docs site as a public sample.
 
 For an index of several pages and documents, the agent copies `agent-skill/index.html` and fills the page sections and the document tables; manual section 14 covers the glyph rules, the group split and the budgets.
 
@@ -115,10 +115,9 @@ Example request: `Draw the request path as a flow diagram in the house style.`
 | `agent-skill/index.html` | Starting page for an index; sectioned groups of link cards and document tables |
 | `agent-skill/demo.html` | Filled reference page: card payment flow with a side channel, a split and a return |
 | `agent-skill/freeform-maps.md` | Freeform map mode layout, canvas, theme, copy and screenshot check rules |
-| `agent-skill/sample-topology.html` | Filled map reference with a system map and a parts table |
 | `agent-skill/style-manual.md` | Theme rules, grid, type scale, card anatomy, connectors, runtime containers, label boxes, validation |
 | `testing-tools/` | Static checks, page validator and toolbar test |
-| `docs/` | GitHub Pages index, demo copy, converted documents and screenshots |
+| `docs/` | GitHub Pages index, demo copy, public map sample, converted documents and screenshots |
 | `CHANGELOG.md` | Version history |
 
 ## Check
@@ -129,7 +128,7 @@ Run from the repo root:
 python testing-tools/check.py
 ```
 
-The script runs 483 static checks and covers ASCII and LF endings, the theme table, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
+The script runs 479 static checks and covers ASCII and LF endings, the theme table, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
 
 ## Limits
 
