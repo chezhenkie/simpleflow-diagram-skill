@@ -44,6 +44,7 @@ files = ["README.md", "agent-skill/SKILL.md", "agent-skill/template.html",
          "docs/sample-one-diagram.html",
          "docs/sample-build-release.html", "docs/sample-topology.html",
          "docs/freeform-maps.html", "docs/back-button-fix.html",
+         "docs/beluga-deep-v2.html",
          "CHANGELOG.md", "LICENSE",
          "agent-skill/style-manual.md", "agent-skill/freeform-maps.md",
          "testing-tools/check.py",
@@ -387,10 +388,10 @@ check(live.count('<nav class="grid" aria-label="sample diagrams">') == 1
       and live.count('<section aria-labelledby="freeform-map-sample">') == 1
       and live.count('<section aria-labelledby="skill-files">') == 1
       and live.count('<section aria-labelledby="other-docs">') == 1, "pages index four sections")
-check(live.count('class="entry"') == 4 and live.count('class="glyph"') == 4, "pages index four entries")
-check("card payment flow" in live and "DNS lookup flow" in live and "Herdr topology map" in live,
-      "pages index card names state subjects")
-check(live.count('class="hot"') == 4, "pages index four accent glyph paths")
+check(live.count('class="entry"') == 5 and live.count('class="glyph"') == 5, "pages index five entries")
+check("card payment flow" in live and "DNS lookup flow" in live and "Beluga Deep night dive poster" in live
+      and "Herdr topology map" in live, "pages index card names state subjects")
+check(live.count('class="hot"') == 5, "pages index five accent glyph paths")
 check(live.count('class="docs"') == 2 and ">Document<" in live and ">Covers<" in live,
       "pages index two document tables")
 check('class="desc"' not in live and ".desc {" not in istyles[1], "pages index cards carry no description")

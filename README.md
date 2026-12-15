@@ -131,7 +131,7 @@ Run from the repo root:
 python testing-tools/check.py
 ```
 
-The script runs 479 static checks and covers ASCII and LF endings, the theme table, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
+The script runs 482 static checks and covers ASCII and LF endings, the theme table, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
 
 ## Limits
 
