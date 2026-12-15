@@ -1,5 +1,7 @@
 # Freeform map dogfood test
 
+![Beluga Deep v2 poster](sample-free/agent-a/beluga-deep-v2-light.png)
+
 ## Summary
 
 Two runs of two parallel fresh agents each built freeform map pages from the installed simpleflow skill. The baseline run used minimum prompts and the skill still carried `sample-topology.html`. The sample-free run removed that file from the installed payload and gave both agents one creative prompt asking for a showpiece with unusual elements.
@@ -101,3 +103,9 @@ Agent A's retained page kept the template scripts byte for byte. Its style block
 
 - Decide whether to remove or soften the per-system theme example in `freeform-maps.md`; evidence from the baseline says it invites themed-out pages.
 - If the sample's effect matters beyond this entry, rerun the same creative prompt against a skill copy that still contains `sample-topology.html` and compare the results.
+
+## Original pass
+
+The earlier, less detailed Beluga Deep page is kept in `sample-free/agent-a/beluga-deep.html` beside the v2 detail pass.
+
+![Beluga Deep original poster](sample-free/agent-a/beluga-deep-light.png)
