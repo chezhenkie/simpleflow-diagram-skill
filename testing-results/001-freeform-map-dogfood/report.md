@@ -74,6 +74,12 @@ Agent A's retained page kept the template scripts byte for byte. Its style block
 - Screenshot check: found and fixed tight caption-to-arrowhead spacing, bubbles crossing the diver caption, a tether crossing fins, an ambiguous vent and pew, and a lemon tree that read as a face; also resized top-edge labels to measured text widths. Final whole-page and 100 percent crops read clean.
 - Owner verdict: loved it; opened in Firefox and reacted as a banger; toolbar themes the whole page.
 
+### Agent A v2 detail pass
+
+- Copy: `sample-free/agent-a/beluga-deep-v2.html` with whole-page light screenshot `beluga-deep-v2-light.png`; the original `beluga-deep.html` and `beluga-deep-light.png` retain their original bytes.
+- Only the two divers and the beluga whale illustration gained detail at the same scale, positions and outer silhouettes: blowhole arcs, melon crease, brow and cheek lines, catchlight eye, smiling mouth, neck crease, pectoral flipper with fold, throat grooves, back ridge, flank shade, fluke edge lines and small scars on the whale; tank band and valve, regulator hose and mouthpiece, mask strap and lens glints, hood seam, chest seam, weight belt and buckle, knee-pad ticks, fin ribs and heel straps, glove cuffs, wrist instrument on one diver, writing slate and catch bag on the other.
+- Diff against the original is confined to the whale interior and the two diver groups; no layout, copy, colors, classes, styles or scripts changed. The v2 screenshot supplies the root README top poster `docs/readme-beluga-deep.png`.
+
 ### Round 2 metrics
 
 - Agent A: 88,430 bytes, 1720 px canvas, 3 sections, no literal body colors; screenshot repairs in one main round and confirmation.

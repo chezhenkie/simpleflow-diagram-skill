@@ -2,7 +2,7 @@
 
 A map page keeps the simpleflow shell and drops the flow grid. The toolbar, the themes, print and the class names stay; the 108 px pitch, the 470 px column, the split rows and the lane numbers do not apply.
 
-Use it when the subject is a system rather than a sequence: components side by side, stacks or zones inside a host, a runtime container inside its stack, parent and child relations, ownership, or a process set where several paths exist at once. The map is judged by its topology, so the canvas takes the room the system needs and may grow tall, wide or very large. The writing rules in SKILL.md hold for every label, note and caption.
+Use it when the subject is a system rather than a sequence: components side by side, stacks or zones inside a host, a runtime container inside its stack, parent and child relations, ownership, or a process set where several paths exist at once. The map is judged by its topology, so the canvas takes the room the system needs and may grow tall, wide or very large. Visual checking is the engine of this mode: screenshot rounds find cramped gaps, collisions and weak composition far faster and with better results than planning spacing on paper. Flow pages stay predetermined by the grid and do not need this loop. The writing rules in SKILL.md hold for every label, note and caption.
 
 ## What stays
 
@@ -93,7 +93,7 @@ The writing rules in SKILL.md hold for every line here.
 
 ## Check
 
-The check is visual. The rendered page at 100% zoom is the measurement; do not work out spacing on paper or build a number table.
+Visual checking is the heart of freeform map mode. A few rounds of whole-map screenshots and close crops are faster and give better results than spacing arithmetic. The rendered page at 100% zoom is the measurement; do not work out spacing on paper or build a number table. Flow pages stay predetermined by the grid and do not need this loop.
 
 1. Render the page in light mode with `?mode=light` and capture the whole map in one screenshot. Use a window wide enough for the page column so the map draws at 1:1 when the screen allows it. On a page with several maps, capture each map.
 2. Look at the complete image before editing: the densest region, box gaps, tag and inner padding, connector corridors, empty canvas and overall balance. If a region looks cramped, treat it as a layout defect.

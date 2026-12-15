@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-print="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beluga Deep cutaway at night</title>
+<script>
+  (function () {
+    var p = /[?&]mode=(dark|light)\b/.exec(window.location.search || '');
+    var d = p ? p[1] === 'dark'
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+  })();
+</script>
+<style>
+  /* Default tokens: vercel theme for light, github for dark. The bar script replaces them. */
+  :root {
+    color-scheme: light;
+    --page-bg: #E1E2E7;
+    --page-ink: #B81F1F;
+    --page-muted: #333333;
+    --page-line: #333333;
+    --card: #FFFFFF;
+    --ink: #B81F1F;
+    --muted: #333333;
+    --line: #333333;
+    --accent: #AD720A;
+    --pick-ink: #000000;
+    --tb-ink: #333333;
+    --tb-line: #333333;
+    /* Print palette: written once here, aliased by the toggle and by the print stylesheet. */
+    --print-bg: #FFFFFF;
+    --print-ink: #000000;
+    --print-muted: #333333;
+    --print-line: #9A9A9A;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #0F1A2B;
+    --page-ink: #C9C9C9;
+    --page-muted: #999999;
+    --page-line: #737373;
+    --card: #143231;
+    --ink: #C9C9C9;
+    --muted: #999999;
+    --line: #737373;
+    --accent: #4FD1C5;
+    --pick-ink: #000000;
+    --tb-ink: #999999;
+    --tb-line: #737373;
+  }
+  html[data-print="on"] { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--page-ink);
+    font: 15px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+    transition: background .25s, color .25s;
+  }
+  main { max-width: 1760px; margin: 0 auto; padding: 46px 20px 60px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 12px; letter-spacing: 0.2px;
+       font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+  .sub { color: var(--page-muted); font-size: 13px; margin: 0 0 32px; }
+  section { margin: 0 0 42px; }
+  .head { display: flex; align-items: flex-end; margin: 0 0 10px; }
+  h2 {
+    display: inline-block; min-width: 360px; padding: 0 0 6px;
+    font: 600 15px/1.4 ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+    margin: 0; background: transparent;
+    color: var(--page-ink); border: 0; border-bottom: 2px solid var(--accent);
+  }
+  .note { color: var(--page-muted); font-size: 13px; margin: 0 0 16px; }
+  svg { display: block; width: 100%; height: auto; }
+  .card { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+  .focus { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+  .t { fill: var(--ink); font-size: 14.5px; font-weight: 600; }
+  .d { fill: var(--muted); font-size: 12.5px; }
+  .cap { fill: var(--muted); font-size: 11.5px; }
+  .side { fill: var(--muted); font-size: 11.5px; }
+  .arrow { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+  .arrow-a { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+  .dash { stroke: var(--muted); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+  .loop { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-dasharray: 0.1 6; stroke-linecap: round; }
+  .tag { fill: var(--card); stroke: var(--line); stroke-width: 1; }
+  .card, .focus, .tag { transition: fill .25s, stroke .25s; }
+  .t, .d, .cap, .side { transition: fill .25s; }
+  h2 { transition: background .25s, color .25s, border-color .25s; }
+  footer {
+    color: var(--page-muted); font-size: 12px;
+    border-top: 1px solid var(--page-line); padding-top: 12px;
+  }
+
+  #tb {
+    position: fixed; top: 0; left: 0; right: 0; height: 24px; z-index: 10;
+    display: flex; align-items: center; justify-content: flex-end; gap: 7px;
+    padding: 0 28px; background: var(--page-bg); color: var(--tb-ink);
+    font: 10px/1 "Segoe UI", system-ui, -apple-system, sans-serif;
+    user-select: none; transition: background .25s, color .25s;
+  }
+  .s { width: 1px; height: 12px; background: var(--tb-line); }
+  .brk { display: none; }
+  .tb-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    height: 18px; padding: 0 6px 3px; cursor: pointer;
+    color: inherit; background: transparent;
+    border: 1px solid var(--tb-line); border-radius: 2px;
+    white-space: nowrap;
+  }
+  .tb-btn svg { width: 13px; height: 13px; }
+  .tb-btn.on { background: var(--tb-ink); color: var(--page-bg); border-color: var(--tb-ink); }
+  .tb-btn:disabled { opacity: 0.4; cursor: default; }
+  .tb-btn.back { font-weight: 300; letter-spacing: 0.2px; margin-right: auto; }
+  .tb-btn.back svg { transform: translateY(1px); }
+  .tb-btn.fold { min-width: 68px; }
+  .tb-btn.fold::after {
+    content: ""; width: 0; height: 0; margin-left: 4px;
+    border-left: 3px solid transparent; border-right: 3px solid transparent;
+    border-top: 4px solid currentColor;
+  }
+  .group { position: relative; display: inline-flex; }
+  .menu {
+    display: none; position: absolute; top: 21px; right: 0; z-index: 20;
+    flex-direction: column; min-width: 100%; padding: 2px;
+    background: var(--page-bg); border: 1px solid var(--tb-line); border-radius: 2px;
+  }
+  .menu.open { display: flex; }
+  .menu button {
+    height: 16px; padding: 0 6px; cursor: pointer; text-align: left;
+    font: inherit; color: inherit; background: transparent; border: 0; border-radius: 1px;
+    white-space: nowrap;
+  }
+  .menu button:hover, .menu button:focus-visible { background: var(--tb-line); }
+  html[data-theme="dark"] .menu button:hover:not([aria-checked="true"]),
+  html[data-theme="dark"] .menu button:focus-visible:not([aria-checked="true"]) {
+    background: color-mix(in srgb, var(--accent) 20%, var(--page-bg));
+    color: var(--page-ink);
+  }
+  .menu button[aria-checked="true"] { background: var(--accent); color: var(--pick-ink); }
+  .toggle {
+    position: relative; width: 44px; height: 20px; padding: 0; cursor: pointer;
+    background: transparent; border: 0; color: inherit;
+  }
+  .toggle-thumb {
+    position: absolute; top: 2px; left: 5px; width: 16px; height: 16px;
+    border-radius: 2px; background: var(--thumb); border: 1px solid var(--thumb-line);
+    transition: transform .25s cubic-bezier(.4, 0, .2, 1), background .25s, border-color .25s;
+  }
+  .toggle.on .toggle-thumb { transform: translateX(17px); }
+  .toggle svg {
+    position: absolute; top: 50%; width: 12px; height: 12px;
+    transform: translateY(-50%); pointer-events: none;
+    transition: opacity .25s;
+  }
+  .toggle .ico-l { left: 7px; opacity: 1; }
+  .toggle .ico-r { right: 8px; opacity: 0.45; }
+  .toggle.on .ico-l { opacity: 0.45; }
+  .toggle.on .ico-r { opacity: 1; }
+  .sl { display: inline-flex; align-items: center; gap: 4px; }
+  .sl svg { width: 10px; height: 10px; flex-shrink: 0; }
+  .sl input[type=range] {
+    -webkit-appearance: none; appearance: none; width: 48px; height: 3px;
+    padding: 0; margin: 0; cursor: pointer; outline: none;
+    background: var(--tb-line); border: 1px solid var(--tb-line); border-radius: 2px;
+  }
+  .sl input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 10px; height: 10px;
+    background: var(--page-bg); border: 1px solid var(--tb-ink); border-radius: 2px;
+    cursor: pointer;
+  }
+  .sl input[type=range]::-moz-range-thumb {
+    width: 10px; height: 10px; background: var(--page-bg);
+    border: 1px solid var(--tb-ink); border-radius: 2px; cursor: pointer;
+  }
+  .sl .v { min-width: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+  .tb-btn:focus-visible, .toggle:focus-visible, .sl input:focus-visible, .menu button:focus-visible {
+    outline: 2px solid var(--tb-ink); outline-offset: 1px;
+  }
+  @media (max-width: 680px) {
+    #tb {
+      height: auto; min-height: 44px; flex-wrap: wrap;
+      justify-content: flex-start; padding: 3px 10px; gap: 4px;
+    }
+    #tb .s { display: none; }
+    #tb .tb-btn span { display: none; }
+    #tb .tb-btn.back { margin-right: 0; }
+    #tb .brk { display: block; flex-basis: 100%; height: 0; }
+    main { padding-top: 66px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  @media print {
+    @page { margin: 12mm; }
+    :root {
+      color-scheme: light !important;
+      --page-bg: var(--print-bg) !important;
+      --page-ink: var(--print-ink) !important;
+      --page-muted: var(--print-muted) !important;
+      --page-line: var(--print-line) !important;
+      --card: var(--print-bg) !important;
+      --ink: var(--print-ink) !important;
+      --muted: var(--print-muted) !important;
+      --line: var(--print-line) !important;
+      --accent: var(--print-ink) !important;
+      --pick-ink: var(--print-bg) !important;
+      --tb-ink: var(--print-muted) !important;
+      --tb-line: var(--print-line) !important;
+    }
+    #tb { display: none; }
+    main { max-width: none; padding: 0; }
+    body { background: var(--page-bg) !important; color: var(--page-ink) !important; }
+    h1, .sub, .note, footer { color: var(--page-ink) !important; }
+    .card, .tag { fill: var(--card) !important; stroke: var(--line) !important; }
+    .focus { fill: var(--card) !important; stroke: var(--accent) !important; }
+    .t { fill: var(--ink) !important; }
+    .d, .cap, .side { fill: var(--muted) !important; }
+    .arrow, .dash, .loop { stroke: var(--muted) !important; }
+    .arrow-a { stroke: var(--accent) !important; }
+    footer { border-top-color: var(--line) !important; }
+    section { break-inside: avoid; margin-bottom: 24px; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div id="tb" role="group" aria-label="Page controls">
+  <button class="tb-btn back" id="back" type="button" disabled aria-label="Go back" title="Go back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 12H5M11 6l-6 6 6 6"/>
+    </svg>
+    <span>go back</span>
+  </button>
+  <button class="tb-btn" id="print" type="button" aria-pressed="false" aria-label="Print friendly" title="Print friendly">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9V3h12v6"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8" rx="1"/>
+    </svg>
+    <span>print friendly</span>
+  </button>
+  <span class="s" aria-hidden="true"></span>
+  <button class="toggle on" id="mode" type="button" role="switch" aria-checked="true" aria-label="Light mode" title="Light or dark mode">
+    <span class="toggle-thumb" aria-hidden="true"></span>
+    <svg class="ico-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <svg class="ico-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+  </button>
+  <span class="s" aria-hidden="true"></span>
+  <div class="group">
+    <button class="tb-btn fold" id="dark-theme" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="dark-menu" title="Dark theme">dark theme</button>
+    <div class="menu" id="dark-menu" role="menu" aria-label="Dark theme"></div>
+  </div>
+  <div class="group">
+    <button class="tb-btn fold" id="light-theme" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="light-menu" title="Light theme">light theme</button>
+    <div class="menu" id="light-menu" role="menu" aria-label="Light theme"></div>
+  </div>
+  <span class="s" aria-hidden="true"></span>
+  <span class="brk" aria-hidden="true"></span>
+  <div class="sl">
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <rect x="1" y="1" width="10" height="10"/>
+      <polygon points="1,1 11,1 1,11" fill="currentColor"/>
+    </svg>
+    <input type="range" id="brightness" min="-3" max="3" step="1" value="0" aria-label="Brightness">
+    <span class="v" id="brightness-value" aria-hidden="true">0</span>
+  </div>
+  <div class="sl">
+    <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+      <circle cx="6" cy="3" r="1.8"/>
+      <circle cx="3.5" cy="7.5" r="1.8"/>
+      <circle cx="8.5" cy="7.5" r="1.8"/>
+    </svg>
+    <input type="range" id="saturation" min="-3" max="3" step="1" value="0" aria-label="Saturation">
+    <span class="v" id="saturation-value" aria-hidden="true">0</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- Page copy: replace the title and subtitle. -->
+  <h1>beluga deep: cutaway at night</h1>
+  <p class="sub">The research vessel Beluga Deep is shown in cutaway during a night dive, with the rooms, the routes people, samples, power and data take, and the crew routines behind them.</p>
+
+  <section>
+    <div class="head">
+      <h2>hull cutaway: bow to stern at 02:10</h2>
+    </div>
+    <p class="note">The Beluga Deep holds station over Orca Ridge while two divers work at 18 m. Every room carries its name on the top edge, and each arrow names what crosses between two rooms.</p>
+    <svg viewBox="0 0 1720 1220" role="img" aria-label="Cutaway poster of the research vessel Beluga Deep at night: bridge, galley, lighthouse funnel, sonar room, sample freezer, wet lab, moon pool, dive bay, engine room and beluga-shaped sonar dome, with two divers, the CTD rosette, lanternfish, a siphonophore, sperm whales and Orca Ridge in the sea around the hull">
+      <defs>
+        <marker id="ctHead" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="ctHeadA" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+
+      <rect x="10" y="10" width="1700" height="1200" fill="none" stroke="var(--line)" stroke-width="1.6"/>
+
+      <!-- night sky: stars, moon, clouds, birds, lighthouse beam -->
+      <g fill="var(--muted)">
+        <circle cx="512" cy="176" r="1.2"/><circle cx="534" cy="56" r="1.1"/>
+        <circle cx="604" cy="104" r="1.1"/><circle cx="672" cy="150" r="1.2"/>
+        <circle cx="706" cy="128" r="1.1"/><circle cx="744" cy="74" r="1.3"/>
+        <circle cx="806" cy="168" r="1.1"/><circle cx="862" cy="60" r="1.2"/>
+        <circle cx="906" cy="112" r="1.4"/><circle cx="964" cy="58" r="1.2"/>
+        <circle cx="1006" cy="154" r="1.1"/><circle cx="1042" cy="86" r="1.4"/>
+        <circle cx="1084" cy="40" r="1.1"/><circle cx="1096" cy="180" r="1.2"/>
+        <circle cx="1238" cy="62" r="1.3"/><circle cx="1274" cy="116" r="1.1"/>
+        <circle cx="1304" cy="48" r="1.4"/><circle cx="1320" cy="164" r="1.1"/>
+        <circle cx="1362" cy="86" r="1.2"/><circle cx="1540" cy="58" r="1.2"/>
+        <circle cx="1596" cy="128" r="1.1"/><circle cx="1668" cy="48" r="1.4"/>
+        <circle cx="1684" cy="300" r="1.2"/><circle cx="1520" cy="190" r="1"/>
+      </g>
+      <g stroke="var(--muted)" stroke-width="1.2">
+        <line x1="681" y1="88" x2="691" y2="88"/><line x1="686" y1="83" x2="686" y2="93"/>
+        <line x1="955" y1="124" x2="965" y2="124"/><line x1="960" y1="119" x2="960" y2="129"/>
+        <line x1="1257" y1="86" x2="1267" y2="86"/><line x1="1262" y1="81" x2="1262" y2="91"/>
+        <line x1="1633" y1="78" x2="1643" y2="78"/><line x1="1638" y1="73" x2="1638" y2="83"/>
+      </g>
+      <circle cx="1160" cy="128" r="52" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+      <circle class="card" cx="1160" cy="128" r="38"/>
+      <circle cx="1148" cy="114" r="7" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="1172" cy="140" r="5" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="1152" cy="148" r="4" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <circle cx="1176" cy="112" r="3" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <path d="M 22 372 q 14 -14 34 -6 q 10 -18 34 -10 q 16 -10 34 4 q 18 -4 24 12" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+      <path d="M 46 388 q 16 -10 34 -2 q 16 -10 34 0 q 10 -4 14 4" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+      <path d="M 1612 366 q 14 -12 30 -4 q 12 -14 30 -6 q 14 -8 24 4" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+      <path d="M 1640 384 q 14 -8 30 0 q 12 -6 22 2" fill="none" stroke="var(--muted)" stroke-width="1.2"/>
+      <path d="M 220 290 q 9 -9 17 -1 q 8 -8 17 1" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M 262 264 q 7 -7 13 -1 q 6 -6 13 1" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round"/>
+      <g stroke="var(--line)" stroke-width="1.1" fill="none">
+        <line x1="1458" y1="190" x2="1704" y2="36" opacity="0.45"/>
+        <line x1="1458" y1="190" x2="1704" y2="82" opacity="0.3"/>
+        <line x1="1458" y1="190" x2="1704" y2="128" opacity="0.3"/>
+        <line x1="1458" y1="190" x2="1704" y2="174" opacity="0.3"/>
+        <line x1="1458" y1="190" x2="1704" y2="220" opacity="0.45"/>
+      </g>
+      <text class="cap" x="600" y="46">teapot weathervane</text>
+
+      <!-- title plate -->
+      <rect class="card" x="36" y="34" width="446" height="184" rx="3"/>
+      <text class="cap" x="56" y="60">northlight ocean survey, plate 41</text>
+      <text class="t" x="54" y="104" style="font-size:34px;letter-spacing:8px">BELUGA DEEP</text>
+      <line x1="56" y1="118" x2="462" y2="118" stroke="var(--line)" stroke-width="1.2"/>
+      <text class="d" x="56" y="138">ocean research vessel, 64 m, ice-class hull</text>
+      <text class="d" x="56" y="154">Orca Ridge station, 412 m of water, 02:10</text>
+      <text class="d" x="56" y="170">expedition 41, night dive 14, 14 aboard</text>
+      <line class="arrow" x1="56" y1="196" x2="76" y2="196" marker-end="url(#ctHead)"/>
+      <text class="cap" x="84" y="200">handoff</text>
+      <line class="arrow" x1="150" y1="196" x2="170" y2="196" style="stroke:var(--accent)" marker-end="url(#ctHeadA)"/>
+      <text class="cap" x="178" y="200">night dive</text>
+      <line class="dash" x1="262" y1="196" x2="282" y2="196" marker-end="url(#ctHead)"/>
+      <text class="cap" x="290" y="200">side supply</text>
+
+      <!-- Orca Ridge and the water column -->
+      <path d="M 16 1132 L 80 1138 L 150 1130 L 210 1124 L 300 1134 L 380 1118 L 470 1126 L 560 1114 L 660 1118 L 760 1104 L 850 1108 L 950 1090 L 1040 1092 L 1130 1070 L 1210 1062 L 1280 1036 L 1350 1010 L 1410 972 L 1470 950 L 1520 910 L 1570 890 L 1620 862 L 1660 852 L 1704 838 L 1704 1204 L 16 1204 Z" fill="var(--line)" fill-opacity="0.10" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M 16 1160 L 150 1156 L 300 1160 L 470 1152 L 660 1142 L 850 1132 L 1040 1116 L 1210 1086 L 1350 1038 L 1470 984 L 1570 930 L 1660 892 L 1704 878" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="6 6" opacity="0.45"/>
+      <path d="M 16 1186 L 200 1180 L 420 1182 L 640 1170 L 860 1162 L 1080 1146 L 1280 1112 L 1440 1064 L 1580 1012 L 1704 968" fill="none" stroke="var(--line)" stroke-width="1" opacity="0.3"/>
+      <g fill="var(--muted)" opacity="0.5">
+        <circle cx="120" cy="1168" r="1.4"/><circle cx="230" cy="1152" r="1.2"/><circle cx="340" cy="1176" r="1.3"/>
+        <circle cx="520" cy="1160" r="1.2"/><circle cx="760" cy="1146" r="1.4"/><circle cx="900" cy="1160" r="1.1"/>
+        <circle cx="1000" cy="1130" r="1.3"/><circle cx="1180" cy="1120" r="1.2"/><circle cx="1260" cy="1086" r="1.3"/>
+        <circle cx="1360" cy="1052" r="1.2"/><circle cx="1470" cy="996" r="1.3"/><circle cx="1560" cy="940" r="1.2"/>
+        <circle cx="1620" cy="900" r="1.3"/><circle cx="1676" cy="930" r="1.2"/>
+      </g>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round">
+        <path d="M 500 1122 q -4 -10 -10 -14 M 500 1122 q 0 -12 0 -18 M 500 1122 q 5 -9 11 -12"/>
+        <path d="M 1228 1060 q -3 -8 -8 -11 M 1228 1060 q 1 -10 1 -15 M 1228 1060 q 4 -8 9 -10"/>
+        <path d="M 1438 958 q -3 -7 -7 -10 M 1438 958 q 1 -9 1 -13 M 1438 958 q 4 -7 8 -9"/>
+      </g>
+      <g fill="var(--muted)" opacity="0.5">
+        <circle cx="22" cy="560" r="1"/><circle cx="20" cy="640" r="1.2"/><circle cx="24" cy="720" r="1"/>
+        <circle cx="1680" cy="540" r="1.2"/><circle cx="1690" cy="600" r="1"/><circle cx="1670" cy="570" r="1"/>
+        <circle cx="60" cy="760" r="1.2"/><circle cx="110" cy="800" r="1"/><circle cx="70" cy="860" r="1.3"/>
+        <circle cx="180" cy="770" r="1"/><circle cx="150" cy="900" r="1"/><circle cx="240" cy="820" r="1.2"/>
+        <circle cx="280" cy="760" r="1"/><circle cx="220" cy="980" r="1.3"/><circle cx="120" cy="1040" r="1"/>
+        <circle cx="330" cy="940" r="1"/><circle cx="430" cy="790" r="1.1"/><circle cx="470" cy="900" r="1.2"/>
+        <circle cx="520" cy="960" r="1"/><circle cx="600" cy="820" r="1"/><circle cx="470" cy="1040" r="1.3"/>
+        <circle cx="590" cy="1000" r="1.1"/><circle cx="700" cy="930" r="1.2"/><circle cx="720" cy="1000" r="1"/>
+        <circle cx="660" cy="800" r="1"/><circle cx="560" cy="780" r="1.3"/><circle cx="980" cy="930" r="1.1"/>
+        <circle cx="1060" cy="960" r="1"/><circle cx="1120" cy="780" r="1"/><circle cx="1180" cy="760" r="1.2"/>
+        <circle cx="1240" cy="800" r="1"/><circle cx="1300" cy="760" r="1.1"/><circle cx="1320" cy="900" r="1.2"/>
+        <circle cx="1420" cy="820" r="1"/><circle cx="1500" cy="790" r="1.3"/><circle cx="1520" cy="720" r="1"/>
+        <circle cx="1680" cy="790" r="1"/><circle cx="1700" cy="620" r="1"/><circle cx="1160" cy="980" r="1.1"/>
+        <circle cx="900" cy="990" r="1"/><circle cx="380" cy="990" r="1.1"/><circle cx="60" cy="940" r="1.2"/>
+      </g>
+
+      <!-- siphonophore -->
+      <ellipse class="card" cx="360" cy="872" rx="10" ry="5"/>
+      <path d="M 360 878 C 386 902 340 926 366 950 C 390 972 350 990 362 1010" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+      <circle class="card" cx="374" cy="894" r="3.2"/>
+      <circle class="card" cx="349" cy="912" r="3.2"/>
+      <circle class="card" cx="376" cy="934" r="3.2"/>
+      <circle class="card" cx="352" cy="954" r="3.2"/>
+      <circle class="card" cx="372" cy="976" r="3.2"/>
+      <circle class="card" cx="354" cy="996" r="3.2"/>
+      <g fill="none" stroke="var(--line)" stroke-width="0.9" opacity="0.55">
+        <line x1="374" y1="897" x2="370" y2="918"/><line x1="349" y1="915" x2="345" y2="934"/>
+        <line x1="376" y1="937" x2="381" y2="958"/><line x1="352" y1="957" x2="348" y2="978"/>
+        <line x1="372" y1="979" x2="368" y2="1000"/><line x1="354" y1="999" x2="350" y2="1018"/>
+      </g>
+      <g fill="var(--muted)">
+        <circle cx="370" cy="918" r="1.2"/><circle cx="345" cy="934" r="1.2"/><circle cx="381" cy="958" r="1.2"/>
+        <circle cx="348" cy="978" r="1.2"/><circle cx="368" cy="1000" r="1.2"/><circle cx="350" cy="1018" r="1.2"/>
+      </g>
+
+      <!-- sperm whales and their clicks -->
+      <g fill="none" stroke="var(--muted)" stroke-width="1.2" opacity="0.7">
+        <path d="M 512 1030 Q 496 1048 512 1066"/>
+        <path d="M 502 1020 Q 480 1048 502 1076"/>
+        <path d="M 492 1010 Q 464 1048 492 1084"/>
+      </g>
+      <path class="card" d="M 524 1048 C 530 1026 562 1013 606 1009 C 648 1005 688 1010 716 1022 C 730 1028 742 1028 752 1020 L 772 996 L 764 1024 L 780 1050 L 752 1038 C 740 1036 730 1040 718 1048 C 696 1064 658 1072 616 1072 C 580 1072 540 1064 524 1048 Z"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 566 1021 Q 572 1017 578 1020" stroke="var(--line)" stroke-width="1.3"/>
+        <path d="M 568 1024 Q 572 1022 576 1023" stroke="var(--line)" stroke-width="1.1" opacity="0.7"/>
+        <path d="M 556 1026 C 548 1031 542 1038 538 1046" stroke="var(--line)" stroke-width="1.1" opacity="0.55"/>
+        <path d="M 592 1014 C 596 1030 595 1045 586 1059" stroke="var(--line)" stroke-width="1.1" opacity="0.8"/>
+        <path d="M 529 1050 C 544 1058 566 1058 580 1051 Q 584 1049 584 1044" stroke="var(--line)" stroke-width="1.3"/>
+        <path d="M 544 1036 Q 550 1032.5 556 1036" stroke="var(--line)" stroke-width="1.1"/>
+        <path d="M 546 1042.5 Q 550 1044.5 555 1042.5" stroke="var(--muted)" stroke-width="0.9" opacity="0.55"/>
+        <path d="M 568 1060 C 586 1064 608 1065 632 1065" stroke="var(--line)" stroke-width="1" opacity="0.7"/>
+        <path d="M 562 1063 C 584 1068 612 1069 644 1068" stroke="var(--line)" stroke-width="1" opacity="0.7"/>
+        <path d="M 612 1015 C 648 1012 688 1017 716 1028" stroke="var(--muted)" stroke-width="1" opacity="0.45"/>
+        <path d="M 646 1044 C 668 1048 694 1046 714 1039" stroke="var(--muted)" stroke-width="1" opacity="0.35"/>
+        <path d="M 750 1018 C 754 1024 755 1030 752 1036" stroke="var(--line)" stroke-width="1.1" opacity="0.8"/>
+        <path d="M 756 1020 C 760 1010 765 1002 770 998" stroke="var(--line)" stroke-width="0.9" opacity="0.55"/>
+        <path d="M 754 1038 C 762 1041 770 1046 777 1049" stroke="var(--line)" stroke-width="0.9" opacity="0.55"/>
+        <path d="M 664 1020 L 671 1025 M 671 1019 L 665 1026" stroke="var(--line)" stroke-width="1" opacity="0.65"/>
+        <path d="M 696 1030 q 5 3 3 7" stroke="var(--line)" stroke-width="1" opacity="0.6"/>
+      </g>
+      <circle cx="550" cy="1039" r="2.2" fill="var(--ink)"/>
+      <circle cx="549.2" cy="1038.2" r="0.7" fill="var(--card)"/>
+      <path class="card" d="M 594 1045 C 608 1041 626 1046 636 1058 C 622 1061 604 1056 594 1050 Z"/>
+      <path d="M 603 1048.5 C 613 1049.5 623 1053.5 630 1057" fill="none" stroke="var(--line)" stroke-width="0.9" opacity="0.6" stroke-linecap="round"/>
+      <path class="card" transform="translate(600 646) scale(0.42)" d="M 524 1048 C 530 1026 562 1013 606 1009 C 648 1005 688 1010 716 1022 C 730 1028 742 1028 752 1020 L 772 996 L 764 1024 L 780 1050 L 752 1038 C 740 1036 730 1040 718 1048 C 696 1064 658 1072 616 1072 C 580 1072 540 1064 524 1048 Z"/>
+
+      <!-- lanternfish -->
+      <g fill="var(--card)" stroke="var(--line)" stroke-width="1.1">
+        <path d="M 1153 862 Q 1160 858 1167 862 L 1171 859 L 1171 865 L 1167 862 Q 1160 866 1153 862 Z"/>
+        <path d="M 1181 848 Q 1188 844 1195 848 L 1199 845 L 1199 851 L 1195 848 Q 1188 852 1181 848 Z"/>
+        <path d="M 1209 866 Q 1216 862 1223 866 L 1227 863 L 1227 869 L 1223 866 Q 1216 870 1209 866 Z"/>
+        <path d="M 1161 884 Q 1168 880 1175 884 L 1179 881 L 1179 887 L 1175 884 Q 1168 888 1161 884 Z"/>
+        <path d="M 1191 894 Q 1198 890 1205 894 L 1209 891 L 1209 897 L 1205 894 Q 1198 898 1191 894 Z"/>
+        <path d="M 1225 882 Q 1232 878 1239 882 L 1243 879 L 1243 885 L 1239 882 Q 1232 886 1225 882 Z"/>
+        <path d="M 1243 860 Q 1250 856 1257 860 L 1261 857 L 1261 863 L 1257 860 Q 1250 864 1243 860 Z"/>
+        <path d="M 1173 912 Q 1180 908 1187 912 L 1191 909 L 1191 915 L 1187 912 Q 1180 916 1173 912 Z"/>
+        <path d="M 1217 908 Q 1224 904 1231 908 L 1235 905 L 1235 911 L 1231 908 Q 1224 912 1217 908 Z"/>
+        <path d="M 1257 878 Q 1264 874 1271 878 L 1275 875 L 1275 881 L 1271 878 Q 1264 882 1257 878 Z"/>
+      </g>
+
+      <!-- divers, tool sled and bubbles -->
+      <g transform="translate(970 826)">
+        <line x1="-18" y1="4" x2="-36" y2="12" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="-36" y1="12" x2="-50" y2="8" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <path class="card" d="M -50 8 L -66 4 Q -62 11 -50 12 Z"/>
+        <line x1="-16" y1="0" x2="-34" y2="-6" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="-34" y1="-6" x2="-48" y2="-10" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <path class="card" d="M -48 -10 L -64 -8 Q -58 -2 -48 -6 Z"/>
+        <g fill="none" stroke="var(--line)" stroke-width="0.9" opacity="0.65" stroke-linecap="round">
+          <path d="M -53 9.6 L -62 7.2"/>
+          <path d="M -52 -7.8 L -61 -7.4"/>
+          <path d="M -46.5 8.4 Q -44.5 8 -42.5 9.2"/>
+          <path d="M -44.5 -10 Q -42.5 -10 -40.5 -9"/>
+        </g>
+        <g fill="none" stroke="var(--line)" stroke-width="1.2" opacity="0.7" stroke-linecap="round">
+          <path d="M -23.5 -5.6 L -26 0.3 M -27.4 -6.9 L -29.9 -1"/>
+          <path d="M -29 5 L -26 11.4 M -31.6 5.9 L -28.6 12.3"/>
+        </g>
+        <rect class="card" x="-26" y="-13" width="20" height="8" rx="3"/>
+        <line x1="-22" y1="-12.4" x2="-22" y2="-5.6" stroke="var(--line)" stroke-width="1"/>
+        <circle cx="-10" cy="-11" r="2.2" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/>
+        <rect class="card" x="-18" y="-9" width="38" height="16" rx="7"/>
+        <path d="M -10 -6.5 C -2 -3 8 -3 15 -6.5" fill="none" stroke="var(--line)" stroke-width="0.9" opacity="0.6"/>
+        <line x1="-3" y1="-8.5" x2="-3" y2="6.5" stroke="var(--line)" stroke-width="1.2"/>
+        <rect x="-5" y="-0.8" width="4" height="4" rx="1" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+        <rect x="4" y="-1.5" width="5" height="4" rx="1" fill="none" stroke="var(--line)" stroke-width="1" opacity="0.75"/>
+        <path d="M -10 -11 C -5 -16 9 -17 21 -13.5 C 28 -10.5 33 -7 32.5 -2.5" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="16" y1="4" x2="30" y2="9" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="23.1" y1="4.4" x2="24.9" y2="9.3" stroke="var(--line)" stroke-width="1.1"/>
+        <rect class="card" x="18.6" y="1.6" width="5" height="4.4" rx="1"/>
+        <circle cx="21.6" cy="3.8" r="0.8" fill="var(--ink)"/>
+        <circle class="card" cx="27" cy="-4" r="7"/>
+        <path d="M 21.5 -5.5 C 22.5 -10 28 -11.5 32.5 -8.5" fill="none" stroke="var(--line)" stroke-width="0.9" opacity="0.65"/>
+        <line x1="21.5" y1="-5" x2="29" y2="-5.4" stroke="var(--line)" stroke-width="1.2"/>
+        <rect x="29" y="-7" width="6" height="5" rx="1" fill="var(--ink)"/>
+        <line x1="30.1" y1="-5.9" x2="32.2" y2="-3.2" stroke="var(--card)" stroke-width="0.9" opacity="0.85" stroke-linecap="round"/>
+        <rect x="30.4" y="-0.7" width="4.8" height="3.1" rx="1.4" fill="var(--ink)"/>
+        <rect x="29" y="7" width="9" height="5" rx="1.5" fill="var(--ink)"/>
+        <line x1="37.2" y1="8" x2="37.2" y2="11" stroke="var(--card)" stroke-width="1"/>
+        <line x1="32.6" y1="7.6" x2="32.6" y2="11.4" stroke="var(--card)" stroke-width="0.7" opacity="0.55"/>
+        <line x1="38" y1="9" x2="86" y2="3" stroke="var(--muted)" stroke-width="1" opacity="0.4"/>
+        <line x1="38" y1="11" x2="88" y2="25" stroke="var(--muted)" stroke-width="1" opacity="0.4"/>
+      </g>
+      <g transform="translate(1040 862)">
+        <line x1="-18" y1="4" x2="-36" y2="12" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="-36" y1="12" x2="-50" y2="8" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <path class="card" d="M -50 8 L -66 4 Q -62 11 -50 12 Z"/>
+        <line x1="-16" y1="0" x2="-34" y2="-6" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="-34" y1="-6" x2="-48" y2="-10" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <path class="card" d="M -48 -10 L -64 -8 Q -58 -2 -48 -6 Z"/>
+        <g fill="none" stroke="var(--line)" stroke-width="0.9" opacity="0.65" stroke-linecap="round">
+          <path d="M -53 9.6 L -62 7.2"/>
+          <path d="M -56 10.6 L -63 9.6"/>
+          <path d="M -52 -7.8 L -61 -7.4"/>
+          <path d="M -54 -5.8 L -61 -6.2"/>
+          <path d="M -46.5 8.4 Q -44.5 8 -42.5 9.2"/>
+          <path d="M -44.5 -10 Q -42.5 -10 -40.5 -9"/>
+        </g>
+        <g fill="none" stroke="var(--line)" stroke-width="1.2" opacity="0.7" stroke-linecap="round">
+          <path d="M -23.5 -5.6 L -26 0.3 M -27.4 -6.9 L -29.9 -1"/>
+          <path d="M -29 5 L -26 11.4 M -31.6 5.9 L -28.6 12.3"/>
+        </g>
+        <rect class="card" x="-26" y="-13" width="20" height="8" rx="3"/>
+        <line x1="-22" y1="-12.4" x2="-22" y2="-5.6" stroke="var(--line)" stroke-width="1"/>
+        <circle cx="-10" cy="-11" r="2.2" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/>
+        <rect class="card" x="-18" y="-9" width="38" height="16" rx="7"/>
+        <path d="M 0 -6.5 C 6 -3.5 13 -3.5 19 -6.5" fill="none" stroke="var(--line)" stroke-width="0.9" opacity="0.6"/>
+        <line x1="2" y1="-8.5" x2="2" y2="6.5" stroke="var(--line)" stroke-width="1.2"/>
+        <rect x="0" y="-0.8" width="4" height="4" rx="1" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+        <rect class="card" x="-13" y="0.5" width="9" height="6.2" rx="1.5"/>
+        <path d="M -12 2 H -5 M -10.5 0.5 V 2" fill="none" stroke="var(--line)" stroke-width="1"/>
+        <path d="M -10 -11 C -4 -17 10 -17 22 -13 C 29 -10 33.5 -6.5 32.5 -2.5" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-linecap="round"/>
+        <line x1="16" y1="4" x2="30" y2="9" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="23.1" y1="4.4" x2="24.9" y2="9.3" stroke="var(--line)" stroke-width="1.1"/>
+        <rect class="card" x="18.2" y="1.2" width="7.4" height="4.8" rx="1"/>
+        <path d="M 20 3 H 24 M 20 4.6 H 22.6" fill="none" stroke="var(--line)" stroke-width="0.8"/>
+        <circle class="card" cx="27" cy="-4" r="7"/>
+        <path d="M 21.5 -5.5 C 22.5 -10 28 -11.5 32.5 -8.5" fill="none" stroke="var(--line)" stroke-width="0.9" opacity="0.65"/>
+        <line x1="21.5" y1="-5" x2="29" y2="-5.4" stroke="var(--line)" stroke-width="1.2"/>
+        <rect x="29" y="-7" width="6" height="5" rx="1" fill="var(--ink)"/>
+        <line x1="30" y1="-6.2" x2="31.4" y2="-4.4" stroke="var(--card)" stroke-width="0.9" opacity="0.85" stroke-linecap="round"/>
+        <line x1="32.2" y1="-5.8" x2="33.4" y2="-3.8" stroke="var(--card)" stroke-width="0.9" opacity="0.7" stroke-linecap="round"/>
+        <rect x="30.4" y="-0.7" width="4.8" height="3.1" rx="1.4" fill="var(--ink)"/>
+        <rect x="29" y="7" width="9" height="5" rx="1.5" fill="var(--ink)"/>
+        <line x1="37.2" y1="8" x2="37.2" y2="11" stroke="var(--card)" stroke-width="1"/>
+        <line x1="32.6" y1="7.6" x2="32.6" y2="11.4" stroke="var(--card)" stroke-width="0.7" opacity="0.55"/>
+        <line x1="38" y1="9" x2="86" y2="3" stroke="var(--muted)" stroke-width="1" opacity="0.4"/>
+        <line x1="38" y1="11" x2="88" y2="25" stroke="var(--muted)" stroke-width="1" opacity="0.4"/>
+      </g>
+      <path d="M 874 750 C 890 890 960 942 1076 913" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+      <rect class="card" x="1076" y="908" width="38" height="10" rx="2"/>
+      <rect class="card" x="1082" y="898" width="16" height="10" rx="2"/>
+      <line x1="1108" y1="908" x2="1108" y2="895" stroke="var(--line)" stroke-width="1.6"/>
+      <circle cx="1108" cy="893" r="2.4" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/>
+      <g fill="var(--card)" stroke="var(--line)" stroke-width="1.2">
+        <circle cx="996" cy="809" r="1.8"/><circle cx="1000" cy="799" r="2.2"/><circle cx="994" cy="790" r="1.5"/>
+        <circle cx="1065" cy="844" r="1.8"/><circle cx="1069" cy="833" r="2.2"/><circle cx="1063" cy="822" r="1.5"/><circle cx="1070" cy="811" r="2.2"/>
+      </g>
+
+      <!-- ship silhouette: hull, forward tower and main house in one outline -->
+      <path class="card" d="M 146 404 L 100 470 Q 92 492 94 516 Q 96 545 104 560 C 70 574 30 612 30 660 C 30 706 84 734 150 738 L 250 744 L 1545 744 C 1590 738 1622 700 1634 640 C 1646 590 1652 530 1646 470 L 1642 404 L 1600 404 V 230 H 936 V 404 H 766 V 230 H 280 V 404 Z" stroke-linejoin="round"/>
+
+      <!-- propeller, rudder, anchor, roof gear, sauna barrel, cupola -->
+      <line x1="1592" y1="628" x2="1640" y2="628" stroke="var(--line)" stroke-width="3"/>
+      <rect class="card" x="1690" y="584" width="10" height="102" rx="4"/>
+      <path class="card" d="M 1633 622 Q 1628 596 1639 574 Q 1652 594 1647 622 Z"/>
+      <path class="card" d="M 1633 634 Q 1628 660 1639 682 Q 1652 662 1647 634 Z"/>
+      <path class="card" d="M 1646 622 Q 1670 622 1684 632 Q 1668 641 1646 634 Z"/>
+      <circle class="card" cx="1640" cy="628" r="8"/>
+      <path d="M 138 408 Q 92 440 86 497" fill="none" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <circle cx="84" cy="503" r="3.5" fill="none" stroke="var(--line)" stroke-width="1.6"/>
+      <line x1="84" y1="506" x2="84" y2="536" stroke="var(--line)" stroke-width="2"/>
+      <line x1="73" y1="512" x2="95" y2="512" stroke="var(--line)" stroke-width="2"/>
+      <path d="M 68 524 Q 84 546 100 524" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <path class="card" d="M 68 524 L 62 516 L 72 520 Z"/>
+      <path class="card" d="M 100 524 L 106 516 L 96 520 Z"/>
+
+      <line x1="560" y1="230" x2="560" y2="64" stroke="var(--line)" stroke-width="2.4"/>
+      <line x1="540" y1="230" x2="532" y2="44" stroke="var(--line)" stroke-width="1.2"/>
+      <line x1="520" y1="92" x2="600" y2="92" stroke="var(--line)" stroke-width="2"/>
+      <rect class="card" x="524" y="82" width="72" height="9" rx="4.5"/>
+      <line x1="560" y1="104" x2="560" y2="120" stroke="var(--line)" stroke-width="1.4"/>
+      <circle cx="560" cy="124" r="4" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/>
+      <line x1="560" y1="58" x2="560" y2="64" stroke="var(--line)" stroke-width="2"/>
+      <line x1="534" y1="54" x2="590" y2="54" stroke="var(--line)" stroke-width="2"/>
+      <path d="M 590 54 L 580 50 L 580 58 Z" fill="var(--line)"/>
+      <ellipse class="card" cx="560" cy="44" rx="9" ry="7"/>
+      <line x1="553" y1="38" x2="567" y2="38" stroke="var(--line)" stroke-width="1.4"/>
+      <circle class="card" cx="560" cy="35" r="2.2"/>
+      <path class="card" d="M 568 42 L 578 35 L 580 38 L 571 47 Z"/>
+      <path d="M 552 41 Q 543 44 552 50" fill="none" stroke="var(--line)" stroke-width="1.8"/>
+
+      <path class="card" d="M 992 214 Q 998 228 1014 228 L 1060 228 Q 1076 228 1082 214 Q 1037 222 992 214 Z"/>
+      <line x1="1012" y1="216" x2="1012" y2="226" stroke="var(--line)" stroke-width="1.2"/>
+      <line x1="1037" y1="218" x2="1037" y2="227" stroke="var(--line)" stroke-width="1.2"/>
+      <line x1="1062" y1="216" x2="1062" y2="226" stroke="var(--line)" stroke-width="1.2"/>
+      <rect class="card" x="1001" y="228" width="10" height="4"/>
+      <rect class="card" x="1060" y="228" width="10" height="4"/>
+      <path d="M 1090 230 V 206 Q 1090 196 1078 196 L 1078 212" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>
+      <text class="cap" x="1100" y="220">lifeboat Sprat</text>
+
+      <rect class="card" x="1408" y="224" width="100" height="6" rx="1.5"/>
+      <rect class="card" x="1408" y="214" width="10" height="10" rx="1"/>
+      <path d="M 1413 214 Q 1409 206 1406 203 M 1413 214 Q 1413 204 1413 200 M 1413 214 Q 1417 206 1420 203" fill="none" stroke="var(--line)" stroke-width="1.3"/>
+      <rect class="card" x="1498" y="214" width="10" height="10" rx="1"/>
+      <path d="M 1503 214 Q 1499 206 1496 203 M 1503 214 Q 1503 204 1503 200 M 1503 214 Q 1507 206 1510 203" fill="none" stroke="var(--line)" stroke-width="1.3"/>
+      <path class="card" d="M 1420 224 L 1430 160 L 1486 160 L 1496 224 Z"/>
+      <path class="card" d="M 1426 160 Q 1458 120 1490 160 Z"/>
+      <line x1="1458" y1="141" x2="1458" y2="118" stroke="var(--line)" stroke-width="1.6"/>
+      <circle class="card" cx="1458" cy="114" r="4"/>
+      <circle cx="1458" cy="190" r="16" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+      <circle cx="1458" cy="190" r="10" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <circle cx="1458" cy="190" r="4" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+
+      <path class="card" d="M 778 350 C 771 368 771 386 778 404 H 834 C 841 386 841 368 834 350 Z"/>
+      <path class="card" d="M 778 350 Q 806 342 834 350 Z"/>
+      <path d="M 774 364 Q 806 369 838 364 M 774 390 Q 806 395 838 390" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+      <path d="M 794 350 C 790 368 790 386 794 403 M 806 347 V 404 M 818 350 C 822 368 822 386 818 403" fill="none" stroke="var(--line)" stroke-width="1"/>
+      <path d="M 836 382 H 852 V 344" fill="none" stroke="var(--line)" stroke-width="2.4"/>
+      <g fill="var(--card)" stroke="var(--line)" stroke-width="1.1">
+        <circle cx="856" cy="336" r="2.6"/><circle cx="863" cy="329" r="3.2"/><circle cx="872" cy="324" r="2.4"/>
+      </g>
+      <text class="cap" x="802" y="335" text-anchor="middle">cedar sauna</text>
+      <rect class="card" x="898" y="366" width="12" height="38" rx="2"/>
+      <path class="card" d="M 882 368 Q 904 342 926 368 Z"/>
+      <line x1="886" y1="368" x2="922" y2="368" stroke="var(--line)" stroke-width="1.2"/>
+
+      <line x1="1606" y1="404" x2="1606" y2="390" stroke="var(--line)" stroke-width="1.6"/>
+      <line x1="1622" y1="404" x2="1622" y2="390" stroke="var(--line)" stroke-width="1.6"/>
+      <line x1="1638" y1="404" x2="1638" y2="390" stroke="var(--line)" stroke-width="1.6"/>
+      <line x1="1602" y1="390" x2="1642" y2="390" stroke="var(--line)" stroke-width="1.6"/>
+
+      <path d="M 14 500 q 8 -6 16 0 t 16 0 t 16 0 t 16 0 t 12 0" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+      <path d="M 1652 500 q 8 -6 16 0 t 16 0 t 16 0" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+      <g fill="none" stroke="var(--line)" stroke-width="1.1" opacity="0.7">
+        <line x1="22" y1="516" x2="36" y2="516"/><line x1="30" y1="528" x2="42" y2="528"/>
+        <line x1="1660" y1="516" x2="1672" y2="516"/><line x1="1682" y1="528" x2="1696" y2="528"/>
+        <path d="M 92 506 q 6 -5 12 0"/><path d="M 1638 506 q 6 -5 12 0"/>
+      </g>
+
+      <!-- title tag of the hull, then rooms bow to stern -->
+      <rect class="tag" x="148" y="388" width="110" height="26" rx="3"/>
+      <text class="side" x="160" y="404">beluga deep   hull</text>
+
+      <!-- bridge -->
+      <rect class="card" x="294" y="246" width="456" height="144" rx="6"/>
+      <rect class="tag" x="306" y="230" width="60" height="26" rx="3"/>
+      <text class="side" x="318" y="246">bridge</text>
+      <text class="t" x="310" y="272">Bridge</text>
+      <text class="d" x="310" y="290">autopilot holds station 03 over Orca Ridge</text>
+      <text class="d" x="310" y="305">watch signs the log every 15 minutes</text>
+      <text class="d" x="310" y="320">speaking tube reaches the engine room</text>
+      <rect class="card" x="590" y="266" width="130" height="108" rx="3"/>
+      <circle cx="655" cy="304" r="20" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <g stroke="var(--line)" stroke-width="2" stroke-linecap="round">
+        <line x1="660" y1="304" x2="684" y2="304"/>
+        <line x1="658" y1="301" x2="675.5" y2="283.5"/>
+        <line x1="655" y1="299.5" x2="655" y2="275"/>
+        <line x1="652" y1="301" x2="634.5" y2="283.5"/>
+        <line x1="650" y1="304" x2="626" y2="304"/>
+        <line x1="652" y1="307" x2="634.5" y2="324.5"/>
+        <line x1="655" y1="308.5" x2="655" y2="333"/>
+        <line x1="658" y1="307" x2="675.5" y2="324.5"/>
+      </g>
+      <g fill="var(--ink)">
+        <circle cx="684" cy="304" r="1.9"/><circle cx="675.5" cy="283.5" r="1.9"/><circle cx="655" cy="275" r="1.9"/><circle cx="634.5" cy="283.5" r="1.9"/>
+        <circle cx="626" cy="304" r="1.9"/><circle cx="634.5" cy="324.5" r="1.9"/><circle cx="655" cy="333" r="1.9"/><circle cx="675.5" cy="324.5" r="1.9"/>
+      </g>
+      <circle class="card" cx="655" cy="304" r="4.5"/>
+      <text class="cap" x="655" y="362" text-anchor="middle">wheel, 1971</text>
+
+      <!-- galley -->
+      <rect class="card" x="950" y="246" width="354" height="144" rx="6"/>
+      <rect class="tag" x="962" y="230" width="56" height="26" rx="3"/>
+      <text class="side" x="974" y="246">galley</text>
+      <text class="t" x="966" y="272">Galley</text>
+      <text class="d" x="966" y="290">midrats at 02:30: soup, rye, lemon</text>
+      <text class="d" x="966" y="305">mess table hangs from four chains</text>
+      <text class="d" x="966" y="320">lemon tree Vasily rides a gimbaled cart</text>
+      <path d="M 984 334 L 989 357 M 1026 334 L 1021 357" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="1.5 3" stroke-linecap="round"/>
+      <rect class="card" x="974" y="357" width="62" height="5" rx="1.5"/>
+      <path class="card" d="M 994 357 Q 1005 344 1016 357 Z"/>
+      <path d="M 1001 341 q 4 -4 0 -8 M 1009 341 q 4 -4 0 -8" fill="none" stroke="var(--muted)" stroke-width="1" stroke-linecap="round"/>
+      <text class="cap" x="1005" y="380" text-anchor="middle">hanging table</text>
+      <path class="card" d="M 1202 348 Q 1197 338 1206 333 Q 1210 325 1220 327 Q 1230 324 1234 333 Q 1243 337 1239 348 Q 1235 355 1227 352 Q 1220 358 1212 353 Q 1205 355 1202 348 Z"/>
+      <ellipse cx="1210" cy="339" rx="2.6" ry="2.2" fill="var(--ink)"/>
+      <ellipse cx="1228" cy="344" rx="2.6" ry="2.2" fill="var(--ink)"/>
+      <ellipse cx="1220" cy="332" rx="2.6" ry="2.2" fill="var(--ink)"/>
+      <line x1="1220" y1="352" x2="1220" y2="365" stroke="var(--line)" stroke-width="2"/>
+      <path class="card" d="M 1208 364 H 1232 L 1228 378 H 1212 Z"/>
+      <ellipse cx="1220" cy="371" rx="20" ry="9" fill="none" stroke="var(--line)" stroke-width="1.3"/>
+      <circle class="card" cx="1211" cy="382" r="2.5"/>
+      <circle class="card" cx="1229" cy="382" r="2.5"/>
+      <text class="cap" x="1246" y="368">Vasily</text>
+
+      <!-- lighthouse funnel -->
+      <rect class="card" x="1330" y="246" width="256" height="144" rx="6"/>
+      <rect class="tag" x="1342" y="230" width="114" height="26" rx="3"/>
+      <text class="side" x="1354" y="246">lighthouse funnel</text>
+      <text class="t" x="1346" y="272">Lighthouse funnel</text>
+      <text class="d" x="1346" y="290">Fresnel lens, 12-mile beam</text>
+      <text class="d" x="1346" y="305">turns once every 8 seconds</text>
+      <text class="d" x="1346" y="320">herbs grow in the glass cupola</text>
+      <circle cx="1368" cy="356" r="12" fill="var(--card)" stroke="var(--line)" stroke-width="1.6"/>
+      <g stroke="var(--line)" stroke-width="1.6" stroke-linecap="round">
+        <line x1="1380" y1="356" x2="1383.5" y2="356"/><line x1="1376.5" y1="347.5" x2="1379" y2="345"/><line x1="1368" y1="344" x2="1368" y2="340.5"/><line x1="1359.5" y1="347.5" x2="1357" y2="345"/>
+        <line x1="1356" y1="356" x2="1352.5" y2="356"/><line x1="1359.5" y1="364.5" x2="1357" y2="367"/><line x1="1368" y1="368" x2="1368" y2="371.5"/><line x1="1376.5" y1="364.5" x2="1379" y2="367"/>
+      </g>
+      <circle cx="1368" cy="356" r="3.5" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/>
+      <circle cx="1392" cy="364" r="7" fill="var(--card)" stroke="var(--line)" stroke-width="1.4"/>
+      <g stroke="var(--line)" stroke-width="1.4" stroke-linecap="round">
+        <line x1="1399" y1="364" x2="1402" y2="364"/><line x1="1395.5" y1="370" x2="1397.3" y2="372.5"/><line x1="1388.5" y1="370" x2="1386.7" y2="372.5"/>
+        <line x1="1385" y1="364" x2="1382" y2="364"/><line x1="1388.5" y1="358" x2="1386.7" y2="355.5"/><line x1="1395.5" y1="358" x2="1397.3" y2="355.5"/>
+      </g>
+      <circle cx="1392" cy="364" r="2.2" fill="var(--card)" stroke="var(--line)" stroke-width="1.1"/>
+      <text class="cap" x="1412" y="367">clockwork drive</text>
+
+      <!-- sonar room -->
+      <rect class="card" x="200" y="446" width="196" height="108" rx="6"/>
+      <rect class="tag" x="212" y="430" width="84" height="26" rx="3"/>
+      <text class="side" x="224" y="446">sonar room</text>
+      <text class="t" x="216" y="472">Sonar room</text>
+      <text class="d" x="216" y="490">hydrophone rack, headset</text>
+      <text class="d" x="216" y="505">whale log kept by hand</text>
+      <path d="M 228 532 Q 228 514 244 514 Q 260 514 260 532" fill="none" stroke="var(--line)" stroke-width="1.8"/>
+      <rect class="card" x="224" y="528" width="8" height="11" rx="2"/>
+      <rect class="card" x="256" y="528" width="8" height="11" rx="2"/>
+      <rect class="card" x="288" y="516" width="72" height="8" rx="1.5"/>
+      <rect class="card" x="288" y="526" width="72" height="8" rx="1.5"/>
+      <rect class="card" x="288" y="536" width="72" height="8" rx="1.5"/>
+      <g fill="var(--ink)">
+        <circle cx="294" cy="520" r="1.3"/><circle cx="294" cy="530" r="1.3"/><circle cx="294" cy="540" r="1.3"/>
+      </g>
+      <g stroke="var(--line)" stroke-width="0.9" opacity="0.7">
+        <line x1="302" y1="520" x2="352" y2="520"/><line x1="302" y1="530" x2="352" y2="530"/><line x1="302" y1="540" x2="352" y2="540"/>
+      </g>
+
+      <!-- sample freezer -->
+      <rect class="card" x="416" y="446" width="192" height="244" rx="6"/>
+      <rect class="tag" x="496" y="430" width="100" height="26" rx="3"/>
+      <text class="side" x="508" y="446">sample freezer</text>
+      <text class="t" x="432" y="472">Sample freezer</text>
+      <text class="d" x="432" y="490">held at -80 C</text>
+      <text class="d" x="432" y="505">1,200 cryobox slots</text>
+      <text class="d" x="432" y="520">one shelf stays locked</text>
+      <text class="d" x="432" y="535">for the cook's ice cream</text>
+      <rect class="card" x="446" y="552" width="132" height="122" rx="3"/>
+      <rect x="455" y="561" width="114" height="104" rx="2" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <g stroke="var(--line)" stroke-width="1.2">
+        <line x1="455" y1="582" x2="569" y2="582"/><line x1="455" y1="604" x2="569" y2="604"/>
+        <line x1="455" y1="626" x2="569" y2="626"/><line x1="455" y1="648" x2="569" y2="648"/>
+      </g>
+      <g class="card">
+        <rect x="462" y="566" width="14" height="13" rx="1.5"/><rect x="480" y="566" width="14" height="13" rx="1.5"/><rect x="498" y="566" width="14" height="13" rx="1.5"/>
+        <rect x="516" y="566" width="14" height="13" rx="1.5"/><rect x="534" y="566" width="14" height="13" rx="1.5"/><rect x="552" y="566" width="14" height="13" rx="1.5"/>
+        <rect x="464" y="609" width="16" height="13" rx="1.5"/><rect x="486" y="609" width="16" height="13" rx="1.5"/><rect x="508" y="609" width="16" height="13" rx="1.5"/>
+        <rect x="530" y="609" width="16" height="13" rx="1.5"/><rect x="552" y="609" width="16" height="13" rx="1.5"/>
+      </g>
+      <g class="card">
+        <circle cx="470" cy="594" r="6"/><circle cx="492" cy="594" r="6"/><circle cx="514" cy="594" r="6"/><circle cx="536" cy="594" r="6"/><circle cx="558" cy="594" r="6"/>
+        <circle cx="470" cy="657" r="4.5"/><circle cx="492" cy="657" r="4.5"/><circle cx="514" cy="657" r="4.5"/><circle cx="536" cy="657" r="4.5"/><circle cx="558" cy="657" r="4.5"/>
+      </g>
+      <g fill="var(--muted)">
+        <circle cx="470" cy="594" r="1.6"/><circle cx="492" cy="594" r="1.6"/><circle cx="514" cy="594" r="1.6"/><circle cx="536" cy="594" r="1.6"/><circle cx="558" cy="594" r="1.6"/>
+      </g>
+      <g stroke="var(--line)" stroke-width="0.8">
+        <line x1="464" y1="571" x2="474" y2="571"/><line x1="482" y1="571" x2="492" y2="571"/><line x1="500" y1="571" x2="510" y2="571"/>
+        <line x1="518" y1="571" x2="528" y2="571"/><line x1="536" y1="571" x2="546" y2="571"/><line x1="554" y1="571" x2="564" y2="571"/>
+        <line x1="466" y1="614" x2="478" y2="614"/><line x1="488" y1="614" x2="500" y2="614"/><line x1="510" y1="614" x2="522" y2="614"/>
+        <line x1="532" y1="614" x2="544" y2="614"/><line x1="554" y1="614" x2="566" y2="614"/>
+      </g>
+      <rect class="card" x="462" y="629" width="26" height="16" rx="2"/>
+      <rect class="card" x="496" y="629" width="26" height="16" rx="2"/>
+      <line x1="463" y1="634" x2="487" y2="634" stroke="var(--line)" stroke-width="1"/>
+      <line x1="497" y1="634" x2="521" y2="634" stroke="var(--line)" stroke-width="1"/>
+      <text class="cap" x="530" y="641">cook's</text>
+      <g stroke="var(--muted)" stroke-width="1.1">
+        <line x1="432" y1="552" x2="440" y2="552"/><line x1="436" y1="548" x2="436" y2="556"/><line x1="433" y1="549" x2="439" y2="555"/><line x1="433" y1="555" x2="439" y2="549"/>
+        <line x1="588" y1="556" x2="596" y2="556"/><line x1="592" y1="552" x2="592" y2="560"/><line x1="589" y1="553" x2="595" y2="559"/><line x1="589" y1="559" x2="595" y2="553"/>
+      </g>
+
+      <!-- wet lab -->
+      <rect class="card" x="712" y="446" width="264" height="124" rx="6"/>
+      <rect class="tag" x="900" y="430" width="62" height="26" rx="3"/>
+      <text class="side" x="912" y="446">wet lab</text>
+      <text class="t" x="728" y="472">Wet lab</text>
+      <text class="d" x="728" y="490">lab lead sorts the night tow</text>
+      <text class="d" x="728" y="505">each jar gets a barcode ticket</text>
+      <text class="d" x="728" y="520">live siphonophore in round tank</text>
+      <rect class="card" x="728" y="540" width="62" height="16" rx="2"/>
+      <rect class="card" x="736" y="528" width="11" height="13" rx="1.5"/>
+      <rect class="card" x="753" y="528" width="11" height="13" rx="1.5"/>
+      <rect class="card" x="770" y="528" width="11" height="13" rx="1.5"/>
+      <g stroke="var(--line)" stroke-width="0.9">
+        <line x1="739" y1="533" x2="744" y2="533"/><line x1="756" y1="533" x2="761" y2="533"/><line x1="773" y1="533" x2="778" y2="533"/>
+      </g>
+      <circle class="card" cx="816" cy="543" r="15"/>
+      <path d="M 804 537 Q 816 532 828 537" fill="none" stroke="var(--line)" stroke-width="1.1"/>
+      <path d="M 809 549 q 3 -5 7 0 q 3 5 7 0" fill="none" stroke="var(--line)" stroke-width="1.3"/>
+      <rect class="card" x="846" y="530" width="34" height="28" rx="2"/>
+      <g stroke="var(--line)" stroke-width="1.2">
+        <line x1="851" y1="535" x2="851" y2="548"/><line x1="854" y1="535" x2="854" y2="548"/><line x1="858" y1="535" x2="858" y2="548"/>
+        <line x1="861" y1="535" x2="861" y2="548"/><line x1="864" y1="535" x2="864" y2="548"/><line x1="868" y1="535" x2="868" y2="548"/><line x1="872" y1="535" x2="872" y2="548"/>
+        <line x1="851" y1="552" x2="872" y2="552" stroke-width="1"/>
+      </g>
+
+      <!-- moon pool -->
+      <rect class="card" x="712" y="622" width="264" height="82" rx="6"/>
+      <rect class="tag" x="724" y="606" width="82" height="26" rx="3"/>
+      <text class="side" x="736" y="622">moon pool</text>
+      <text class="t" x="728" y="648">Moon pool</text>
+      <text class="d" x="728" y="666">3 m square, iris of 8 bronze blades</text>
+      <text class="d" x="728" y="681">heated rim keeps ice off</text>
+
+      <!-- dive bay, the focus -->
+      <rect class="focus" x="1116" y="440" width="228" height="258" rx="6"/>
+      <rect class="tag" x="1128" y="424" width="68" height="26" rx="3"/>
+      <text class="side" x="1140" y="440">dive bay</text>
+      <text class="t" x="1132" y="466">Dive bay</text>
+      <text class="d" x="1132" y="486">Mara Okafor runs dive control</text>
+      <text class="d" x="1132" y="501">divers suit up on a chapel pew</text>
+      <text class="d" x="1132" y="516">dive plan: 18 m, 40 minutes</text>
+      <text class="d" x="1132" y="531">console runs the lift and iris</text>
+      <path d="M 1158 549 V 556" stroke="var(--line)" stroke-width="2"/>
+      <path class="card" d="M 1149 570 Q 1158 556 1167 570 L 1165 580 H 1151 Z"/>
+      <path class="card" d="M 1146 584 L 1134 612 L 1140 615 L 1150 592 Z"/>
+      <path class="card" d="M 1170 584 L 1182 612 L 1176 615 L 1166 592 Z"/>
+      <rect class="card" x="1144" y="580" width="28" height="48" rx="5"/>
+      <rect class="card" x="1145" y="628" width="11" height="30" rx="3"/>
+      <rect class="card" x="1160" y="628" width="11" height="30" rx="3"/>
+      <rect class="card" x="1143" y="658" width="14" height="8" rx="2"/>
+      <rect class="card" x="1159" y="658" width="14" height="8" rx="2"/>
+      <line x1="1158" y1="584" x2="1158" y2="624" stroke="var(--line)" stroke-width="1"/>
+      <text class="cap" x="1158" y="683" text-anchor="middle">suit</text>
+      <path class="card" d="M 1188 664 V 606 Q 1188 593 1197 587 Q 1206 593 1206 606 V 664 Z"/>
+      <path class="card" d="M 1234 646 V 612 Q 1234 602 1243 597 Q 1252 602 1252 612 V 646 Z"/>
+      <rect class="card" x="1204" y="634" width="46" height="8" rx="1.5"/>
+      <rect class="card" x="1242" y="642" width="8" height="22" rx="1.5"/>
+      <rect class="card" x="1218" y="629" width="14" height="5" rx="1"/>
+      <text class="cap" x="1220" y="683" text-anchor="middle">pew</text>
+      <rect class="card" x="1266" y="626" width="56" height="40" rx="3"/>
+      <rect class="card" x="1272" y="632" width="24" height="14" rx="1.5"/>
+      <path d="M 1274 641 L 1278 635 L 1282 642 L 1286 636 L 1294 640" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+      <circle cx="1308" cy="638" r="4.5" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/>
+      <circle cx="1308" cy="650" r="4.5" fill="var(--card)" stroke="var(--line)" stroke-width="1.2"/>
+      <line x1="1280" y1="658" x2="1288" y2="652" stroke="var(--line)" stroke-width="1.8"/>
+      <circle class="card" cx="1289" cy="651" r="2.6"/>
+      <text class="cap" x="1293" y="683" text-anchor="middle">console</text>
+
+      <!-- engine room -->
+      <rect class="card" x="1360" y="440" width="232" height="258" rx="6"/>
+      <rect class="tag" x="1372" y="424" width="90" height="26" rx="3"/>
+      <text class="side" x="1384" y="440">engine room</text>
+      <text class="t" x="1376" y="466">Engine room</text>
+      <text class="d" x="1376" y="486">straight-six diesel, 1,100 hp</text>
+      <text class="d" x="1376" y="501">turns one shaft at 180 rpm</text>
+      <text class="d" x="1376" y="516">generator spins at 1,500 rpm</text>
+      <text class="d" x="1376" y="531">jacket water heats the sauna</text>
+      <rect class="card" x="1376" y="594" width="94" height="66" rx="4"/>
+      <g class="card">
+        <rect x="1381" y="584" width="10" height="10" rx="2"/><rect x="1396" y="584" width="10" height="10" rx="2"/><rect x="1411" y="584" width="10" height="10" rx="2"/>
+        <rect x="1426" y="584" width="10" height="10" rx="2"/><rect x="1441" y="584" width="10" height="10" rx="2"/><rect x="1456" y="584" width="10" height="10" rx="2"/>
+      </g>
+      <path d="M 1381 576 H 1466 V 568 H 1480" fill="none" stroke="var(--line)" stroke-width="1.8"/>
+      <g fill="none" stroke="var(--line)" stroke-width="1.2">
+        <rect x="1382" y="600" width="8" height="26" rx="3"/><rect x="1397" y="600" width="8" height="26" rx="3"/><rect x="1412" y="600" width="8" height="26" rx="3"/>
+        <rect x="1427" y="600" width="8" height="26" rx="3"/><rect x="1442" y="600" width="8" height="26" rx="3"/><rect x="1457" y="600" width="8" height="26" rx="3"/>
+      </g>
+      <g fill="var(--muted)">
+        <rect x="1383.5" y="612" width="5" height="7"/><rect x="1398.5" y="612" width="5" height="7"/><rect x="1413.5" y="612" width="5" height="7"/>
+        <rect x="1428.5" y="612" width="5" height="7"/><rect x="1443.5" y="612" width="5" height="7"/><rect x="1458.5" y="612" width="5" height="7"/>
+      </g>
+      <g stroke="var(--line)" stroke-width="1.2">
+        <line x1="1386" y1="619" x2="1389" y2="642"/><line x1="1401" y1="619" x2="1404" y2="642"/><line x1="1416" y1="619" x2="1419" y2="642"/>
+        <line x1="1431" y1="619" x2="1434" y2="642"/><line x1="1446" y1="619" x2="1449" y2="642"/><line x1="1461" y1="619" x2="1464" y2="642"/>
+      </g>
+      <line x1="1378" y1="642" x2="1468" y2="642" stroke="var(--line)" stroke-width="1.8"/>
+      <circle cx="1484" cy="628" r="17" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+      <g stroke="var(--line)" stroke-width="1.6">
+        <line x1="1488" y1="628" x2="1498" y2="628"/><line x1="1484" y1="624" x2="1484" y2="614"/><line x1="1480" y1="628" x2="1470" y2="628"/><line x1="1484" y1="632" x2="1484" y2="642"/>
+      </g>
+      <circle cx="1484" cy="628" r="4" fill="var(--card)" stroke="var(--line)" stroke-width="1.4"/>
+      <line x1="1501" y1="628" x2="1592" y2="628" stroke="var(--line)" stroke-width="2.6"/>
+      <rect class="card" x="1516" y="574" width="62" height="90" rx="2"/>
+      <g fill="none" stroke="var(--line)" stroke-width="1.3">
+        <circle cx="1533" cy="592" r="5.5"/><circle cx="1561" cy="592" r="5.5"/><circle cx="1533" cy="613" r="5.5"/><circle cx="1561" cy="613" r="5.5"/>
+      </g>
+      <g stroke="var(--line)" stroke-width="1.1">
+        <line x1="1533" y1="592" x2="1536" y2="588"/><line x1="1561" y1="592" x2="1558" y2="588"/><line x1="1533" y1="613" x2="1536" y2="610"/><line x1="1561" y1="613" x2="1564" y2="609"/>
+      </g>
+      <g stroke="var(--line)" stroke-width="1.2">
+        <line x1="1524" y1="632" x2="1570" y2="632"/><line x1="1524" y1="644" x2="1570" y2="644"/><line x1="1524" y1="656" x2="1570" y2="656"/>
+      </g>
+      <g class="card">
+        <rect x="1543" y="629" width="8" height="6" rx="1"/><rect x="1543" y="641" width="8" height="6" rx="1"/><rect x="1543" y="653" width="8" height="6" rx="1"/>
+      </g>
+      <text class="cap" x="1423" y="683" text-anchor="middle">diesel</text>
+      <text class="cap" x="1547" y="683" text-anchor="middle">switchboard</text>
+
+      <!-- sonar dome, drawn as the beluga-shaped bulb -->
+      <path class="card" d="M 392 600 H 160 C 96 600 48 632 48 664 C 48 702 96 724 160 724 H 392 V 600 Z"/>
+      <rect class="tag" x="172" y="584" width="86" height="26" rx="3"/>
+      <text class="side" x="184" y="600">sonar dome</text>
+      <text class="t" x="176" y="626">Sonar dome</text>
+      <text class="d" x="176" y="646">whale-shaped bulb under the bow</text>
+      <text class="d" x="176" y="661">brass tiles map the ridge wall</text>
+      <text class="d" x="176" y="676">hydrophones log whale clicks</text>
+      <circle cx="96" cy="648" r="6.5" fill="var(--card)" stroke="var(--line)" stroke-width="1.5"/>
+      <circle cx="97" cy="648" r="2.3" fill="var(--ink)"/>
+      <path d="M 62 680 Q 86 694 114 686" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round"/>
+      <g class="card">
+        <rect x="294" y="690" width="15" height="11" rx="1.5"/><rect x="312" y="690" width="15" height="11" rx="1.5"/><rect x="330" y="690" width="15" height="11" rx="1.5"/>
+        <rect x="348" y="690" width="15" height="11" rx="1.5"/><rect x="366" y="690" width="15" height="11" rx="1.5"/>
+        <rect x="294" y="704" width="15" height="11" rx="1.5"/><rect x="312" y="704" width="15" height="11" rx="1.5"/><rect x="330" y="704" width="15" height="11" rx="1.5"/>
+        <rect x="348" y="704" width="15" height="11" rx="1.5"/><rect x="366" y="704" width="15" height="11" rx="1.5"/>
+      </g>
+
+      <!-- moon pool opening through the keel, winch cable and CTD rosette -->
+      <line x1="818" y1="750" x2="778" y2="812" stroke="var(--muted)" stroke-width="1.2" opacity="0.35"/>
+      <line x1="870" y1="750" x2="898" y2="802" stroke="var(--muted)" stroke-width="1.2" opacity="0.35"/>
+      <rect x="815" y="703" width="58" height="47" fill="var(--page-bg)"/>
+      <line x1="814" y1="704" x2="814" y2="748" stroke="var(--line)" stroke-width="1.8"/>
+      <line x1="874" y1="704" x2="874" y2="748" stroke="var(--line)" stroke-width="1.8"/>
+      <line x1="844" y1="704" x2="844" y2="832" stroke="var(--line)" stroke-width="1.3"/>
+      <path d="M 838 838 Q 844 831 850 838" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+      <rect class="card" x="816" y="840" width="56" height="6" rx="2"/>
+      <g class="card">
+        <rect x="817" y="846" width="6" height="20" rx="1.5"/><rect x="824" y="846" width="6" height="20" rx="1.5"/><rect x="831" y="846" width="6" height="20" rx="1.5"/><rect x="838" y="846" width="6" height="20" rx="1.5"/>
+        <rect x="845" y="846" width="6" height="20" rx="1.5"/><rect x="852" y="846" width="6" height="20" rx="1.5"/><rect x="859" y="846" width="6" height="20" rx="1.5"/><rect x="866" y="846" width="6" height="20" rx="1.5"/>
+      </g>
+      <line x1="844" y1="866" x2="844" y2="872" stroke="var(--line)" stroke-width="1.2"/>
+      <circle class="card" cx="844" cy="875" r="3"/>
+
+      <!-- connectors: handoffs, the night dive, one side supply -->
+      <line class="arrow" x1="300" y1="600" x2="300" y2="554" marker-end="url(#ctHead)"/>
+      <text class="cap" x="312" y="584">hydrophone feed</text>
+      <line class="arrow" x1="340" y1="446" x2="340" y2="390" marker-end="url(#ctHead)"/>
+      <text class="cap" x="352" y="421">whale log over ship LAN</text>
+      <line class="arrow" x1="730" y1="446" x2="730" y2="390" marker-end="url(#ctHead)"/>
+      <text class="cap" x="742" y="421">sample log over ship LAN</text>
+      <line class="arrow" x1="712" y1="500" x2="608" y2="500" marker-end="url(#ctHead)"/>
+      <text class="cap" x="660" y="487" text-anchor="middle">voucher jars</text>
+      <line class="arrow" x1="830" y1="622" x2="830" y2="570" marker-end="url(#ctHead)"/>
+      <text class="cap" x="842" y="593">samples ride the lift</text>
+      <line class="arrow-a" x1="1230" y1="390" x2="1230" y2="440" marker-end="url(#ctHeadA)"/>
+      <text class="cap" x="1242" y="421">two bowls of midrats</text>
+      <line class="arrow-a" x1="1116" y1="660" x2="976" y2="660" marker-end="url(#ctHeadA)"/>
+      <text class="cap" x="1046" y="646" text-anchor="middle">divers to the iris</text>
+      <line class="dash" x1="950" y1="298" x2="750" y2="298" marker-end="url(#ctHead)"/>
+      <text class="cap" x="850" y="286" text-anchor="middle">midrats tray for the watch</text>
+
+      <!-- water captions -->
+      <text class="cap" x="900" y="772">dive 14, 18 m, 32 minutes left</text>
+      <text class="cap" x="806" y="900" text-anchor="end">CTD rosette at 150 m, 12 bottles</text>
+      <text class="cap" x="300" y="1044">siphonophore, 9 m colony</text>
+      <text class="cap" x="1104" y="828">lanternfish school at 20 m</text>
+      <text class="cap" x="544" y="1098">sperm whales at 380 m</text>
+      <text class="cap" x="36" y="1108">Orca Ridge wall, 412 m</text>
+      <text class="cap" x="1696" y="830" text-anchor="end">Orca Ridge crest, 24 m</text>
+      <text class="cap" x="1552" y="768">propeller and rudder</text>
+      <text class="cap" x="1074" y="936">tool sled</text>
+
+      <rect x="17" y="17" width="1686" height="1186" fill="none" stroke="var(--line)" stroke-width="0.8"/>
+    </svg>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>routes: people, samples, power and data</h2>
+    </div>
+    <p class="note">Each column follows one route through the ship. Solid arrows are the main handoffs, the dotted line is a return, and only the night dive carries the accent.</p>
+    <svg viewBox="0 0 1720 570" role="img" aria-label="Four route columns through the Beluga Deep: people from galley to dive bay, moon pool and sea; samples from sea to moon pool, wet lab and sample freezer; power from engine room to hull switchboard and four feeders; data from sonar dome and wet lab to the bridge">
+      <defs>
+        <marker id="rtHead" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+        </marker>
+        <marker id="rtHeadA" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+
+      <!-- people -->
+      <rect class="card" x="20" y="44" width="408" height="504" rx="6"/>
+      <rect class="tag" x="32" y="28" width="106" height="26" rx="3"/>
+      <text class="side" x="44" y="44">route 01   people</text>
+      <rect class="card" x="36" y="68" width="272" height="70" rx="3"/>
+      <text class="t" x="52" y="94">Galley</text>
+      <text class="d" x="52" y="112">cook plates two soup bowls at 02:20</text>
+      <text class="d" x="52" y="127">a second tray goes to the bridge</text>
+      <rect class="focus" x="36" y="198" width="272" height="70" rx="3"/>
+      <text class="t" x="52" y="224">Dive bay</text>
+      <text class="d" x="52" y="242">divers suit up on a chapel pew</text>
+      <text class="d" x="52" y="257">supervisor sets the 40-minute clock</text>
+      <rect class="card" x="36" y="328" width="272" height="70" rx="3"/>
+      <text class="t" x="52" y="354">Moon pool</text>
+      <text class="d" x="52" y="372">divers step onto the pool lift</text>
+      <text class="d" x="52" y="387">and drop through the open iris</text>
+      <rect class="card" x="36" y="458" width="272" height="70" rx="3"/>
+      <text class="t" x="52" y="484">Sea, 18 m</text>
+      <text class="d" x="52" y="502">40 minutes at 18 m in open water</text>
+      <text class="d" x="52" y="517">hand nets and two sealed jars</text>
+      <line class="arrow-a" x1="172" y1="138" x2="172" y2="198" marker-end="url(#rtHeadA)"/>
+      <line class="arrow-a" x1="172" y1="268" x2="172" y2="328" marker-end="url(#rtHeadA)"/>
+      <line class="arrow" x1="172" y1="398" x2="172" y2="458" marker-end="url(#rtHead)"/>
+      <path class="loop" d="M 308 488 H 338 V 248 H 308" marker-end="url(#rtHead)"/>
+      <text class="cap" x="184" y="172">two bowls of midrats</text>
+      <text class="cap" x="184" y="302">divers to the iris</text>
+      <text class="cap" x="184" y="432">torch beams at 18 m</text>
+      <text class="cap" x="346" y="160">back at 02:42</text>
+
+      <!-- samples -->
+      <rect class="card" x="444" y="44" width="408" height="504" rx="6"/>
+      <rect class="tag" x="456" y="28" width="112" height="26" rx="3"/>
+      <text class="side" x="468" y="44">route 02   samples</text>
+      <rect class="card" x="460" y="68" width="272" height="70" rx="3"/>
+      <text class="t" x="476" y="94">Sea, 18 m</text>
+      <text class="d" x="476" y="112">nets hold a siphonophore and</text>
+      <text class="d" x="476" y="127">six lanternfish in seawater jars</text>
+      <rect class="card" x="460" y="198" width="272" height="70" rx="3"/>
+      <text class="t" x="476" y="224">Moon pool</text>
+      <text class="d" x="476" y="242">the lift brings divers and jars up</text>
+      <text class="d" x="476" y="257">freshwater rinse on the heated rim</text>
+      <rect class="card" x="460" y="328" width="272" height="70" rx="3"/>
+      <text class="t" x="476" y="354">Wet lab</text>
+      <text class="d" x="476" y="372">lab lead sorts the catch on ice</text>
+      <text class="d" x="476" y="387">each jar gets a barcode ticket</text>
+      <rect class="card" x="460" y="458" width="272" height="70" rx="3"/>
+      <text class="t" x="476" y="484">Sample freezer</text>
+      <text class="d" x="476" y="502">cryoboxes hold the jars at -80 C</text>
+      <text class="d" x="476" y="517">one shelf holds ice cream tubs</text>
+      <line class="arrow" x1="596" y1="138" x2="596" y2="198" marker-end="url(#rtHead)"/>
+      <line class="arrow" x1="596" y1="268" x2="596" y2="328" marker-end="url(#rtHead)"/>
+      <line class="arrow" x1="596" y1="398" x2="596" y2="458" marker-end="url(#rtHead)"/>
+      <text class="cap" x="608" y="172">samples ride the lift</text>
+      <text class="cap" x="608" y="302">one sealed sorting tray</text>
+      <text class="cap" x="608" y="432">voucher jars</text>
+
+      <!-- power -->
+      <rect class="card" x="868" y="44" width="408" height="504" rx="6"/>
+      <rect class="tag" x="880" y="28" width="104" height="26" rx="3"/>
+      <text class="side" x="892" y="44">route 03   power</text>
+      <rect class="card" x="884" y="68" width="272" height="70" rx="3"/>
+      <text class="t" x="900" y="94">Engine room</text>
+      <text class="d" x="900" y="112">diesel drives shaft and generator</text>
+      <text class="d" x="900" y="127">jacket water also heats the sauna</text>
+      <rect class="card" x="884" y="198" width="272" height="70" rx="3"/>
+      <text class="t" x="900" y="224">Hull switchboard</text>
+      <text class="d" x="900" y="242">one panel splits four feeders</text>
+      <text class="d" x="900" y="257">each feeder has its own breaker</text>
+      <rect class="card" x="926" y="316" width="272" height="32" rx="3"/>
+      <text class="d" x="940" y="337">Feeder 1, dive bay: console, 2 lamps</text>
+      <rect class="card" x="926" y="368" width="272" height="32" rx="3"/>
+      <text class="d" x="940" y="389">Feeder 2, moon pool: winch, lamps</text>
+      <rect class="card" x="926" y="420" width="272" height="32" rx="3"/>
+      <text class="d" x="940" y="441">Feeder 3, freezer: -80 C compressor</text>
+      <rect class="card" x="926" y="472" width="272" height="32" rx="3"/>
+      <text class="d" x="940" y="493">Feeder 4, bridge: autopilot, lights</text>
+      <line class="arrow" x1="1020" y1="138" x2="1020" y2="198" marker-end="url(#rtHead)"/>
+      <text class="cap" x="1032" y="172">480 V bus to the board</text>
+      <path class="arrow" d="M 898 268 V 488"/>
+      <line class="arrow" x1="898" y1="332" x2="926" y2="332" marker-end="url(#rtHead)"/>
+      <line class="arrow" x1="898" y1="384" x2="926" y2="384" marker-end="url(#rtHead)"/>
+      <line class="arrow" x1="898" y1="436" x2="926" y2="436" marker-end="url(#rtHead)"/>
+      <line class="arrow" x1="898" y1="488" x2="926" y2="488" marker-end="url(#rtHead)"/>
+      <text class="cap" x="910" y="300">480 V feeder bus</text>
+
+      <!-- data -->
+      <rect class="card" x="1292" y="44" width="408" height="504" rx="6"/>
+      <rect class="tag" x="1304" y="28" width="94" height="26" rx="3"/>
+      <text class="side" x="1316" y="44">route 04   data</text>
+      <rect class="card" x="1308" y="68" width="272" height="70" rx="3"/>
+      <text class="t" x="1324" y="94">Sonar dome</text>
+      <text class="d" x="1324" y="112">brass tiles map the ridge wall</text>
+      <text class="d" x="1324" y="127">hydrophones log whale clicks</text>
+      <rect class="card" x="1308" y="198" width="272" height="70" rx="3"/>
+      <text class="t" x="1324" y="224">Sonar room</text>
+      <text class="d" x="1324" y="242">headset watch at the rack</text>
+      <text class="d" x="1324" y="257">one whale line every five minutes</text>
+      <rect class="card" x="1308" y="328" width="272" height="70" rx="3"/>
+      <text class="t" x="1324" y="354">Bridge</text>
+      <text class="d" x="1324" y="372">watch reads the whale log aloud</text>
+      <text class="d" x="1324" y="387">autopilot holds station 03</text>
+      <rect class="card" x="1308" y="458" width="272" height="70" rx="3"/>
+      <text class="t" x="1324" y="484">Wet lab</text>
+      <text class="d" x="1324" y="502">each jar prints a barcode ticket</text>
+      <text class="d" x="1324" y="517">lab server mirrors the sample log</text>
+      <line class="arrow" x1="1444" y1="138" x2="1444" y2="198" marker-end="url(#rtHead)"/>
+      <line class="arrow" x1="1444" y1="268" x2="1444" y2="328" marker-end="url(#rtHead)"/>
+      <path class="arrow" d="M 1580 488 H 1610 V 358 H 1580" marker-end="url(#rtHead)"/>
+      <text class="cap" x="1456" y="172">12 kHz hydrophone feed</text>
+      <text class="cap" x="1456" y="302">whale log over ship LAN</text>
+      <text class="cap" x="1602" y="426" text-anchor="end">sample log over ship LAN</text>
+    </svg>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>crew routines: the ship at 02:10</h2>
+    </div>
+    <p class="note">Eight of the 14 aboard stand the 02:10 watch, and each station keeps its own round of jobs. The last column names the next job due on that station's clock.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead>
+        <tr style="text-align:left;border-bottom:1px solid var(--page-line)">
+          <th style="padding:8px 12px 8px 0;font-weight:600;width:13%">Station</th>
+          <th style="padding:8px 12px 8px 0;font-weight:600;width:19%">On watch</th>
+          <th style="padding:8px 12px 8px 0;font-weight:600">Routine at 02:10</th>
+          <th style="padding:8px 0;font-weight:600;width:21%">Next due</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--page-line)">
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Bridge</td>
+          <td style="padding:8px 12px 8px 0">Ines Bahl, watch officer</td>
+          <td style="padding:8px 12px 8px 0">Holds station 03 over Orca Ridge on autopilot and signs the log every 15 minutes. The speaking tube to the engine room answers with two whistles.</td>
+          <td style="padding:8px 0">02:15 log; 02:30 midrats tray</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--page-line)">
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Galley</td>
+          <td style="padding:8px 12px 8px 0">Tomas Rek, cook</td>
+          <td style="padding:8px 12px 8px 0">Simmers the soup, plucks one lemon from Vasily and sets out rye for the 02:30 midrats. Two bowls go to the dive bay at 02:20 and a tray goes to the bridge at 02:30.</td>
+          <td style="padding:8px 0">02:20 bowls; 02:30 tray</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--page-line)">
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Sonar room</td>
+          <td style="padding:8px 12px 8px 0">Yara Ndiaye, sonar watch</td>
+          <td style="padding:8px 12px 8px 0">Listens on the hydrophone rack and logs the sperm whale clicks at 380 m, one line every five minutes. The whale log goes to the bridge over the ship LAN.</td>
+          <td style="padding:8px 0">02:15 log line</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--page-line)">
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Sample freezer</td>
+          <td style="padding:8px 12px 8px 0">no watchkeeper</td>
+          <td style="padding:8px 12px 8px 0">Holds -80 C and sends the temperature to the lab server every minute. The shelf for the cook's ice cream stays shut.</td>
+          <td style="padding:8px 0">alarm above -70 C</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--page-line)">
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Wet lab</td>
+          <td style="padding:8px 12px 8px 0">Dagny Holt, lab lead</td>
+          <td style="padding:8px 12px 8px 0">Sets out sorting trays and barcode labels and keeps the round tank at 4 C for the siphonophore.</td>
+          <td style="padding:8px 0">02:46 jars on the bench</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--page-line)">
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Moon pool</td>
+          <td style="padding:8px 12px 8px 0">Ada Sorensen and Nils Vogt, divers</td>
+          <td style="padding:8px 12px 8px 0">Dropped through the iris at 02:02 and work at 18 m with hand nets and two jars.</td>
+          <td style="padding:8px 0">02:36 off the bottom; 02:42 lift up</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--page-line)">
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Dive bay</td>
+          <td style="padding:8px 12px 8px 0">Mara Okafor, dive supervisor</td>
+          <td style="padding:8px 12px 8px 0">Runs dive control from the console, counts the 40-minute clock and keeps the lift and iris ready.</td>
+          <td style="padding:8px 0">02:36 divers off the bottom; 02:42 lift up</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--page-line)">
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Engine room</td>
+          <td style="padding:8px 12px 8px 0">Oskar Lind, engineer</td>
+          <td style="padding:8px 12px 8px 0">Logs 180 rpm on the shaft and 1,500 rpm on the generator, answers the bridge speaking tube with two whistles and bleeds jacket water to the cedar sauna.</td>
+          <td style="padding:8px 0">03:00 engine round</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px 8px 0;white-space:nowrap">Off watch</td>
+          <td style="padding:8px 12px 8px 0">six aboard</td>
+          <td style="padding:8px 12px 8px 0">Sleep until the watch call at 03:45.</td>
+          <td style="padding:8px 0">03:45 call; 04:00 watch</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer></footer>
+
+</main>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var modeBtn = document.getElementById('mode');
+    var printBtn = document.getElementById('print');
+    var bri = document.getElementById('brightness');
+    var sat = document.getElementById('saturation');
+    var briOut = document.getElementById('brightness-value');
+    var satOut = document.getElementById('saturation-value');
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var manual = false;
+    var savedMode = null;
+
+    var THEMES = {
+      dark: {
+        harbor:     { bg: '#0F1A2B', card: '#143231', ink: '#C9C9C9', muted: '#999999', line: '#737373', accent: '#4FD1C5' },
+        github:     { bg: '#0D1117', card: '#010409', ink: '#C9D1D9', muted: '#8B949E', line: '#6E7681', accent: '#3B82F6' },
+        solarized:  { bg: '#002B36', card: '#073642', ink: '#9DB0B0', muted: '#8FA5AA', line: '#93A1A1', accent: '#D96F3C' },
+        oledblack:  { bg: '#000000', card: '#1A1A1A', ink: '#EDEDED', muted: '#A8A8A8', line: '#6E6E6E', accent: '#D4D4D4' },
+        ayu:        { bg: '#0B0E14', card: '#0F131A', ink: '#AAD94C', muted: '#59C2FF', line: '#6C7380', accent: '#E6B450' }
+      },
+      light: {
+        vercel:      { bg: '#E1E2E7', card: '#FFFFFF', ink: '#B81F1F', muted: '#333333', line: '#333333', accent: '#AD720A' },
+        tokyonight:  { bg: '#E1E2E7', card: '#D5D6DB', ink: '#2655C2', muted: '#474F60', line: '#6B7280', accent: '#B15C00' },
+        cursor:      { bg: '#E1E2E7', card: '#F3F3F3', ink: '#2C5960', muted: '#58696D', line: '#687C80', accent: '#3A6F7C' },
+        orng:        { bg: '#E1E2E7', card: '#FFF7F1', ink: '#A63D1A', muted: '#333333', line: '#A86248', accent: '#C94D24' }
+      }
+    };
+    var chosen = { dark: 'harbor', light: 'vercel' };
+    var THUMB = {
+      dark: { bg: '#2E2E2E', line: '#777777' },
+      light: { bg: '#CBCBCB', line: '#888888' }
+    };
+
+    function readParams() {
+      var s = (window.location && window.location.search) || '';
+      if (s.charAt(0) === '?') s = s.slice(1);
+      if (!s) return null;
+      var out = {};
+      s.split('&').forEach(function (p) {
+        var i = p.indexOf('=');
+        if (i > 0) out[p.slice(0, i)] = p.slice(i + 1);
+      });
+      if (THEMES.dark[out.dark]) chosen.dark = out.dark;
+      if (THEMES.light[out.light]) chosen.light = out.light;
+      if (THEMES.dark[out.dark] || THEMES.light[out.light] ||
+          out.mode === 'dark' || out.mode === 'light') manual = true;
+      return out.mode === 'dark' || out.mode === 'light' ? out.mode : null;
+    }
+
+    function pickQuery() {
+      return '?mode=' + (isDark() ? 'dark' : 'light') +
+             '&dark=' + chosen.dark + '&light=' + chosen.light;
+    }
+
+    function syncUrl() {
+      try {
+        if (window.history && window.history.replaceState) {
+          var via = /[?&]via=1\b/.test(window.location.search) ? '&via=1' : '';
+          window.history.replaceState(null, '', pickQuery() + via + window.location.hash);
+        }
+      } catch (e) {}
+    }
+
+    function syncLinks() {
+      var nodes = document.querySelectorAll ? document.querySelectorAll('a[href]') : [];
+      for (var i = 0; i < nodes.length; i++) {
+        var a = nodes[i];
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) === '#' || href.slice(0, 2) === '//') continue;
+        if (/^[a-z][a-z0-9+.-]*:/i.test(href)) continue;
+        var cut = href.search(/[?#]/);
+        var path = cut < 0 ? href : href.slice(0, cut);
+        var hash = href.indexOf('#') < 0 ? '' : href.slice(href.indexOf('#'));
+        if (!/\.html$/.test(path)) continue;
+        a.setAttribute('href', path + pickQuery() + '&via=1' + hash);
+      }
+    }
+
+    var startMode = readParams();
+
+    function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+    function isPrint() { return root.getAttribute('data-print') === 'on'; }
+
+    function inkOn(hex) {
+      var s = hex.replace('#', '');
+      if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+      var c = [0, 2, 4].map(function (i) {
+        var v = parseInt(s.slice(i, i + 2), 16) / 255;
+        return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      var l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      return l > 0.179 ? '#000000' : '#FFFFFF';
+    }
+
+    function stepOf(el) {
+      var n = parseInt(el.value, 10);
+      if (isNaN(n)) n = 0;
+      return Math.max(-3, Math.min(3, n));
+    }
+
+    function rgbOf(hex) {
+      return [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); });
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      var max = Math.max(r, g, b), min = Math.min(r, g, b);
+      var h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        var d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return [h * 360, s, l];
+    }
+
+    function hslToRgb(h, s, l) {
+      h /= 360;
+      var r, g, b;
+      function hue(p, q, t) {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      }
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        var p = 2 * l - q;
+        r = hue(p, q, h + 1 / 3);
+        g = hue(p, q, h);
+        b = hue(p, q, h - 1 / 3);
+      }
+      return [r * 255, g * 255, b * 255];
+    }
+
+    function rgbToHex(rgb) {
+      return '#' + rgb.map(function (v) {
+        var s = Math.max(0, Math.min(255, Math.round(v))).toString(16).toUpperCase();
+        return s.length === 1 ? '0' + s : s;
+      }).join('');
+    }
+
+    function adjustHex(hex, b, s) {
+      if (!b && !s) return hex;
+      var rgb = rgbOf(hex);
+      if (b) rgb = rgb.map(function (v) { return v * (1 + b * 0.08); });
+      if (s) {
+        var hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+        rgb = hslToRgb(hsl[0], Math.max(0, Math.min(1, hsl[1] * (1 + s * 0.15))), hsl[2]);
+      }
+      return rgbToHex(rgb);
+    }
+
+    function syncSliders() {
+      var b = stepOf(bri), s = stepOf(sat);
+      bri.value = b;
+      sat.value = s;
+      briOut.textContent = String(b);
+      satOut.textContent = String(s);
+    }
+
+    function applyTheme() {
+      if (isPrint()) return;
+      var mode = isDark() ? 'dark' : 'light';
+      var t = THEMES[mode][chosen[mode]];
+      var b = stepOf(bri), s = stepOf(sat);
+      var bg = adjustHex(t.bg, b, s), card = adjustHex(t.card, b, s);
+      var ink = adjustHex(t.ink, b, s), muted = adjustHex(t.muted, b, s);
+      var line = adjustHex(t.line, b, s), accent = adjustHex(t.accent, b, s);
+      var vars = {
+        '--page-bg': bg, '--page-ink': ink, '--page-muted': muted, '--page-line': line,
+        '--card': card, '--ink': ink, '--muted': muted, '--line': line,
+        '--accent': accent, '--pick-ink': inkOn(accent),
+        '--tb-ink': muted, '--tb-line': line,
+        '--thumb': THUMB[mode].bg, '--thumb-line': THUMB[mode].line
+      };
+      for (var k in vars) root.style.setProperty(k, vars[k]);
+      syncLinks();
+    }
+
+    function applyPrint() {
+      var vars = {
+        '--page-bg': 'var(--print-bg)', '--page-ink': 'var(--print-ink)',
+        '--page-muted': 'var(--print-muted)', '--page-line': 'var(--print-line)',
+        '--card': 'var(--print-bg)', '--ink': 'var(--print-ink)',
+        '--muted': 'var(--print-muted)', '--line': 'var(--print-line)',
+        '--accent': 'var(--print-ink)', '--pick-ink': 'var(--print-bg)',
+        '--tb-ink': 'var(--print-muted)', '--tb-line': 'var(--print-line)',
+        '--thumb': THUMB.light.bg, '--thumb-line': THUMB.light.line
+      };
+      for (var k in vars) root.style.setProperty(k, vars[k]);
+    }
+
+    function setMode(dark) {
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      modeBtn.setAttribute('aria-checked', String(!dark));
+      modeBtn.setAttribute('aria-label', dark ? 'Dark mode' : 'Light mode');
+      modeBtn.classList.toggle('on', !dark);
+      applyTheme();
+    }
+
+    function setPrint(on) {
+      if (on && savedMode === null) savedMode = isDark() ? 'dark' : 'light';
+      root.setAttribute('data-print', on ? 'on' : 'off');
+      printBtn.setAttribute('aria-pressed', String(on));
+      printBtn.classList.toggle('on', on);
+      if (on) applyPrint();
+      if (!on && savedMode !== null) {
+        setMode(savedMode === 'dark');
+        savedMode = null;
+      }
+    }
+
+    function buildMenu(id, mode) {
+      var menu = document.getElementById(id);
+      Object.keys(THEMES[mode]).forEach(function (name) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'menuitemradio');
+        b.setAttribute('aria-checked', String(chosen[mode] === name));
+        b.textContent = name;
+        b.addEventListener('click', function () {
+          manual = true;
+          chosen[mode] = name;
+          syncMenus();
+          closeMenus();
+          setMode(mode === 'dark');
+          syncUrl();
+          document.getElementById(mode === 'dark' ? 'dark-theme' : 'light-theme').focus();
+        });
+        menu.appendChild(b);
+      });
+    }
+
+    function syncMenus() {
+      [['dark', 'dark-menu'], ['light', 'light-menu']].forEach(function (pair) {
+        var menu = document.getElementById(pair[1]);
+        Array.prototype.forEach.call(menu.children, function (b) {
+          b.setAttribute('aria-checked', String(b.textContent === chosen[pair[0]]));
+        });
+      });
+    }
+
+    function closeMenus() {
+      [['dark-theme', 'dark-menu'], ['light-theme', 'light-menu']].forEach(function (pair) {
+        document.getElementById(pair[1]).classList.remove('open');
+        document.getElementById(pair[0]).setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    function toggleMenu(btnId, menuId) {
+      var btn = document.getElementById(btnId);
+      var menu = document.getElementById(menuId);
+      var open = !menu.classList.contains('open');
+      closeMenus();
+      if (open) {
+        menu.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        var items = Array.prototype.slice.call(menu.children);
+        var pick = items.filter(function (b) {
+          return b.getAttribute('aria-checked') === 'true';
+        })[0] || items[0];
+        if (pick) pick.focus();
+      }
+    }
+
+    function menuKey(e) {
+      var items = Array.prototype.slice.call(this.children);
+      var n = items.length;
+      var i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        items[(i + (e.key === 'ArrowDown' ? 1 : -1) + n) % n].focus();
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        items[e.key === 'Home' ? 0 : n - 1].focus();
+      }
+    }
+
+    modeBtn.addEventListener('click', function () {
+      manual = true;
+      if (isPrint()) setPrint(false);
+      setMode(!isDark());
+      syncUrl();
+    });
+    printBtn.addEventListener('click', function () {
+      setPrint(!isPrint());
+    });
+    var backBtn = document.getElementById('back');
+    if (backBtn) {
+      var syncBack = function () {
+        var nav = window.navigation;
+        var can;
+        if (nav && typeof nav.canGoBack === 'boolean') {
+          can = nav.canGoBack;
+          // Firefox gives each file:// page its own origin, so a page opened
+          // from a local link reports no back entry. The via marker proves the
+          // link; history.length proves it did not open in a new tab.
+          if (!can && window.location.protocol === 'file:' &&
+              window.history.length > 1 &&
+              /[?&]via=1\b/.test(window.location.search)) can = true;
+        } else {
+          can = window.history.length > 1;
+        }
+        backBtn.disabled = !can;
+        backBtn.title = can ? 'Go back' : 'No earlier page';
+        backBtn.setAttribute('aria-label', backBtn.title);
+      };
+      syncBack();
+      if (window.addEventListener) window.addEventListener('pageshow', syncBack);
+      backBtn.addEventListener('click', function () { window.history.back(); });
+    }
+    bri.addEventListener('input', function () { syncSliders(); applyTheme(); });
+    sat.addEventListener('input', function () { syncSliders(); applyTheme(); });
+    document.getElementById('dark-theme').addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleMenu('dark-theme', 'dark-menu');
+    });
+    document.getElementById('light-theme').addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleMenu('light-theme', 'light-menu');
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.group')) closeMenus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var openBtn = null;
+      [['dark-theme', 'dark-menu'], ['light-theme', 'light-menu']].forEach(function (pair) {
+        if (document.getElementById(pair[1]).classList.contains('open')) {
+          openBtn = document.getElementById(pair[0]);
+        }
+      });
+      closeMenus();
+      if (openBtn) openBtn.focus();
+    });
+
+    buildMenu('dark-menu', 'dark');
+    buildMenu('light-menu', 'light');
+    document.getElementById('dark-menu').addEventListener('keydown', menuKey);
+    document.getElementById('light-menu').addEventListener('keydown', menuKey);
+    syncSliders();
+    applyTheme();
+
+    if (startMode) {
+      setMode(startMode === 'dark');
+    } else if (mq) {
+      setMode(mq.matches);
+      var onChange = function (e) { if (!manual) setMode(e.matches); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  })();
+</script>
+</body>
+</html>

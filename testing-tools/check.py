@@ -675,7 +675,9 @@ check("max-width to the viewbox width plus 40 px" in fm.lower() and "1:1" in fm,
       "map wider page rule")
 check("several environments on one page" in fm.lower() and "neutral grey field" in fm.lower()
       and "one theme stays whole" in fm.lower(), "map per-system theme example")
-check("do not work out spacing on paper or build a number table" in fm.lower(),
+check("do not work out spacing on paper or build a number table" in fm.lower()
+      and "visual checking is the heart of freeform map mode" in fm.lower()
+      and "flow pages stay predetermined by the grid" in fm.lower(),
       "map visual check rule")
 check("take a close view at 100%" in fm.lower() and "restructure it" in fm.lower(),
       "map screenshot loop")
