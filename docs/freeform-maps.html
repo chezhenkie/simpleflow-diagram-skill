@@ -211,6 +211,7 @@ h2{font-size:26px;font-weight:400;color:var(--page-ink);margin:56px 0 6px;letter
 h2 .num{font-family:var(--font-ui);font-size:14px;color:var(--accent);vertical-align:super;margin-right:8px;transition:color .25s}
 h2+.rule{height:1px;background:var(--page-line);margin:0 0 22px;transition:background .25s}
 h3{font-weight:600;color:var(--page-ink);font-size:19px;margin:26px 0 6px;transition:color .25s}
+h1,h2,h3,h4,h5,h6{scroll-margin-top:36px}
 p{margin:0 0 16px}
 em{font-family:var(--font-serif);color:var(--accent);transition:color .25s}
 strong{color:var(--accent);font-weight:600;transition:color .25s}
@@ -320,12 +321,12 @@ pre code{background:none;color:inherit;border:0;padding:0}
 </div>
 <div class="wrap">
   <header>
-    <h1>Freeform map mode</h1>
+    <h1 id="freeform-map-mode">Freeform map mode</h1>
   </header>
   <main>
 <p>A map page keeps the simpleflow shell and drops the flow grid. The toolbar, the themes, print and the class names stay; the 108 px pitch, the 470 px column, the split rows and the lane numbers do not apply.</p>
-<p>Use it when the subject is a system rather than a sequence: components side by side, stacks or zones inside a host, a runtime container inside its stack, parent and child relations, ownership, or a process set where several paths exist at once. The map is judged by its topology, so the drawing may take the room the system needs; the writing rules in SKILL.md hold for every label, note and caption.</p>
-<h2><span class="num">1</span>What stays</h2>
+<p>Use it when the subject is a system rather than a sequence: components side by side, stacks or zones inside a host, a runtime container inside its stack, parent and child relations, ownership, or a process set where several paths exist at once. The map is judged by its topology, so the canvas takes the room the system needs and may grow tall, wide or very large. The writing rules in SKILL.md hold for every label, note and caption.</p>
+<h2 id="what-stays"><span class="num">1</span>What stays</h2>
 <div class="rule"></div>
 <ul>
 <li><code>template.html</code> copied as it is: head mode script, token block, toolbar, theme table, toolbar script and print rules.</li>
@@ -337,39 +338,62 @@ pre code{background:none;color:inherit;border:0;padding:0}
 <li>The page opens from <code>file://</code>; no external assets.</li>
 </ul>
 <p>The classes carry the colour roles: <code>card</code>, <code>tag</code> and stack rects fill <code>var(--card)</code> with <code>var(--line)</code> borders; <code>.t</code> uses <code>var(--ink)</code>, <code>.d</code> and <code>.side</code> use <code>var(--muted)</code>; connectors and captions use the muted marker; <code>focus</code> and at most two <code>arrow-a</code> connectors use <code>var(--accent)</code>. Never hardcode a fill or stroke.</p>
-<h2><span class="num">2</span>What is dropped</h2>
+<p>A combined map with several systems may scope one theme from the template theme table to each system wrapper as custom properties; the classes still read <code>var(--...)</code> and no fill or stroke carries a literal colour.</p>
+<h2 id="what-is-dropped"><span class="num">2</span>What is dropped</h2>
 <div class="rule"></div>
 <ul>
 <li>The grid in style-manual section 5, the 28 px arrow gaps, the tag position and the 62/25/23 character budgets.</li>
 <li>The rule that one card per row is the main path.</li>
 <li>The split-row pattern; stacks are placed where the system needs them.</li>
+<li>The 1040 width cap and the flow page column.</li>
 </ul>
 <p>Every section keeps a head and a note, including a section that holds a table or a block of links instead of a diagram. The h2 names what the section shows, as in <code>herdr: clients, core and machines</code> and <code>parts: who does what</code>; the note is one or two sentences and states the rule that drives the section.</p>
-<h2><span class="num">3</span>Stacks and runtime containers</h2>
+<h2 id="freedom-within-the-shell"><span class="num">3</span>Freedom within the shell</h2>
+<div class="rule"></div>
+<p>The shell is fixed and the canvas is free within it. A map page can be a small 1040 x H diagram or a combined systems map of 6000 x 6000, or a 4K or 8K board made for a video or a presentation. Spread the layout out in height and restack the groups before making the canvas wider; a wider canvas is allowed when the content needs columns side by side.</p>
+<p>When the viewBox is wider than the flow column, set that map page&#39;s <code>main</code> max-width to the viewBox width plus 40 px so the SVG draws at 1:1 at its native size. Never widen the viewBox without widening the page, because the SVG scales down and the text shrinks with it. The default 1040 x H fits a small map; any other W x H follows the same rule.</p>
+<p>A combined map can put several environments on one page. Each system takes one theme from the nine and draws it as a themed panel on a shared neutral grey field: the system&#39;s background, card fill, borders, text and accent come from the six values of that theme, so one theme stays whole inside one system. The six values come unchanged from the template&#39;s theme table. The shell toolbar, page title and section heads keep the page theme.</p>
+<p>When roles, owners or states crowd a drawing, split the map into two sections or move the detail to a table below the map. The table frees room on the drawing and keeps the map readable.</p>
+<h2 id="layout-first"><span class="num">4</span>Layout first</h2>
+<div class="rule"></div>
+<p>Plan the parts, the groups and the relations before writing coordinates. The layout follows the system, and the page follows the layout.</p>
+<ul>
+<li>List the parts, the owners, the start order and the relations first. Read the current source before drawing, not memory or an older map.</li>
+<li>Group related parts into stacks and zones, and choose the reading order, usually top to bottom then left to right.</li>
+<li>Find the busiest gap, the gap with the most relations and labels, and give it the most room. A quiet gap can stay narrow. Decide the connector corridors before any line is drawn.</li>
+<li>Choose the canvas from the layout: height grows with the content; width grows only when the content needs columns side by side. Spread out in height and restack groups before the canvas gets wider.</li>
+<li>Size every box and stack from its content and entries. A stack grows with its children plus its inner spacing; a box that holds several lines or receives several connectors is taller. Keep the label boxes as section 15 defines them.</li>
+<li>Place the boxes first, then the connectors, then the labels. Reserve room in each gap for every connector and its label. Place a label along a straight run, beside its own line, with clear air on all sides and away from elbows, arrowheads, box borders and other lines.</li>
+<li>Fix cramped space by layout: move or resize boxes, grow a gap, widen the page together with its viewBox, split the map into two sections, or move detail to the table below. Never shrink text, squeeze a label into a narrow gap or bend a connector around cramped boxes. If one layout change leaves a region cramped, restructure it.</li>
+</ul>
+<h2 id="stacks-and-runtime-containers"><span class="num">5</span>Stacks and runtime containers</h2>
 <div class="rule"></div>
 <p>Section 15 of the style manual holds the border, inset and lower-case rules for stacks, runtime containers and small label boxes. This guide adds the map placement.</p>
 <ul>
 <li>A stack is a large solid <code>card</code> at <code>rx=&quot;6&quot;</code>; it groups parts and is not a runtime container. A nested panel is a <code>card</code> at <code>rx=&quot;3&quot;</code>, with a <code>t</code> title at +32 and <code>d</code> lines at +56 and +71.</li>
-<li>Place stacks 40 px apart horizontally and 50 px vertically. Every stack carries a top-edge label, and sibling stacks all carry one.</li>
+<li>Leave a clear gutter between stacks for the connectors and labels that cross it. A quiet gutter can stay narrow and the busiest gutter gets the most room.</li>
+<li>Every stack carries a top-edge label, and sibling stacks all carry one.</li>
 <li>A runtime container is the Docker or Podman box; it uses <code>rx=&quot;3&quot;</code> and the one 3 px dashed <code>var(--line)</code> border. Its title sits inside; it gets no top-edge label. An inline label may name the runtime.</li>
 <li>Mark one <code>focus</code> card: the part that owns the state or coordinates the map. The focus border is the only accent border, and a runtime container never takes it.</li>
 <li>A connector stops before a runtime container border. To reach a box inside a stack, cross the stack border only at a gap between boxes.</li>
-<li>Pick <code>viewBox=&quot;0 0 1040 H&quot;</code> and build the height from the content. The viewBox ends below the lowest box and its label.</li>
+<li>Pick the viewBox from the layout: <code>viewBox=&quot;0 0 W H&quot;</code>, and build both W and H from the content. The viewBox ends below the lowest box and its label.</li>
 <li>A 10 x 10 <code>tag</code> square marks an entry in a folder container; its <code>d</code> label starts 20 px right of the square. A technology badge such as <code>js</code> is a 26 x 16 <code>tag</code> with <code>side</code> text.</li>
 <li>Chips are 32 or 56 px high <code>card</code> rects: a 32 px chip carries one <code>d</code> line, a 56 px chip a <code>t</code> title and a <code>d</code> line.</li>
 </ul>
-<h2><span class="num">4</span>Connectors</h2>
+<h2 id="connectors"><span class="num">6</span>Connectors</h2>
 <div class="rule"></div>
 <ul>
 <li>Solid <code>arrow</code> for the main relation; dashed <code>dash</code> for a side or alternate relation; dotted <code>loop</code> for a return. Use at most two accent <code>arrow-a</code> connectors, and only around the focus card.</li>
+<li>A connector starts and ends on a box border and touches both boxes. A line that ends in empty space is not a connection, and a short stub that stops before the opposite box is a defect.</li>
 <li>Route connectors between boxes. Do not run a connector through a stack&#39;s interior; cross a stack border only to reach a box inside it, at a gap between boxes. Never cross a runtime container border.</li>
-<li>A two-way pair uses two lines 16 px apart, each with its own marker.</li>
-<li>Name the protocol, the payload or the condition in one <code>.cap</code>. Do not repeat either box title.</li>
+<li>One lane carries one relationship. When both directions use the same protocol, draw one path with two outward arrowheads: a start marker with <code>orient=&quot;auto-start-reverse&quot;</code> and an end marker. When the directions use different protocols, draw two lines 16 px apart, each with its own marker and label.</li>
+<li>Name the protocol, the payload or the condition in one <code>.cap</code>. Do not repeat either box title. Keep the wire line and the <code>api:</code> line stacked where the map shows both.</li>
 <li>Route around boxes and labels. A connector that crosses a box or a label is a defect.</li>
 <li>Marker ids are unique per page and prefixed by section. A second diagram gets a second prefix.</li>
 <li>A loopback runs upward only. A forward jump stays dashed.</li>
+<li>When a shared group appears in two maps on one page, a change to it moves both maps and both are checked in their screenshots.</li>
 </ul>
-<h2><span class="num">5</span>Copy</h2>
+<h2 id="copy"><span class="num">7</span>Copy</h2>
 <div class="rule"></div>
 <p>The writing rules in SKILL.md hold for every line here.</p>
 <ul>
@@ -379,17 +403,26 @@ pre code{background:none;color:inherit;border:0;padding:0}
 <li>Use the product&#39;s own name: <code>Herdr desktop app</code>, <code>herdr-core</code>, <code>hc</code>. A generic word such as &quot;the window&quot; or &quot;the core&quot; loses the distinction the map exists to show.</li>
 <li>A fact about the product stays true of the product; do not describe the layout as if it were behaviour.</li>
 <li>The main map shows the current shape. A planned part is marked <code>planned</code> in its own card or label. A proposed or rejected shape is a separate section marked <code>not adopted</code> or <code>alternative</code>; it never sits in the main map as if it were the decision. Do not add a dated decision trail.</li>
+<li>Diagram labels use plain names: <code>gatehouse commands</code>, <code>root folders</code>, <code>starts first and supervises the stack</code>. Do not use placeholders such as <code>gatehouse &lt;verb&gt;</code>, compressed pairs such as <code>first started / demand, release / optional</code>, or wording that needs the table to decode.</li>
 <li>Put a parts table below the map when the roles, owners or states do not fit on the drawing without crowding it. Name the columns for what they hold and keep the rows in map order. A table is not a dashboard.</li>
 <li>A link names what the target page covers.</li>
 </ul>
-<h2><span class="num">6</span>Example</h2>
+<h2 id="example"><span class="num">8</span>Example</h2>
 <div class="rule"></div>
-<p><code>sample-topology.html</code> beside this file is the reference: a 1040 x 680 map with the desktop app as a stack holding spaces, agents, tabs, pane and status panels, each with a js badge; the config folder to its right with a dashed arrow into the app; herdr-core below with three terminal chips; remote machines to its right with two host chips; two-way dashed links between app and core and between core and machines; <code>socket, json</code> on the first link.</p>
+<p><code>sample-topology.html</code> beside this file is the reference: a 1040 x 680 map with the desktop app as a stack holding spaces, agents, tabs, pane and status panels, each with a js badge; the config folder to its right with a dashed arrow into the app; herdr-core below with three terminal chips; remote machines to its right with two host chips; dashed two-way links with outward arrowheads at both ends between app and core and between core and machines; <code>socket, json</code> on the first link.</p>
 <p>Below the map the same page carries a table of parts, because the roles do not fit on the drawing without crowding it.</p>
-<h2><span class="num">7</span>Check</h2>
+<h2 id="check"><span class="num">9</span>Check</h2>
 <div class="rule"></div>
-<p>Read the page once, by eye: stack borders are solid; the runtime container has one 3 px dashed <code>var(--line)</code> border; focus is the only accent and is not a runtime container; every small label box is lower case, uses its row in section 15 and keeps its left and right inset from the parent, so no box sits flush with a side; connectors sit in the gaps and cross no box or label; the viewBox ends below the lowest element; and no stale name or proposed shape reads as current.</p>
-<p>Then take one light screenshot with <code>?mode=light</code> and inspect the same list. Fix every defect the read or the shot shows in one edit and take a second shot. If defects remain, one second edit and a third shot; then stop and report what is left. Never edit from a shot you have not looked at, never fix one defect per shot, and make no aesthetic change, no new element and no colour tweak. No theme-by-theme pass, no PDF. Open the page once for the reader.</p>
+<p>The check is visual. The rendered page at 100% zoom is the measurement; do not work out spacing on paper or build a number table.</p>
+<ol>
+<li>Render the page in light mode with <code>?mode=light</code> and capture the whole map in one screenshot. Use a window wide enough for the page column so the map draws at 1:1 when the screen allows it. On a page with several maps, capture each map.</li>
+<li>Look at the complete image before editing: the densest region, box gaps, tag and inner padding, connector corridors, empty canvas and overall balance. If a region looks cramped, treat it as a layout defect.</li>
+<li>Take a close view at 100% of the densest region: connector endpoints, arrowheads, label clearance from lines and borders, text inside boxes, and the wording of every label.</li>
+<li>Fix every defect the screenshots show in the next round by layout: move or resize boxes, widen gaps, widen page and viewBox together, split the map, or move detail to the table below. A nudged label or a bent line inside a cramped gap is not a fix.</li>
+<li>Take a new whole-map screenshot and look at it again. If the same region is still cramped after one layout change, restructure it. Repeat until the screenshot reads clean, then open the page once for the user and name anything that remains.</li>
+</ol>
+<p>Read the same screenshots against these structural rules: stack borders are solid; the runtime container has one 3 px dashed <code>var(--line)</code> border; focus is the only accent and is not a runtime container; every small label box is lower case, uses its row in section 15 and keeps its left and right inset from the parent, so no box sits flush with a side; connectors sit in the gaps and cross no box or label; the viewBox ends below the lowest element; and no stale name or proposed shape reads as current.</p>
+<p>The check uses light mode only, takes no PDF and makes no theme-by-theme pass. Open the page once for the reader when the shot is clean.</p>
   </main>
 </div>
 <script>const ThemeEngine=(function(){

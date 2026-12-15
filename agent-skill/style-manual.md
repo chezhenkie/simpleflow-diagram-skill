@@ -8,7 +8,7 @@ Specsheet for hand-written, single-file flow diagrams with a small toolbar for m
 - UTF-8, printable ASCII only. No typographic quotes, dashes, arrows or bullets.
 - Inline scripts limited to the toolbar and its initial mode. No external CSS, fonts, images or icon sets. Must open from `file://`.
 - Light and dark from the toolbar switch, initial state from `prefers-color-scheme`; two menus pick a theme per mode; print is a separate toggle.
-- One `<main>` wrapper, max width 1080 px, centered; one `<h1>`, one `.sub`, one or more `<section>` blocks, then an empty `<footer>` that draws the closing rule. Footer text is optional. The SVG scales with the page, no fixed width or height attributes.
+- One `<main>` wrapper, max width 1080 px, centered; one `<h1>`, one `.sub`, one or more `<section>` blocks, then an empty `<footer>` that draws the closing rule. Footer text is optional. The SVG scales with the page, no fixed width or height attributes. A map page may widen `main` to match its viewBox; `freeform-maps.md` holds that rule.
 
 ## 2. Page order
 
@@ -35,9 +35,9 @@ The nine names are shared with the foton md html converter for interoperability;
 Five mark pairs keep a small shortfall under colour-vision simulation and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.
 
 - The agent does not pick, mix or author colors. The theme script in `template.html` writes the six values as CSS custom properties.
-- A diagram carries no colors of its own: no class on a section, no per-section token block, no inline `fill` or `stroke` with a color value.
+- A diagram carries no colors of its own: no class on a section, no per-section token block, no inline `fill` or `stroke` with a color value. A freeform map page with several systems may scope one theme's six values per system wrapper; `freeform-maps.md` holds that exception.
 - The h1 and h2 titles are lowercase in a console font, in the page ink. The h2 carries a 2 px accent rule under it, left aligned and at least 360 px wide, so a short title and a long title share the same edge.
-- One theme per page; two diagrams use the same tokens and contrast comes from layout and copy.
+- One theme per page; two diagrams use the same tokens and contrast comes from layout and copy. A freeform map page with several systems may give each system one theme on a shared grey field; `freeform-maps.md` holds that rule.
 - Print is a separate state with fixed tokens: white page, black ink, `#333333` muted, `#9a9a9a` line, black accent, and the same console titles with the accents in black.
 
 ## 4. Type scale
@@ -261,7 +261,7 @@ Below the last diagram the page has free space. Fill it only when the content ne
 
 ## 11. Validation
 
-The page is right when it follows the numbers in sections 5 to 8 and keeps `template.html` unchanged: head script, token block, toolbar, toolbar script and print rules. Check the written part by reading it once, by eye: geometry, arrows and captions, text baselines and budgets, the tag and viewBox height, the focus and accents, the loop lanes and the marker ids. Do not count, grep, diff or hash the page with commands, and do not compare it against the template; a check is a read, not a measurement. A diagram added to a page that already holds one needs only its own section checked. Take one light screenshot with `?mode=light` after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives that edit is named in the reply to the user rather than chased in another pass; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md, which allows a second edit and a third shot.
+The page is right when it follows the numbers in sections 5 to 8 and keeps `template.html` unchanged: head script, token block, toolbar, toolbar script and print rules. Check the written part by reading it once, by eye: geometry, arrows and captions, text baselines and budgets, the tag and viewBox height, the focus and accents, the loop lanes and the marker ids. Do not count, grep, diff or hash the page with commands, and do not compare it against the template; a check is a read, not a measurement. A diagram added to a page that already holds one needs only its own section checked. Take one light screenshot with `?mode=light` after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives that edit is named in the reply to the user rather than chased in another pass; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md, which checks the rendered map from whole-map screenshots and fixes layout defects by moving or resizing boxes or the canvas.
 
 The template, the toolbar, the themes and the print view are fixed and checked once in the repository. Do not re-check them per page and make no PDFs or theme-by-theme renders; the page check is the read and the one light screenshot described above. Open the finished page once for the user; the user's eye is the last check.
 
@@ -367,7 +367,7 @@ The small label box is a `tag` rect with `.side` text: a top-edge label on a sta
 | technology badge | 16 | 6 | 2 | +12 |
 
 - Every small label box is lower case, including acronyms and product names. Card titles and descriptions keep their normal spelling.
-- Size the box from the text: a top-edge label is text width plus 24, an inline label text width plus 16, and a technology badge is the fixed 26 x 16 shape with a short label such as `js`. At the 11.5 px label size, estimate 6 px per character plus the insets, then measure.
+- Size the box from the text: a top-edge label is text width plus 24, an inline label text width plus 16, and a technology badge is the fixed 26 x 16 shape with a short label such as `js`. At the 11.5 px label size, take the text width from the browser rendering and add the insets; check the fit on the screenshot and widen the box or parent when the text outgrows it.
 - The box also keeps its left and right inset from the parent card: 12 px for a 26 px top-edge label and 8 px for a 22 px inline label. A label box flush with the parent's side is a defect. If the text does not fit inside the parent width minus twice the inset, widen the parent or shorten the label; never push the box to the edge.
 - Keep one line. If it does not fit, widen the box or cut a word; never shrink the text, add an ellipsis or let the label leave its parent.
 - A top-edge label carries the product and stack, or the stack name: `product   stack` with three spaces. A focus card label follows the same rule. An inline label carries one fact: a version, runtime, state or count. A badge names one technology.

@@ -302,6 +302,10 @@
                 markerWidth="7" markerHeight="7" orient="auto">
           <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
         </marker>
+        <marker id="tpBoth" viewBox="0 0 10 10" refX="9" refY="5"
+                markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/>
+        </marker>
       </defs>
 
       <text class="t" x="520" y="46" text-anchor="middle" style="font-size:26px;letter-spacing:9px">HERDR</text>
@@ -381,11 +385,9 @@
       <text class="d" x="766" y="613">server</text>
 
       <line class="dash" x1="740" y1="200" x2="704" y2="200" marker-end="url(#tpHead)"/>
-      <line class="dash" x1="352" y1="474" x2="352" y2="516" marker-end="url(#tpHead)"/>
-      <line class="dash" x1="368" y1="516" x2="368" y2="474" marker-end="url(#tpHead)"/>
-      <line class="dash" x1="704" y1="580" x2="736" y2="580" marker-end="url(#tpHead)"/>
-      <line class="dash" x1="736" y1="596" x2="704" y2="596" marker-end="url(#tpHead)"/>
-      <text class="cap" x="384" y="500">socket, json</text>
+      <line class="dash" x1="360" y1="474" x2="360" y2="516" marker-start="url(#tpBoth)" marker-end="url(#tpBoth)"/>
+      <line class="dash" x1="704" y1="580" x2="736" y2="580" marker-start="url(#tpBoth)" marker-end="url(#tpBoth)"/>
+      <text class="cap" x="376" y="500">socket, json</text>
     </svg>
   </section>
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.0
+
+### Changes
+
+* Freeform map pages choose their canvas from the system: spread out in height before widening, widen `main` with a wider viewBox so the map draws at 1:1, and allow large combined maps such as 6000 x 6000 or 4K and 8K boards. A combined map may give each system one theme from the nine on a shared grey field.
+* `freeform-maps.md` adds layout-first rules, plain label names and a screenshot-driven check: whole-map light screenshots and 100% crops, layout fixes by moving or resizing boxes or the canvas, and re-shots until the rendering reads clean. The guide drops the 1040 width cap and the fixed edit and shot counts.
+* `sample-topology.html` draws each two-way link as one dashed path with an outward arrowhead at both ends.
+* The style manual, skill, README and requirements point map pages to the screenshot check; flow pages keep their grid, budgets and single-shot repair check.
+
 ## 1.7.3
 
 ### Changes

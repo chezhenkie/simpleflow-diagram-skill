@@ -22,7 +22,7 @@ A diagram page is one HTML file and runs in a browser with no server, network or
 - Seven files: `SKILL.md`, `style-manual.md`, `freeform-maps.md`, `template.html`, `index.html`, `demo.html` and `sample-topology.html`, copied as one folder named `simpleflow`. The folder name must match `name` in `SKILL.md`.
 - An agent that loads skills from a folder, reads those files and writes `.html` in the workspace. Building a page needs no install script, package, compiler or network access.
 - One clone or release zip to obtain the files; after that the skill runs offline.
-- A map page copies `template.html` and follows `freeform-maps.md`; the shell, themes, toolbar and writing rules stay.
+- A map page copies `template.html` and follows `freeform-maps.md`; the shell, themes, toolbar and writing rules stay. The canvas may grow in height or width to fit the system, and several systems on one page may each carry one theme on a grey field.
 - Index pages and embedded pages add no dependency beyond the same seven files and a browser.
 
 ## Verification
@@ -30,5 +30,5 @@ A diagram page is one HTML file and runs in a browser with no server, network or
 - Python 3 for `testing-tools/check.py` and `testing-tools/validate.py`, standard library only.
 - Node on `PATH` for `testing-tools/harness.js`, which `check.py` runs as part of its pass. No npm package or browser driver.
 - A writable checkout: the checker writes probe files to `testing-tools/.artifacts` and removes the folder when the run is clean; a failed run keeps them for inspection.
-- A browser on the machine where the page is read; the workflow opens the page once. The check takes one light screenshot after the read, one confirmation shot after a repair, and a map gets a second edit and a third shot. No PDFs and no theme-by-theme renders.
+- A browser on the machine where the page is read; the workflow opens the page once. A flow page check takes one light screenshot after the read and one confirmation shot after a repair. A map page check inspects whole-map screenshots and 100% crops, fixes layout and re-shoots until clean. No PDFs and no theme-by-theme renders.
 - Run from the repository root with `python testing-tools/check.py`. Failures print as FAIL lines, and the exit status is non-zero.

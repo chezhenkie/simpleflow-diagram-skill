@@ -16,7 +16,7 @@ One self-contained `.html` page per topic, or one page with several diagrams. St
 
 ## freeform map mode
 
-A map page starts from `template.html` and drops the flow grid. Use it when the subject is a system rather than a sequence: stacks or zones inside a host, a runtime container inside its stack, components side by side, a core with its clients. The map is judged by its topology, so the layout may take the room the system needs; the writing rules below still hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout rules, manual section 15 holds the runtime container and label box rules, and [sample-topology.html](sample-topology.html) is the filled reference.
+A map page starts from `template.html` and drops the flow grid. Use it when the subject is a system rather than a sequence: stacks or zones inside a host, a runtime container inside its stack, components side by side, a core with its clients. The map is judged by its topology, so the canvas takes the room the subject needs: spread out in height first, widen when columns need it, and use a larger board for a combined systems map or a video or presentation frame. Several systems on one page may each carry one theme from the nine on a grey field. The writing rules below hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout, theme and check rules, manual section 15 holds the runtime container and label box rules, and [sample-topology.html](sample-topology.html) is the filled reference.
 
 ## Goals
 
@@ -50,7 +50,7 @@ The page copy follows these writing rules: the subtitle, the group names, the en
 4. Keep the grid in manual section 5: main column, pitch, card heights, tag, side boxes, split row and merge.
 5. Fill text within the manual section 6 budgets, written three characters under each limit.
 6. Mark one focus card and zero to two accent connectors per diagram. Solid for the main path, dashed for side channels, dotted for returns.
-7. Check the written part by reading it once, by eye, against the manual section 12 checklist; manual section 11 holds the check rules. On a page that already holds a diagram, read only the new section. Take one light screenshot with `?mode=light` after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives it is named in the reply to the user; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md, which allows a second edit and a third shot. Open the page once when it is done; if it is already open, let the user refresh.
+7. Check the written part by reading it once, by eye, against the manual section 12 checklist; manual section 11 holds the check rules. On a page that already holds a diagram, read only the new section. Take one light screenshot with `?mode=light` after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives it is named in the reply to the user; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md: take whole-map screenshots in light mode, inspect the complete image and 100% crops, fix layout defects by moving or resizing boxes or the canvas, and re-shoot until the rendering reads clean. Open the page once when it is done; if it is already open, let the user refresh.
 8. After the user has viewed the page, ask whether the diagram file can be deleted. Do not delete it unasked.
 
 ## Themes and modes
@@ -70,7 +70,7 @@ The page copy follows these writing rules: the subtitle, the group names, the en
 - Toolbar: fixed, 24 px high, page background fill, no divider. Back button with a thin left arrow and lowercase `go back` at the left end, disabled until the tab has an earlier page; the other controls right aligned: print toggle labelled `print friendly`, mode switch, the `dark theme` and `light theme` menus, and the brightness and saturation sliders. Native controls, keyboard operable, labeled.
 - Colors only through `var(--...)`. Tokens live on `:root`; the print override comes last.
 - Marker ids unique per page, prefixed by section. Pair each line class with the matching arrowhead.
-- Open a finished page once for the user. Take one light screenshot after the read with `?mode=light`, fix what it shows in one edit and take one confirmation shot; a map page gets a second edit and a third shot. No theme-by-theme renders, no PDFs; the template is checked in the repository, not on every page.
+- Open a finished page once for the user. On a flow page take one light screenshot after the read with `?mode=light`, fix what it shows in one edit and take one confirmation shot. On a map page follow the Check in freeform-maps.md: the rendered page is the measurement, the whole map and 100% crops are inspected, layout defects are fixed by moving or resizing boxes or the canvas, and the map is re-shot until clean. No theme-by-theme renders, no PDFs; the template is checked in the repository, not on every page.
 
 ## Files
 

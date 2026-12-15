@@ -11,7 +11,7 @@ An agent skill that turns a process into a flow diagram, or a system into a map,
 - Testing: multiple sub-agent runs followed a fixed cycle of run, evaluate, compare, edit, repeat, and the defects became rules, budgets and checklist lines.
 - Diagram size: one main path of up to seven rows, with a fork or side boxes only where needed; a longer flow becomes a second diagram on the same page without reading the template again.
 - Switching themes: light, dark and print friendly are one click away, and the choice carries into linked pages.
-- Checks: one light screenshot after the read for both modes, plus one confirmation shot after a repair; a map gets a second edit and a third shot; no PDFs and no renders per theme.
+- Checks: on a flow page one light screenshot after the read, plus one confirmation shot after a repair; a map page is checked from whole-map screenshots and 100% crops, fixing the layout and re-shooting until the spacing reads clean; no PDFs and no renders per theme.
 
 ## Readability and colour vision
 
@@ -86,7 +86,7 @@ Codex scans `.agents/skills` from the current folder up to the repository root. 
 
 ## Use
 
-Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout rules, manual section 15 holds the runtime container and small label box rules, and `agent-skill/sample-topology.html` is the filled reference.
+Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout, canvas and screenshot check rules, manual section 15 holds the runtime container and small label box rules, and `agent-skill/sample-topology.html` is the filled reference.
 
 For an index of several pages and documents, the agent copies `agent-skill/index.html` and fills the page sections and the document tables; manual section 14 covers the glyph rules, the group split and the budgets.
 
@@ -131,7 +131,7 @@ The script checks ASCII and LF endings, the theme table, SVG geometry, that the 
 ## Limits
 
 - One main path per diagram, up to seven rows. A decision may fork into two cards on one row. Split longer flows into sections.
-- One theme per page and no colors of the agent's own. The reader picks from nine installed themes. The choice travels in the links, so an index and its pages open on the same one.
+- One theme per page and no colors of the agent's own. The reader picks from nine installed themes. The choice travels in the links, so an index and its pages open on the same one. A freeform map page with several systems may give each system one theme on a grey field.
 - ASCII only, inline SVG, no external assets.
 - Text budgets are fixed; cut text or split the step when it does not fit.
 - An index lists pages; it is not a dashboard and carries no counts or status.

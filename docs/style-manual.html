@@ -211,6 +211,7 @@ h2{font-size:26px;font-weight:400;color:var(--page-ink);margin:56px 0 6px;letter
 h2 .num{font-family:var(--font-ui);font-size:14px;color:var(--accent);vertical-align:super;margin-right:8px;transition:color .25s}
 h2+.rule{height:1px;background:var(--page-line);margin:0 0 22px;transition:background .25s}
 h3{font-weight:600;color:var(--page-ink);font-size:19px;margin:26px 0 6px;transition:color .25s}
+h1,h2,h3,h4,h5,h6{scroll-margin-top:36px}
 p{margin:0 0 16px}
 em{font-family:var(--font-serif);color:var(--accent);transition:color .25s}
 strong{color:var(--accent);font-weight:600;transition:color .25s}
@@ -320,20 +321,20 @@ pre code{background:none;color:inherit;border:0;padding:0}
 </div>
 <div class="wrap">
   <header>
-    <h1>Flow diagram style manual</h1>
+    <h1 id="flow-diagram-style-manual">Flow diagram style manual</h1>
   </header>
   <main>
 <p>Specsheet for hand-written, single-file flow diagrams with a small toolbar for mode, theme and print. One vertical main path, optional side blocks, one theme for the page, no external dependencies. The template is copied, not rebuilt; the written part stays small because the grid, the type scale, the themes and the budgets are fixed.</p>
-<h2><span class="num">1</span>1. File contract</h2>
+<h2 id="1-file-contract"><span class="num">1</span>1. File contract</h2>
 <div class="rule"></div>
 <ul>
 <li>One <code>.html</code> file per topic, <code>&lt;topic&gt;-flow.html</code>, copied from <code>template.html</code>.</li>
 <li>UTF-8, printable ASCII only. No typographic quotes, dashes, arrows or bullets.</li>
 <li>Inline scripts limited to the toolbar and its initial mode. No external CSS, fonts, images or icon sets. Must open from <code>file://</code>.</li>
 <li>Light and dark from the toolbar switch, initial state from <code>prefers-color-scheme</code>; two menus pick a theme per mode; print is a separate toggle.</li>
-<li>One <code>&lt;main&gt;</code> wrapper, max width 1080 px, centered; one <code>&lt;h1&gt;</code>, one <code>.sub</code>, one or more <code>&lt;section&gt;</code> blocks, then an empty <code>&lt;footer&gt;</code> that draws the closing rule. Footer text is optional. The SVG scales with the page, no fixed width or height attributes.</li>
+<li>One <code>&lt;main&gt;</code> wrapper, max width 1080 px, centered; one <code>&lt;h1&gt;</code>, one <code>.sub</code>, one or more <code>&lt;section&gt;</code> blocks, then an empty <code>&lt;footer&gt;</code> that draws the closing rule. Footer text is optional. The SVG scales with the page, no fixed width or height attributes. A map page may widen <code>main</code> to match its viewBox; <code>freeform-maps.md</code> holds that rule.</li>
 </ul>
-<h2><span class="num">2</span>2. Page order</h2>
+<h2 id="2-page-order"><span class="num">2</span>2. Page order</h2>
 <div class="rule"></div>
 <pre><code>div#tb          fixed 24px toolbar: back, print toggle, mode switch, dark theme, light theme
 h1              page title, 22px, console font
@@ -344,7 +345,7 @@ section
   svg           the diagram, viewBox 0 0 1040 H
 section         optional further diagrams, same shape
 footer          empty, draws the closing rule; text is optional</code></pre>
-<h2><span class="num">3</span>3. Theme</h2>
+<h2 id="3-theme"><span class="num">3</span>3. Theme</h2>
 <div class="rule"></div>
 <p>A theme is six values: <code>bg</code> page, <code>card</code> card and tag fill, <code>ink</code> page text and card titles, <code>muted</code> descriptions, captions, connectors, footer and toolbar ink, <code>line</code> card and tag borders and toolbar lines, <code>accent</code> title rule, focus border and action arrow.</p>
 <p>Nine themes ship in the template: five dark and four light. Dark: <code>harbor</code>, <code>github</code>, <code>solarized</code>, <code>oledblack</code>, <code>ayu</code>. Light: <code>vercel</code>, <code>tokyonight</code>, <code>cursor</code>, <code>orng</code>. Light opens on <code>vercel</code>, dark on <code>harbor</code>.</p>
@@ -352,15 +353,15 @@ footer          empty, draws the closing rule; text is optional</code></pre>
 <p>Five mark pairs keep a small shortfall under colour-vision simulation and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.</p>
 <ul>
 <li>The agent does not pick, mix or author colors. The theme script in <code>template.html</code> writes the six values as CSS custom properties.</li>
-<li>A diagram carries no colors of its own: no class on a section, no per-section token block, no inline <code>fill</code> or <code>stroke</code> with a color value.</li>
+<li>A diagram carries no colors of its own: no class on a section, no per-section token block, no inline <code>fill</code> or <code>stroke</code> with a color value. A freeform map page with several systems may scope one theme&#39;s six values per system wrapper; <code>freeform-maps.md</code> holds that exception.</li>
 <li>The h1 and h2 titles are lowercase in a console font, in the page ink. The h2 carries a 2 px accent rule under it, left aligned and at least 360 px wide, so a short title and a long title share the same edge.</li>
-<li>One theme per page; two diagrams use the same tokens and contrast comes from layout and copy.</li>
+<li>One theme per page; two diagrams use the same tokens and contrast comes from layout and copy. A freeform map page with several systems may give each system one theme on a shared grey field; <code>freeform-maps.md</code> holds that rule.</li>
 <li>Print is a separate state with fixed tokens: white page, black ink, <code>#333333</code> muted, <code>#9a9a9a</code> line, black accent, and the same console titles with the accents in black.</li>
 </ul>
-<h2><span class="num">4</span>4. Type scale</h2>
+<h2 id="4-type-scale"><span class="num">4</span>4. Type scale</h2>
 <div class="rule"></div>
 <p>Class sizes: h1 22/600, <code>.sub</code> 13, h2 15/600; the h1 and h2 use <code>ui-monospace, &quot;Cascadia Mono&quot;, Consolas, &quot;Courier New&quot;, monospace</code>, <code>.note</code> 13, <code>.t</code> 14.5/600, <code>.d</code> 12.5, <code>.cap</code> 11.5, <code>.side</code> 11.5, footer 12. Body stack <code>&quot;Segoe UI&quot;, system-ui, -apple-system, sans-serif</code>, 15px/1.45. The budgets leave 10 percent headroom for wider fallback fonts; a size change invalidates them.</p>
-<h2><span class="num">5</span>5. Grid</h2>
+<h2 id="5-grid"><span class="num">5</span>5. Grid</h2>
 <div class="rule"></div>
 <p>Coordinates are integers in a <code>1040 x H</code> viewBox.</p>
 <table><thead><tr><th>element</th><th>x</th><th>width</th><th>notes</th></tr></thead><tbody>
@@ -398,7 +399,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>Tag text: <code>y+17</code>.</li>
 </ul>
 <p>Do not change the 108 pitch. If a card needs more text, cut the text or split the step. A diagram carries up to seven main rows; the tag and side boxes do not count, and a longer path becomes two sections.</p>
-<h2><span class="num">6</span>6. Card anatomy</h2>
+<h2 id="6-card-anatomy"><span class="num">6</span>6. Card anatomy</h2>
 <div class="rule"></div>
 <p>A card is <code>&lt;rect class=&quot;card&quot;&gt;</code> or <code>&lt;rect class=&quot;focus&quot;&gt;</code> with <code>rx=&quot;3&quot;</code>, plus <code>.t</code>: 1 to 4 words, sentence case, the actor or stage, no punctuation and no verbs in title case; and <code>.d</code>: the concrete mechanism, with real flags, endpoints, file names, sizes, no marketing, no restatement of the title, no trailing period. A 70-high card takes two description lines, a 90/100-high side card three. <code>focus</code> marks the component that does the work or coordinates the branch; one per diagram, with a 2 px accent border against 1.2 for a card.</p>
 <p>Text limits, per line:</p>
@@ -413,7 +414,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <tr><td>tag line</td><td>434</td><td>86</td><td>78</td></tr>
 </tbody></table>
 <p>SVG text does not wrap; an overlong line runs into the border. Every line is written three characters under its budget: main 62, split 25, side 25 or 23, title 21, caption 39 or 15, tag 75. The table keeps the hard limits, and a line that just fits is a rewrite. The title budget is 24 on every card; a 470 main card has more room but keeps the same limit.</p>
-<h2><span class="num">7</span>7. Connectors</h2>
+<h2 id="7-connectors"><span class="num">7</span>7. Connectors</h2>
 <div class="rule"></div>
 <p>Solid arrows connect consecutive main cards. The caption states the condition, protocol or payload that crosses the boundary, and does not repeat either card title.</p>
 <pre><code class="language-html">&lt;line class=&quot;arrow&quot; x1=&quot;535&quot; y1=&quot;100&quot; x2=&quot;535&quot; y2=&quot;128&quot; marker-end=&quot;url(#flowHead)&quot;/&gt;
@@ -436,7 +437,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
     &lt;path d=&quot;M 0 0 L 10 5 L 0 10 z&quot; fill=&quot;var(--accent)&quot;/&gt;
   &lt;/marker&gt;
 &lt;/defs&gt;</code></pre>
-<h2><span class="num">8</span>8. Branch and loop patterns</h2>
+<h2 id="8-branch-and-loop-patterns"><span class="num">8</span>8. Branch and loop patterns</h2>
 <div class="rule"></div>
 <p>Side input, dashed into the main column: <code>&lt;path class=&quot;dash&quot; d=&quot;M 250 173 H 290&quot; marker-end=&quot;url(#flowHead)&quot;/&gt;</code></p>
 <p>Side output: <code>&lt;path class=&quot;dash&quot; d=&quot;M 770 399 H 796&quot; marker-end=&quot;url(#flowHead)&quot;/&gt;</code></p>
@@ -478,7 +479,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>A side box may sit on a split row, one per side: the left box feeds the left card, the right box the right card.</li>
 <li>Split arrows stay muted, and take the accent only when the focus card is the decision and one branch is the main action.</li>
 </ul>
-<h2><span class="num">9</span>9. Section copy</h2>
+<h2 id="9-section-copy"><span class="num">9</span>9. Section copy</h2>
 <div class="rule"></div>
 <ul>
 <li>h2 pattern: <code>subject: outcome</code>, lowercase, as in <code>video download: url to file</code>.</li>
@@ -489,7 +490,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>A planned step is marked planned; a proposed or rejected shape is a separate section marked not adopted, never a step in the current path.</li>
 <li>The copy follows the writing rules in SKILL.md; keys and literal input render in straight single quotes: &#39;s&#39;, &#39;0&#39;, &#39;ready&#39;.</li>
 </ul>
-<h2><span class="num">10</span>10. Diagram body</h2>
+<h2 id="10-diagram-body"><span class="num">10</span>10. Diagram body</h2>
 <div class="rule"></div>
 <p>Start from <code>template.html</code>: theme tokens, toolbar, theme script, toolbar script and print rules. The block below is one section body for the diagram area; repeat it per diagram. No class on the section.</p>
 <pre><code class="language-html">&lt;section&gt;
@@ -532,11 +533,11 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 &lt;/section&gt;</code></pre>
 <p>For a decision, replace one row with a split row: two 222 cards at x=300 and x=548, two arrows at 411 and 659, captions at 425 and 673 of 18 characters. Section 8 holds the rules.</p>
 <p>Below the last diagram the page has free space. Fill it only when the content needs it: a table, two tables side by side, a paragraph with its own header, an inline chart, or any mix. The only constraint is the content width; there is no class set and no further rule. <code>docs/sample-build-release.html</code> is one use.</p>
-<h2><span class="num">11</span>11. Validation</h2>
+<h2 id="11-validation"><span class="num">11</span>11. Validation</h2>
 <div class="rule"></div>
-<p>The page is right when it follows the numbers in sections 5 to 8 and keeps <code>template.html</code> unchanged: head script, token block, toolbar, toolbar script and print rules. Check the written part by reading it once, by eye: geometry, arrows and captions, text baselines and budgets, the tag and viewBox height, the focus and accents, the loop lanes and the marker ids. Do not count, grep, diff or hash the page with commands, and do not compare it against the template; a check is a read, not a measurement. A diagram added to a page that already holds one needs only its own section checked. Take one light screenshot with <code>?mode=light</code> after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives that edit is named in the reply to the user rather than chased in another pass; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md, which allows a second edit and a third shot.</p>
+<p>The page is right when it follows the numbers in sections 5 to 8 and keeps <code>template.html</code> unchanged: head script, token block, toolbar, toolbar script and print rules. Check the written part by reading it once, by eye: geometry, arrows and captions, text baselines and budgets, the tag and viewBox height, the focus and accents, the loop lanes and the marker ids. Do not count, grep, diff or hash the page with commands, and do not compare it against the template; a check is a read, not a measurement. A diagram added to a page that already holds one needs only its own section checked. Take one light screenshot with <code>?mode=light</code> after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives that edit is named in the reply to the user rather than chased in another pass; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md, which checks the rendered map from whole-map screenshots and fixes layout defects by moving or resizing boxes or the canvas.</p>
 <p>The template, the toolbar, the themes and the print view are fixed and checked once in the repository. Do not re-check them per page and make no PDFs or theme-by-theme renders; the page check is the read and the one light screenshot described above. Open the finished page once for the user; the user&#39;s eye is the last check.</p>
-<h2><span class="num">12</span>12. Checklist</h2>
+<h2 id="12-checklist"><span class="num">12</span>12. Checklist</h2>
 <div class="rule"></div>
 <ul>
 <li>[ ] ASCII only, LF endings, straight quotes, hyphen for dashes.</li>
@@ -554,7 +555,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>[ ] One theme for the page, no section class, no per-diagram colors; two inline scripts, template copied byte for byte; no external assets, network URLs or storage.</li>
 <li>[ ] Written part checked by reading; one light shot after the read, one repair edit and one confirmation shot; the page opened once for the user; no per-page theme, menu or print pass.</li>
 </ul>
-<h2><span class="num">13</span>13. Toolbar and modes</h2>
+<h2 id="13-toolbar-and-modes"><span class="num">13</span>13. Toolbar and modes</h2>
 <div class="rule"></div>
 <p><code>demo.html</code> is the reference implementation. Copy its toolbar, token blocks and scripts; do not invent a second control style.</p>
 <ul>
@@ -574,7 +575,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>One inline head script sets the initial <code>data-theme</code> before paint; one script before <code>&lt;/body&gt;</code> holds the theme table, builds the menus, applies the theme and follows OS changes.</li>
 <li>A link to a local <code>.html</code> page carries the reader&#39;s state. The toolbar script writes <code>?mode=...&amp;dark=...&amp;light=...&amp;via=1</code> into every local page link on load and after each pick, and reads those values on load. The query carries the mode and two names, never the six values; each page resolves them through its own theme table, so pages from different projects can keep the same names with different palettes. A page opened from an index therefore keeps the mode and both theme choices. The <code>via=1</code> marker records that the page arrived through a generated link and is what the back button reads on a local file in Firefox. A user change rewrites the current history entry with the same query and keeps the marker through <code>history.replaceState</code>, so browser Back and a reload keep the pick. No storage; a link with no query opens on the OS mode and the default choices.</li>
 </ul>
-<h2><span class="num">14</span>14. Index pages</h2>
+<h2 id="14-index-pages"><span class="num">14</span>14. Index pages</h2>
 <div class="rule"></div>
 <p>A set of finished diagram pages and documents may open on one index page. It is a separate page type: copy <code>index.html</code> instead of <code>template.html</code>. Sections 1 to 13 keep their rules for the diagram pages the index links; this chapter covers the index itself.</p>
 <p>Order: toolbar, h1, <code>.sub</code>, one or more page sections, zero or more document sections, then an empty footer that draws the closing rule. The subtitle is one sentence at 15 px on the muted ink, larger than the diagram page subtitle; it names the set and its reach and is the only intro. No second note sits under it.</p>
@@ -599,7 +600,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>The entries, glyphs and names are checked by reading against the bounds above. The template is fixed and checked in the repository; do not re-test the toolbar, both modes or print on the index. Open the index once for the user.</li>
 <li>Limits: an index lists pages; it does not explain them. No counts, badges, status rows or diagrams inside a glyph.</li>
 </ul>
-<h3>Embedding a page</h3>
+<h3 id="embedding-a-page">Embedding a page</h3>
 <p>A finished diagram page can sit inside another HTML page, toolbar and theme included, as one iframe with no second copy. Place the line at the end of the host content, just before <code>&lt;/main&gt;</code>:</p>
 <pre><code class="language-html">&lt;iframe src=&quot;sample-one-diagram.html&quot; title=&quot;DNS lookup flow&quot; style=&quot;width:100%;height:1020px;border:1px solid #9a9a9a;margin-top:18px&quot;&gt;&lt;/iframe&gt;</code></pre>
 <ul>
@@ -608,7 +609,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <li>The box keeps the page&#39;s own toolbar and theme. The host&#39;s mode is not pushed into it, and the toolbar scrolls with the box, not the window.</li>
 <li>A host rebuilt from Markdown loses the line, so it is added again after conversion. No print variant and no second copy.</li>
 </ul>
-<h2><span class="num">15</span>15. Runtime containers and label boxes</h2>
+<h2 id="15-runtime-containers-and-label-boxes"><span class="num">15</span>15. Runtime containers and label boxes</h2>
 <div class="rule"></div>
 <p>These rules apply to a flow page or a map page when the element appears. A flow page keeps its grid; a map page places the elements freely and the map guide covers the placement.</p>
 <p>A stack is a large solid card that groups parts; it is not a runtime container. A runtime container is the Docker or Podman container that runs the workload.</p>
@@ -627,7 +628,7 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 </tbody></table>
 <ul>
 <li>Every small label box is lower case, including acronyms and product names. Card titles and descriptions keep their normal spelling.</li>
-<li>Size the box from the text: a top-edge label is text width plus 24, an inline label text width plus 16, and a technology badge is the fixed 26 x 16 shape with a short label such as <code>js</code>. At the 11.5 px label size, estimate 6 px per character plus the insets, then measure.</li>
+<li>Size the box from the text: a top-edge label is text width plus 24, an inline label text width plus 16, and a technology badge is the fixed 26 x 16 shape with a short label such as <code>js</code>. At the 11.5 px label size, take the text width from the browser rendering and add the insets; check the fit on the screenshot and widen the box or parent when the text outgrows it.</li>
 <li>The box also keeps its left and right inset from the parent card: 12 px for a 26 px top-edge label and 8 px for a 22 px inline label. A label box flush with the parent&#39;s side is a defect. If the text does not fit inside the parent width minus twice the inset, widen the parent or shorten the label; never push the box to the edge.</li>
 <li>Keep one line. If it does not fit, widen the box or cut a word; never shrink the text, add an ellipsis or let the label leave its parent.</li>
 <li>A top-edge label carries the product and stack, or the stack name: <code>product   stack</code> with three spaces. A focus card label follows the same rule. An inline label carries one fact: a version, runtime, state or count. A badge names one technology.</li>

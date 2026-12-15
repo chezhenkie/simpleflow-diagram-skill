@@ -63,6 +63,8 @@ skill = text("agent-skill/SKILL.md")
 man = text("agent-skill/style-manual.md")
 cl = text("CHANGELOG.md")
 rd = text("README.md")
+fm = text("agent-skill/freeform-maps.md")
+topo = text("agent-skill/sample-topology.html")
 pages = text("docs/demo.html")
 
 # Page structure
@@ -659,6 +661,30 @@ for name in DARK + LIGHT:
     if name != "vercel":
         check("`" + name + "`" in man, "manual names " + name)
 
+# Freeform map guide
+check("plan the parts" in fm.lower() and "layout follows the system" in fm.lower(),
+      "map layout-first rule")
+check("spread the layout out in height" in fm.lower() and "6000 x 6000" in fm
+      and "4k or 8k" in fm.lower(), "map canvas freedom")
+check("max-width to the viewbox width plus 40 px" in fm.lower() and "1:1" in fm,
+      "map wider page rule")
+check("several environments on one page" in fm.lower() and "neutral grey field" in fm.lower()
+      and "one theme stays whole" in fm.lower(), "map per-system theme example")
+check("do not work out spacing on paper or build a number table" in fm.lower(),
+      "map visual check rule")
+check("take a close view at 100%" in fm.lower() and "restructure it" in fm.lower(),
+      "map screenshot loop")
+check("gatehouse commands" in fm and "root folders" in fm and "<verb>" in fm,
+      "map plain label names")
+check("a connector starts and ends on a box border" in fm.lower()
+      and "auto-start-reverse" in fm, "map connector rules")
+check("second edit" not in fm.lower() and "third shot" not in fm.lower(),
+      "map guide drops old shot cap")
+check("tpBoth" in topo and topo.count('marker-start="url(#tpBoth)"') == 2
+      and 'orient="auto-start-reverse"' in topo, "sample topology two-way links")
+check(read("docs/sample-topology.html") == read("agent-skill/sample-topology.html"),
+      "pages sample topology matches source")
+
 # Page validator
 check("800 px" not in man.lower() and "800 px" not in low, "no 800 px check")
 check(not os.path.exists("agent-skill/validate.py"), "validator outside the payload")
@@ -684,7 +710,7 @@ check(r.returncode == 1 and "main row" in r.stdout, "validator catches an off-gr
 
 # Changelog
 versions = re.findall(r"^## (\d+\.\d+\.\d+)$", cl, re.M)
-check(versions == ["1.7.3", "1.7.2", "1.7.1", "1.7.0", "1.6.1", "1.6.0", "1.5.2", "1.5.1", "1.5.0", "1.4.0", "1.3.7", "1.3.6", "1.3.5", "1.3.4", "1.3.3", "1.3.2", "1.3.1", "1.3.0", "1.2.0", "1.1.0", "1.0.0", "0.7.0", "0.6.0", "0.5.0", "0.4.0", "0.3.0", "0.2.0", "0.1.0"],
+check(versions == ["1.8.0", "1.7.3", "1.7.2", "1.7.1", "1.7.0", "1.6.1", "1.6.0", "1.5.2", "1.5.1", "1.5.0", "1.4.0", "1.3.7", "1.3.6", "1.3.5", "1.3.4", "1.3.3", "1.3.2", "1.3.1", "1.3.0", "1.2.0", "1.1.0", "1.0.0", "0.7.0", "0.6.0", "0.5.0", "0.4.0", "0.3.0", "0.2.0", "0.1.0"],
       "changelog versions newest first")
 check(not re.search(r"\b(19|20)\d\d\b", cl), "changelog no dates")
 check(not re.search(r"\bv\d+\.\d+", cl), "changelog bare versions")
