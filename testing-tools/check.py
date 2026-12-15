@@ -583,7 +583,10 @@ check("fill the copy in two edits" in low and "do not edit one section at a time
       and "do not rewrite the whole page" in low, "skill two-edit rule")
 check("## Writing rules" in skill and "Plain English for a competent colleague" in skill
       and "ASCII only: 0x20 to 0x7E" in skill
-      and "Name files, processes, messages and recipients exactly" in skill,
+      and "Name files, processes, messages and recipients exactly" in skill
+      and "Write only what exists, named as it exists" in skill
+      and "700 characters maximum per line" in skill
+      and "No broken paragraphs" in skill,
       "skill writing rules chapter")
 check("## Page types" in skill, "skill page types")
 check("manual section 14" in skill and "index.html" in skill and "iframe" in skill,

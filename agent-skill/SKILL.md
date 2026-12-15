@@ -16,7 +16,8 @@ One self-contained `.html` page per topic, or one page with several diagrams. St
 
 ## freeform map mode
 
-A map page starts from `template.html` and drops the flow grid. Use it when the subject is a system rather than a sequence: stacks or zones inside a host, a runtime container inside its stack, components side by side, a core with its clients. The map is judged by its topology, so the canvas takes the room the subject needs: spread out in height first, widen when columns need it, and use a larger board for a combined systems map or a video or presentation frame. Several systems on one page may each carry one theme from the nine on a grey field. The writing rules below hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout, theme and check rules, manual section 15 holds the runtime container and label box rules, and [sample-topology.html](sample-topology.html) is the filled reference.
+A map page starts from `template.html` and drops the flow grid. Use it when the subject is a system rather than a sequence: stacks or zones inside a host, a runtime container inside its stack, components side by side, a core with its clients. The map is judged by its topology, so the canvas takes the room the subject needs: spread out in height first, widen when columns need it, and use a larger board for a combined systems map or a video or presentation frame. Several systems on one page may each carry one theme from the nine on a grey field.
+The writing rules below hold for every label, note and caption. [freeform-maps.md](freeform-maps.md) carries the layout, theme and check rules, manual section 15 holds the runtime container and label box rules, and [sample-topology.html](sample-topology.html) is the filled reference.
 
 ## Goals
 
@@ -30,17 +31,17 @@ The full contract lives in [style-manual.md](style-manual.md). [demo.html](demo.
 
 ## Writing rules
 
-The page copy follows these writing rules: the subtitle, the group names, the entry names, the document rows and a footer where one is used. They hold for this skill, its manual, the README, the changelog and every page it writes.
+The page copy follows these writing rules: the subtitle, the group names, the entry names, the document rows, the labels and a footer where one is used. They hold for this skill, its manual, the README, the changelog and every page it writes.
 
 - Plain English for a competent colleague: short sentences, concrete verbs, real names. Cut jargon and abstract placeholders such as "the reader", "the parts", "the value" or "the surface".
-- Keep specifications in the specsheet. A README, changelog or release note says what changed and what it lets someone do; it does not repeat the spec.
-- No dates, decision history or version narrative in READMEs, manuals or comparisons. Say what the thing does or what changed.
+- Write only what exists, named as it exists: every noun resolves to a file, field, flag, process, command or person in the source, and every sentence says what that object does. A word with no object behind it is not written.
+- Keep specifications in the specsheet. A changelog says what changed, with no dates, decision history or version narrative. READMEs and manuals say what the thing does.
 - Keep only what is needed: names, paths, flags, counts, behaviour. Length follows the content, not an earlier draft.
 - Every line needs a fact behind it. An empty field is a valid result.
 - Name files, processes, messages and recipients exactly. No taglines, slogans, "X, not Y" contrasts, fragments or sales comparisons.
 - Write full sentences with a subject and a verb. Do not chain verbs without a subject.
-- Do not hard-wrap sentences or paragraphs. In a file, wrap only when a line exceeds 500 characters.
-- ASCII only: 0x20 to 0x7E, newline and tab. Straight quotes, hyphen for dash, no arrows, bullet symbols, box characters or emojis.
+- Files: 700 characters maximum per line, wrapped at a sentence end, else at a comma, semicolon or colon, else at a space. Blank lines separate paragraphs. ASCII only: 0x20 to 0x7E, newline and tab. Straight quotes, hyphen for dash, no arrows, bullet symbols, box characters or emojis.
+- No broken paragraphs.
 
 ## Workflow
 
@@ -50,7 +51,8 @@ The page copy follows these writing rules: the subtitle, the group names, the en
 4. Keep the grid in manual section 5: main column, pitch, card heights, tag, side boxes, split row and merge.
 5. Fill text within the manual section 6 budgets, written three characters under each limit.
 6. Mark one focus card and zero to two accent connectors per diagram. Solid for the main path, dashed for side channels, dotted for returns.
-7. Check the written part by reading it once, by eye, against the manual section 12 checklist; manual section 11 holds the check rules. On a page that already holds a diagram, read only the new section. Take one light screenshot with `?mode=light` after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives it is named in the reply to the user; take one confirmation shot and stop. A map page follows the Check in freeform-maps.md: take whole-map screenshots in light mode, inspect the complete image and 100% crops, fix layout defects by moving or resizing boxes or the canvas, and re-shoot until the rendering reads clean. Open the page once when it is done; if it is already open, let the user refresh.
+7. Check the written part by reading it once, by eye, against the manual section 12 checklist; manual section 11 holds the check rules. On a page that already holds a diagram, read only the new section. Take one light screenshot with `?mode=light` after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives it is named in the reply to the user; take one confirmation shot and stop.
+A map page follows the Check in freeform-maps.md: take whole-map screenshots in light mode, inspect the complete image and 100% crops, fix layout defects by moving or resizing boxes or the canvas, and re-shoot until the rendering reads clean. Open the page once when it is done; if it is already open, let the user refresh.
 8. After the user has viewed the page, ask whether the diagram file can be deleted. Do not delete it unasked.
 
 ## Themes and modes

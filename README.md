@@ -2,7 +2,7 @@
 
 # simpleflow diagram
 
-An agent skill that turns a process into a flow diagram, or a system into a map, on one HTML page. The template already provides everything around the diagram, with nine themes and a print-friendly mode, so a run writes only the diagram content. Seven themes start from a well-known programmer scheme and two are custom; in every case all the colours are retuned and placed for this page, then checked under colour-vision simulation and edited again. The written copy follows one set of writing rules, carried as its own chapter in the skill: plain professional English, short, ASCII only, no manual line breaks.
+An agent skill that turns a process into a flow diagram, or a system into a map, on one HTML page. The template already provides everything around the diagram, with nine themes and a print-friendly mode, so a run writes only the diagram content. Seven themes start from a well-known programmer scheme and two are custom; in every case all the colours are retuned and placed for this page, then checked under colour-vision simulation and edited again. The written copy follows one set of writing rules, carried as its own chapter in the skill: plain professional English, facts behind every line, lines capped at 700 characters and wrapped at sentence ends, ASCII only.
 
 - Speed and token cost: on the same model, a page built freehand takes 4 to 8 times longer, mostly in checks and revisions. The template is read once and copied, so a page adds a few hundred tokens of text and a second diagram needs no extra setup.
 - Optional index page: gathers several finished diagrams and documents onto one page in sections by subject, with each card a glyph and a name. Demo: [GITHUB INDEX PAGE SIMPLE FLOW SKILL](https://chezhenkie.github.io/simpleflow-diagram-skill/).
@@ -28,7 +28,8 @@ Nine themes ship with the template.
 
 ### Shared theme names with the foton converter
 
-The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) is a separate program with the same nine theme names. The names are shared for interoperability: a link carries the mode and both names, and each page resolves them through its own table, so a theme picked in one tool opens in the other. The six values behind a name are tuned and applied for the page itself, and the two toolbars differ: the converter has a serif switch and sets running text, while a diagram page has no font control and carries cards and captions. The two tables stay apart; they are never copied into each other or aligned value by value. One index can list diagram pages and converted markdown pages together.
+The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) is a separate program with the same nine theme names. The names are shared for interoperability: a link carries the mode and both names, and each page resolves them through its own table, so a theme picked in one tool opens in the other. The six values behind a name are tuned and applied for the page itself, and the two toolbars differ: the converter has a serif switch and sets running text, while a diagram page has no font control and carries cards and captions.
+The two tables stay apart; they are never copied into each other or aligned value by value. One index can list diagram pages and converted markdown pages together.
 
 A freeform map page can put several systems on one page, each in one of the nine themes on a shared grey field. The page shell keeps its own theme, and one system never mixes palettes.
 
