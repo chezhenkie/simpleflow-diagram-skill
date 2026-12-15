@@ -2,14 +2,14 @@
 
 # simpleflow diagram
 
-An agent skill that turns a process into a flow diagram, or a system into a map, on one HTML page. The template already provides everything around the diagram, with nine themes and a print-friendly mode, so a run writes only the cards and captions. Seven themes start from a well-known programmer scheme and two are custom; in every case all the colours are retuned and placed for this page, then checked under colour-vision simulation and edited again. The written copy follows one set of writing rules, carried as its own chapter in the skill: plain professional English, short, ASCII only, no manual line breaks.
+An agent skill that turns a process into a flow diagram, or a system into a map, on one HTML page. The template already provides everything around the diagram, with nine themes and a print-friendly mode, so a run writes only the diagram content. Seven themes start from a well-known programmer scheme and two are custom; in every case all the colours are retuned and placed for this page, then checked under colour-vision simulation and edited again. The written copy follows one set of writing rules, carried as its own chapter in the skill: plain professional English, short, ASCII only, no manual line breaks.
 
 - Speed and token cost: on the same model, a page built freehand takes 4 to 8 times longer, mostly in checks and revisions. The template is read once and copied, so a page adds a few hundred tokens of text and a second diagram needs no extra setup.
 - Optional index page: gathers several finished diagrams and documents onto one page in sections by subject, with each card a glyph and a name. Demo: [GITHUB INDEX PAGE SIMPLE FLOW SKILL](https://chezhenkie.github.io/simpleflow-diagram-skill/).
-- Readability: the type scale, spacing and card grid are tuned for reading, and the palettes are tuned for colour-vision impaired readers; dark themes use light grey instead of white text against contrast glare.
-- Consistency: one of nine fixed themes and the same grid on every run, so pages from different models match.
+- Readability: the type scale and spacing are tuned for reading, flow pages share one grid and map pages share the shell and label rules, and the palettes are tuned for colour-vision impaired readers; dark themes use light grey instead of white text against contrast glare.
+- Consistency: one of nine fixed themes and the same shell on every page, with a fixed grid for flows and a freeform canvas for maps, so pages from different models match.
 - Testing: multiple sub-agent runs followed a fixed cycle of run, evaluate, compare, edit, repeat, and the defects became rules, budgets and checklist lines.
-- Diagram size: one main path of up to seven rows, with a fork or side boxes only where needed; a longer flow becomes a second diagram on the same page without reading the template again.
+- Diagram size: a flow has one main path of up to seven rows, with a fork or side boxes only where needed; a longer flow becomes a second diagram on the same page without reading the template again. A map takes the canvas it needs, from a small 1040-wide diagram to a 6000 x 6000 combined systems map or a 4K or 8K board for video and presentations.
 - Switching themes: light, dark and print friendly are one click away, and the choice carries into linked pages.
 - Checks: on a flow page one light screenshot after the read, plus one confirmation shot after a repair; a map page is checked from whole-map screenshots and 100% crops, fixing the layout and re-shooting until the spacing reads clean; no PDFs and no renders per theme.
 
@@ -29,6 +29,8 @@ Nine themes ship with the template.
 ### Shared theme names with the foton converter
 
 The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) is a separate program with the same nine theme names. The names are shared for interoperability: a link carries the mode and both names, and each page resolves them through its own table, so a theme picked in one tool opens in the other. The six values behind a name are tuned and applied for the page itself, and the two toolbars differ: the converter has a serif switch and sets running text, while a diagram page has no font control and carries cards and captions. The two tables stay apart; they are never copied into each other or aligned value by value. One index can list diagram pages and converted markdown pages together.
+
+A freeform map page can put several systems on one page, each in one of the nine themes on a shared grey field. The page shell keeps its own theme, and one system never mixes palettes.
 
 ## Sample page
 
@@ -86,7 +88,7 @@ Codex scans `.agents/skills` from the current folder up to the repository root. 
 
 ## Use
 
-Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout, canvas and screenshot check rules, manual section 15 holds the runtime container and small label box rules, and `agent-skill/sample-topology.html` is the filled reference.
+Ask for a flow diagram in this style. The agent reads `agent-skill/SKILL.md`, copies `agent-skill/template.html`, fills the copy and inserts one section per diagram. The diagram body in `agent-skill/style-manual.md` section 10 is the starting block. For a system map or topology, `agent-skill/freeform-maps.md` holds the layout, canvas, theme and screenshot check rules, manual section 15 holds the runtime container and small label box rules, and `agent-skill/sample-topology.html` is the filled reference. A map spreads out in height before widening, may grow into a large combined systems board, and may give each system on one page its own theme on a grey field.
 
 For an index of several pages and documents, the agent copies `agent-skill/index.html` and fills the page sections and the document tables; manual section 14 covers the glyph rules, the group split and the budgets.
 
@@ -111,7 +113,7 @@ Example request: `Draw the request path as a flow diagram in the house style.`
 | `agent-skill/template.html` | Starting page to copy; marked space for the diagram |
 | `agent-skill/index.html` | Starting page for an index; sectioned groups of link cards and document tables |
 | `agent-skill/demo.html` | Filled reference page: card payment flow with a side channel, a split and a return |
-| `agent-skill/freeform-maps.md` | Freeform map mode layout, copy and check rules |
+| `agent-skill/freeform-maps.md` | Freeform map mode layout, canvas, theme, copy and screenshot check rules |
 | `agent-skill/sample-topology.html` | Filled map reference with a system map and a parts table |
 | `agent-skill/style-manual.md` | Theme rules, grid, type scale, card anatomy, connectors, runtime containers, label boxes, validation |
 | `testing-tools/` | Static checks, page validator and toolbar test |
@@ -126,14 +128,14 @@ Run from the repo root:
 python testing-tools/check.py
 ```
 
-The script checks ASCII and LF endings, the theme table, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
+The script runs 483 static checks and covers ASCII and LF endings, the theme table, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
 
 ## Limits
 
-- One main path per diagram, up to seven rows. A decision may fork into two cards on one row. Split longer flows into sections.
-- One theme per page and no colors of the agent's own. The reader picks from nine installed themes. The choice travels in the links, so an index and its pages open on the same one. A freeform map page with several systems may give each system one theme on a grey field.
+- Flow pages: one main path per diagram, up to seven rows. A decision may fork into two cards on one row. Split longer flows into sections; text budgets are fixed, so cut text or split the step when it does not fit.
+- Map pages: the canvas is free within the shell. Spread out in height before widening, use a larger board for combined systems or presentation frames, and keep text inside its boxes.
+- Themes: one theme per page and no colors of the agent's own. The reader picks from nine installed themes. The choice travels in the links, so an index and its pages open on the same one. A freeform map page with several systems may give each system one theme on a grey field.
 - ASCII only, inline SVG, no external assets.
-- Text budgets are fixed; cut text or split the step when it does not fit.
 - An index lists pages; it is not a dashboard and carries no counts or status.
 
 ## License

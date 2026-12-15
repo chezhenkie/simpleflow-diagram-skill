@@ -75,7 +75,7 @@ The page copy follows these writing rules: the subtitle, the group names, the en
 ## Files
 
 - `style-manual.md`: file contract, theme rules, type scale, grid, card anatomy, connectors, branch and loop patterns, diagram body, validation, checklist, toolbar rules, index pages and embeds.
-- `freeform-maps.md`: freeform map layout, copy and check rules.
+- `freeform-maps.md`: freeform map layout, canvas, theme, copy and screenshot check rules.
 - `template.html`: page template to copy; theme table, toolbar, print rules and one marked space for the diagram, no diagram content.
 - `index.html`: index template to copy; grid of link cards with inline glyphs, documents table, same toolbar. Fill the marked copy spaces.
 - `demo.html`: filled reference page with the toolbar, one card payment diagram and the print theme.

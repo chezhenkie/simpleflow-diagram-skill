@@ -1,6 +1,6 @@
 # Requirements
 
-A diagram page is one HTML file and runs in a browser with no server, network or build step. The behaviour contract is `agent-skill/style-manual.md`; this page covers what a host and the repository checks need.
+A diagram page is one HTML file and runs in a browser with no server, network or build step. The behaviour contract is `agent-skill/style-manual.md` for flow pages; `agent-skill/freeform-maps.md` adds the map layout, canvas, theme and screenshot check rules. This page covers what a host and the repository checks need.
 
 ## Host
 

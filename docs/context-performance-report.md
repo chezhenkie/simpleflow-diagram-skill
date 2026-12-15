@@ -2,7 +2,7 @@
 
 ## Summary
 
-Nine runs on the current skill, all with a bare task prompt and Windows Firefox: five build one DNS diagram on a page, four build three diagrams on one page. A one-diagram page takes 98.5 s, 9.4 turns and 41,642 end context, with 5 of 5 pages passing the validator. A three-diagram page takes 125.3 s, 11.5 turns and 48,732 end context, 4 of 4 passing. Two extra diagrams add 26.8 s, 2.1 turns and 7,089 context, so end context grows 17 percent while wall time grows 27 percent and a diagram costs 41.8 s instead of 98.5 s.
+Nine runs on the five-file skill at the time of the test, all with a bare task prompt and Windows Firefox: five build one DNS diagram on a page, four build three diagrams on one page. A one-diagram page takes 98.5 s, 9.4 turns and 41,642 end context, with 5 of 5 pages passing the validator. A three-diagram page takes 125.3 s, 11.5 turns and 48,732 end context, 4 of 4 passing. Two extra diagrams add 26.8 s, 2.1 turns and 7,089 context, so end context grows 17 percent while wall time grows 27 percent and a diagram costs 41.8 s instead of 98.5 s.
 
 End context is the figure the agent interface shows in its footer: the input plus the cached prefix of the last request. It stays between 38 and 56k in every run, 4 to 6 percent of a million-token window.
 
@@ -57,8 +57,8 @@ The 4 of 4 result follows the merge rule, the three-character budget margin and 
 
 ## Final state
 
-- Skill: five files, no executable, no runtime, installed copy matching the repository.
-- Static checks: 397, zero failures. Toolbar harness: ok. Demo validator: 245, zero failures.
+- Skill at the time of the runs: five files, no executable, no runtime, installed copy matching the repository. The current skill has seven files and includes freeform map mode.
+- Static checks at the time of the runs: 397, zero failures. Toolbar harness: ok. Demo validator: 245, zero failures. The current repository has 483 static checks and 251 demo validator checks.
 - Nine test pages passed; the run before the merge and margin rules had two failures of four.
 - No per-page browser pass. The template is checked in the repository, the written part is read once, the page is opened once.
 - The test pages were removed after the figures were recorded; this report is the record.
@@ -69,7 +69,7 @@ The 4 of 4 result follows the merge rule, the three-character budget margin and 
 - The three-diagram arm has no fresh-page comparison inside this round; the marginal figures come from the two means.
 - End context is the last request's prompt, not the sum of every turn; the two are kept apart.
 - The validator is a maintainer tool; the skill neither reads nor runs it.
-- The 360 px toolbar and the head-script theme application remain open template findings, as do the text contrast shortfalls against the accepted mark deviations.
+- The 360 px toolbar and the head-script theme application were open template findings at the time of the runs, as were the text contrast shortfalls against the accepted mark deviations.
 
 ## One run
 

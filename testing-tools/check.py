@@ -388,6 +388,8 @@ check(live.count('<nav class="grid" aria-label="sample diagrams">') == 1
       and live.count('<section aria-labelledby="skill-files">') == 1
       and live.count('<section aria-labelledby="other-docs">') == 1, "pages index four sections")
 check(live.count('class="entry"') == 4 and live.count('class="glyph"') == 4, "pages index four entries")
+check("card payment flow" in live and "DNS lookup flow" in live and "Herdr topology map" in live,
+      "pages index card names state subjects")
 check(live.count('class="hot"') == 4, "pages index four accent glyph paths")
 check(live.count('class="docs"') == 2 and ">Document<" in live and ">Covers<" in live,
       "pages index two document tables")
@@ -753,6 +755,10 @@ check("colour-vision impaired" in rd and "a few hundred tokens" in rd and "seven
 check("gathers several finished diagrams and documents onto one page" in rd
       and rd.count("- Optional index page:") == 1, "readme index bullet")
 check("one of nine fixed themes" in rd and "nine installed themes" in rd, "readme theme count")
+check("a map takes the canvas it needs" in rd.lower() and "6000 x 6000" in rd
+      and "each in one of the nine themes on a shared grey field" in rd.lower()
+      and "layout, canvas, theme and screenshot check rules" in rd.lower(),
+      "readme map canvas, themes and check rules")
 check("## Readability and colour vision" in rd
       and "color-vision-audit-comparison.html" in rd
       and "color-vision-audit.html" not in rd,

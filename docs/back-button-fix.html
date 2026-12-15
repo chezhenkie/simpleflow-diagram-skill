@@ -211,6 +211,7 @@ h2{font-size:26px;font-weight:400;color:var(--page-ink);margin:56px 0 6px;letter
 h2 .num{font-family:var(--font-ui);font-size:14px;color:var(--accent);vertical-align:super;margin-right:8px;transition:color .25s}
 h2+.rule{height:1px;background:var(--page-line);margin:0 0 22px;transition:background .25s}
 h3{font-weight:600;color:var(--page-ink);font-size:19px;margin:26px 0 6px;transition:color .25s}
+h1,h2,h3,h4,h5,h6{scroll-margin-top:36px}
 p{margin:0 0 16px}
 em{font-family:var(--font-serif);color:var(--accent);transition:color .25s}
 strong{color:var(--accent);font-weight:600;transition:color .25s}
@@ -320,20 +321,20 @@ pre code{background:none;color:inherit;border:0;padding:0}
 </div>
 <div class="wrap">
   <header>
-    <h1>Toolbar back button</h1>
+    <h1 id="toolbar-back-button">Toolbar back button</h1>
   </header>
   <main>
 <p>The toolbar starts with a back button that returns to the page which linked here and is disabled when the tab has no earlier page. Three signals decide the state: the Navigation API, an arrival marker on generated links, and <code>history.length</code>.</p>
-<h2><span class="num">1</span>History length alone</h2>
+<h2 id="history-length-alone"><span class="num">1</span>History length alone</h2>
 <div class="rule"></div>
 <p><code>history.length</code> counts every entry in the tab: entries behind, entries ahead and entries from child frames. Only 1 proves that nothing is behind. A larger value proves nothing, and after Back to the first entry the length still counts the entry ahead, so the button stays active with no page to return to.</p>
-<h2><span class="num">2</span>The Navigation API</h2>
+<h2 id="the-navigation-api"><span class="num">2</span>The Navigation API</h2>
 <div class="rule"></div>
 <p><code>navigation.canGoBack</code> is exact for same-origin contiguous history and follows every traversal. Firefox gives each <code>file://</code> document its own origin, so a page opened from a local link reports <code>canGoBack</code> false, <code>entries().length</code> 1 and <code>currentEntry.index</code> 0, while <code>history.back()</code> still returns to the linking page. Chromium treats all <code>file:</code> URLs as one origin, so the same read works there.</p>
-<h2><span class="num">3</span>The arrival marker</h2>
+<h2 id="the-arrival-marker"><span class="num">3</span>The arrival marker</h2>
 <div class="rule"></div>
 <p>Every local <code>.html</code> link written by the toolbar carries <code>?mode=...&amp;dark=...&amp;light=...&amp;via=1</code>. The mode and theme names keep the reader&#39;s state; <code>via=1</code> records that the page arrived through a generated link. On a <code>file:</code> page where the API reports no earlier entry, <code>via=1</code> plus a <code>history.length</code> above 1 proves that a Back entry exists. A new tab has <code>via=1</code> but a length of 1, so it stays grey, which is correct for that tab. A theme or mode pick rewrites the current entry and keeps the marker, so a reload and Back keep the state. No storage is used.</p>
-<h2><span class="num">4</span>State by case</h2>
+<h2 id="state-by-case"><span class="num">4</span>State by case</h2>
 <div class="rule"></div>
 <table><thead><tr><th>Case</th><th>Button</th></tr></thead><tbody>
 <tr><td>The Navigation API reports an earlier entry</td><td>active</td></tr>
@@ -343,7 +344,7 @@ pre code{background:none;color:inherit;border:0;padding:0}
 <tr><td>Browser without the Navigation API</td><td>length above 1, with the after-Back false positive</td></tr>
 </tbody></table>
 <p>The click calls <code>history.back()</code>, not <code>navigation.back()</code>, because a Navigation API traversal stays within the same origin and would not cross the Firefox file origin.</p>
-<h2><span class="num">5</span>Limits</h2>
+<h2 id="limits"><span class="num">5</span>Limits</h2>
 <div class="rule"></div>
 <p>A page reached by typing its URL in a tab that already has history, from a bookmark, or from a page that does not write the marker has a Back entry but no proof of it, so a local file in Firefox greys. A page opened from a link in a new tab carries the marker but has no earlier entry, so it is grey. Browsers without the API keep the false positive after Back. On a hosted site the API sees only same-origin entries, so an arrival from another site greys the first page; internal links then carry the marker.</p>
   </main>
