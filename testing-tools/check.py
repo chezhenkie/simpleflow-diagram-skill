@@ -722,9 +722,9 @@ check("theme" in cl.lower() and "menu" in cl.lower(), "changelog theme wording")
 # README
 check("## Toolbar" in rd, "readme page controls")
 rimgs = [a or b for a, b in re.findall(r'!\[[^\]]*\]\(([^)]+)\)|<img[^>]+src="([^"]+)"', rd)]
-check(len(rimgs) == 10 and all(os.path.isfile(x) for x in rimgs), "readme images")
-check(rd.startswith('<a href="https://chezhenkie.github.io/simpleflow-diagram-skill/"><img src="docs/readme-hero.png"'), "readme opens with the linked hero")
-check('alt="Card payment flow page split into four diagonal bands:' in rd.split('\n\n')[0], "readme hero names the split")
+check(len(rimgs) == 11 and all(os.path.isfile(x) for x in rimgs), "readme images")
+check(rd.startswith('<img src="docs/readme-beluga-deep.png" alt="Beluga Deep freeform map poster built with simpleflow">'), "readme opens with the Beluga Deep poster")
+check('alt="Card payment flow page split into four diagonal bands:' in rd, "readme hero names the split")
 check(rd.count('width="280"') == 4, "readme sample thumbnails")
 check(rd.count('width="400"') == 0, "readme closeups unscaled")
 check("docs/bar-dark.png" in rd and "docs/bar-light.png" in rd

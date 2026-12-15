@@ -33,6 +33,8 @@ The shell is fixed and the canvas is free within it. A map page can be a small 1
 
 When the viewBox is wider than the flow column, set that map page's `main` max-width to the viewBox width plus 40 px so the SVG draws at 1:1 at its native size. Never widen the viewBox without widening the page, because the SVG scales down and the text shrinks with it. The default 1040 x H fits a small map; any other W x H follows the same rule.
 
+Use grey layers from the theme's own values to make the drawing stand out: tint `var(--line)`, `var(--muted)` or `var(--page-bg)` with opacity in backdrops, bands, water or poster frames behind cards and tags. Theme tints carry through dark and light modes and add no new colour.
+
 A combined map can put several environments on one page. Each system takes one theme from the nine and draws it as a themed panel on a shared neutral grey field: the system's background, card fill, borders, text and accent come from the six values of that theme, so one theme stays whole inside one system. The six values come unchanged from the template's theme table. The shell toolbar, page title and section heads keep the page theme.
 
 When roles, owners or states crowd a drawing, split the map into two sections or move the detail to a table below the map. The table frees room on the drawing and keeps the map readable.
@@ -46,7 +48,7 @@ Plan the parts, the groups and the relations before writing coordinates. The lay
 - Find the busiest gap, the gap with the most relations and labels, and give it the most room. A quiet gap can stay narrow. Decide the connector corridors before any line is drawn.
 - Choose the canvas from the layout: height grows with the content; width grows only when the content needs columns side by side. Spread out in height and restack groups before the canvas gets wider.
 - Size every box and stack from its content and entries. A stack grows with its children plus its inner spacing; a box that holds several lines or receives several connectors is taller. Keep the label boxes as section 15 defines them.
-- Place the boxes first, then the connectors, then the labels. Reserve room in each gap for every connector and its label. Place a label along a straight run, beside its own line, with clear air on all sides and away from elbows, arrowheads, box borders and other lines.
+- Place the boxes first, then the connectors, then the labels. Reserve room in each gap for every connector and its label. Place a label along a straight run, beside its own line, with clear air on all sides and away from elbows, arrowheads, box borders and other lines. Keep text inside its box with padding on every side; a glyph that touches a box wall is a defect.
 - Fix cramped space by layout: move or resize boxes, grow a gap, widen the page together with its viewBox, split the map into two sections, or move detail to the table below. Never shrink text, squeeze a label into a narrow gap or bend a connector around cramped boxes. If one layout change leaves a region cramped, restructure it.
 
 ## Stacks and runtime containers
@@ -95,7 +97,7 @@ The check is visual. The rendered page at 100% zoom is the measurement; do not w
 
 1. Render the page in light mode with `?mode=light` and capture the whole map in one screenshot. Use a window wide enough for the page column so the map draws at 1:1 when the screen allows it. On a page with several maps, capture each map.
 2. Look at the complete image before editing: the densest region, box gaps, tag and inner padding, connector corridors, empty canvas and overall balance. If a region looks cramped, treat it as a layout defect.
-3. Take a close view at 100% of the densest region: connector endpoints, arrowheads, label clearance from lines and borders, text inside boxes, and the wording of every label.
+3. Take a close view at 100% of the densest region: connector endpoints, arrowheads, label clearance from lines and borders, text inside boxes clear of every wall, and the wording of every label.
 4. Fix every defect the screenshots show in the next round by layout: move or resize boxes, widen gaps, widen page and viewBox together, split the map, or move detail to the table below. A nudged label or a bent line inside a cramped gap is not a fix.
 5. Take a new whole-map screenshot and look at it again. If the same region is still cramped after one layout change, restructure it. Repeat until the screenshot reads clean, then open the page once for the user and name anything that remains.
 
