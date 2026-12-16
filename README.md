@@ -64,6 +64,12 @@ Brightness and saturation shift the current theme in seven steps each, from -3 t
 
 A folder of finished diagram pages and documents can open on one index page. `agent-skill/index.html` is the template: copy it and fill the page sections and the document tables. Each page becomes a link card with a small inline SVG glyph and its name, so the index loads no external assets. Pages sit in sections by subject, each with a heading over an accent rule, and a document list splits into groups such as skill files and other docs. Every document table uses the same fixed column rule, so the Document and Covers columns line up down the page.
 
+## Fonts
+
+`fonts/` holds the Geist and Geist Mono typefaces used by the documentation. Each family folder carries its WOFF2 files as a zip (`fonts/geist/geist.zip` and `fonts/geist-mono/geist-mono.zip`), the SIL Open Font License 1.1 text, research notes and a self-contained font sheet (`fonts/geist/fontsheet-geist.html` and `fonts/geist-mono/fontsheet-geist-mono.html`) with its PNG preview (`fontsheet-geist.png` and `fontsheet-geist-mono.png`).
+
+Every font sheet embeds its faces as base64 data URIs into `@font-face` rules and opens as one standalone HTML file with no external font files. `fonts/fontsheet-template.html` is the single-family starting shell with `fonts/template-info.md` as its agent guide and `fonts/fontsheet-template.png` as its preview. `fonts/woff-fonts-readme.md` explains WOFF and WOFF2 for readers: versions, compression, `@font-face`, variable and static files, hinting, licensing and serving notes.
+
 <hr>
 <hr>
 <hr>
@@ -121,6 +127,7 @@ Example request: `Draw the request path as a flow diagram in the house style.`
 | `testing-tools/` | Static checks, page validator and toolbar test |
 | `testing-results/` | Dogfood test entries, recovered pages, screenshots, prompts and reports |
 | `docs/` | GitHub Pages index, demo copy, public map sample, converted documents and screenshots |
+| `fonts/` | Geist and Geist Mono WOFF2 zips, self-contained font sheets, template guide and WOFF readme |
 | `CHANGELOG.md` | Version history |
 
 ## Check
@@ -144,3 +151,5 @@ The script runs 482 static checks and covers ASCII and LF endings, the theme tab
 ## License
 
 MIT
+
+Fonts in `fonts/` are under the SIL Open Font License 1.1; the license text sits in each family folder.

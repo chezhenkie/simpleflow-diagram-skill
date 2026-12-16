@@ -9,6 +9,7 @@
 * The freeform guide adds theme-tinted grey layers behind map elements and keeps text clear of every box wall. The README opens with the Beluga Deep dogfood poster.
 * The skill and map guide stress visual checking as the engine of freeform mode: whole-map screenshot rounds are faster and give better results than spacing arithmetic, while flow pages stay predetermined by the grid and keep their single-shot check.
 * The README, requirements, docs index and converted docs reflect the six-file payload and the writing rules.
+* `fonts/` adds Geist and Geist Mono as WOFF2 zips (`geist.zip`, `geist-mono.zip`) with OFL 1.1 text and research notes in each family folder, self-contained font sheets (`fontsheet-geist.html`, `fontsheet-geist-mono.html`) with PNG previews, the single-family `fontsheet-template.html` with `template-info.md`, and the WOFF reader guide `woff-fonts-readme.md`. Each font sheet embeds its faces as base64 data URIs and opens standalone.
 
 ## 1.8.0
 

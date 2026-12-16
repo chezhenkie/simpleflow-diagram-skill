@@ -25,6 +25,11 @@ A diagram page is one HTML file and runs in a browser with no server, network or
 - A map page copies `template.html` and follows `freeform-maps.md`; the shell, themes, toolbar and writing rules stay. The canvas may grow in height or width to fit the system, and several systems on one page may each carry one theme on a grey field.
 - Index pages and embedded pages add no dependency beyond the same six files and a browser.
 
+## Fonts
+
+- Font sheets in `fonts/` are single standalone HTML files: every font face is embedded as a base64 data URI inside `@font-face`, and the page loads no external font files, stylesheets, scripts or images.
+- Each family folder carries its WOFF2 files as a zip (`geist.zip`, `geist-mono.zip`), the SIL Open Font License 1.1 text and its font sheet; `fonts/fontsheet-template.html` and `fonts/template-info.md` hold the reusable shell and guide.
+
 ## Verification
 
 - Python 3 for `testing-tools/check.py` and `testing-tools/validate.py`, standard library only.

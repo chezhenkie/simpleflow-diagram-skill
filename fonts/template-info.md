@@ -8,7 +8,8 @@ Keep the section order: specimen, variable weights (upright and italic pairs), t
 
 ## Filling it
 
-- Load only the faces of the font being documented; point every font url at that font's files with a relative path.
+- Load only the faces of the font being documented; always embed each face as a base64 data URI inside its `@font-face` rule, as the template does. Never link external font files or urls; the finished page must open as one standalone HTML file.
+- Font sheet HTML files are big because the static faces are embedded next to the variable faces; this is expected for standalone pages.
 - Declare the variable family once for upright and once for italic, each with the font's weight range (for example `font-weight: 100 900`).
 - Declare static faces under a second family name, such as the family name plus `Fixed`, so they never collide with the variable faces.
 - Update the slider script when adding or renaming sample elements so weight changes reach both upright and italic samples.
@@ -19,6 +20,6 @@ Keep the section order: specimen, variable weights (upright and italic pairs), t
 
 - ASCII only; lines under 700 characters; blank lines between paragraphs; plain factual wording.
 - No notes about tooling, files, machines or process in page copy.
-- Keep every url relative; no absolute paths, drive letters or leading slashes.
+- Keep every page standalone: no external assets, font files or urls, and no absolute paths, drive letters or leading slashes.
 - Remove or replace sample rows that do not apply; leave no placeholder text in a finished sheet.
 - Check the finished page in a browser at desktop width before shipping; confirm every face loads and fixed rows stay on one line.
