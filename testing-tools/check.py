@@ -49,7 +49,12 @@ files = ["README.md", "agent-skill/SKILL.md", "agent-skill/template.html",
          "agent-skill/style-manual.md", "agent-skill/freeform-maps.md",
          "testing-tools/check.py",
          "testing-tools/validate.py", "testing-tools/harness.js",
-         "testing-tools/README.md"]
+         "testing-tools/README.md",
+         "testing-tools/helpers/analyze.py",
+         "testing-tools/helpers/check_file.py",
+         "testing-tools/helpers/check_tags.py",
+         "testing-tools/helpers/diffcheck.py",
+         "testing-tools/helpers/measure.js"]
 for f in files:
     b = read(f)
     check(all(x <= 126 and (x >= 32 or x in (9, 10)) for x in b), f + " ascii")

@@ -36,6 +36,7 @@ A diagram page is one HTML file and runs in a browser with no server, network or
 
 - Python 3 for `testing-tools/check.py` and `testing-tools/validate.py`, standard library only.
 - Node on `PATH` for `testing-tools/harness.js`, which `check.py` runs as part of its pass. No npm package or browser driver.
+- Optional helpers under `testing-tools/helpers/` are not run by `check.py`. `measure.js` needs Node with Playwright; the Python helpers need only the standard library.
 - A writable checkout: the checker writes probe files to `testing-tools/.artifacts` and removes the folder when the run is clean; a failed run keeps them for inspection.
 - A browser on the machine where the page is read; the workflow opens the page once. A flow page check takes one light screenshot after the read and one confirmation shot after a repair. A map page check inspects whole-map screenshots and 100% crops, fixes layout and re-shoots until clean. No PDFs and no theme-by-theme renders.
 - Run from the repository root with `python testing-tools/check.py`. Failures print as FAIL lines, and the exit status is non-zero.

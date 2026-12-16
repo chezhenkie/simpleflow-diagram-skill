@@ -150,7 +150,7 @@ Example request: `Draw the request path as a flow diagram in the house style.`
 | `agent-skill/demo.html` | Filled reference page: card payment flow with a side channel, a split and a return |
 | `agent-skill/freeform-maps.md` | Freeform map mode layout, canvas, theme, copy and screenshot check rules |
 | `agent-skill/style-manual.md` | Theme rules, grid, type scale, card anatomy, connectors, runtime containers, label boxes, validation |
-| `testing-tools/` | Static checks, page validator and toolbar test |
+| `testing-tools/` | Static checks, page validator, toolbar test and optional map helpers |
 | `testing-results/` | Dogfood test entries, recovered pages, screenshots, prompts and reports |
 | `docs/` | GitHub Pages index, demo copy, public map sample, converted documents and screenshots |
 | `fonts/` | Geist and Geist Mono WOFF2 zips, self-contained font sheets, template guide and WOFF readme |
@@ -164,7 +164,7 @@ Run from the repo root:
 python testing-tools/check.py
 ```
 
-The script runs 515 static checks and covers ASCII and LF endings, the theme table, embedded fonts and typography vars, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
+The script runs 525 static checks and covers ASCII and LF endings, the theme table, embedded fonts and typography vars, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
 
 ## Limits
 

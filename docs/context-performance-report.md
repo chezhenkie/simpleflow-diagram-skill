@@ -58,7 +58,7 @@ The 4 of 4 result follows the merge rule, the three-character budget margin and 
 ## Final state
 
 - Skill at the time of the runs: five files, no executable, no runtime, installed copy matching the repository. The current skill has six files and includes freeform map mode.
-- Static checks at the time of the runs: 397, zero failures. Toolbar harness: ok. Demo validator: 245, zero failures. The current repository has 515 static checks and 257 demo validator checks.
+- Static checks at the time of the runs: 397, zero failures. Toolbar harness: ok. Demo validator: 245, zero failures. The current repository has 525 static checks and 257 demo validator checks.
 - Nine test pages passed; the run before the merge and margin rules had two failures of four.
 - No per-page browser pass. The template is checked in the repository, the written part is read once, the page is opened once.
 - The test pages were removed after the figures were recorded; this report is the record.

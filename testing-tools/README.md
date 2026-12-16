@@ -3,7 +3,7 @@
 Three tools check the repository: a static checker, a toolbar test that runs the page script without a browser, and a page validator. Run them from the repository root or by absolute path.
 
 ```sh
-python testing-tools/check.py        # 515 static checks, prints failures only
+python testing-tools/check.py        # 525 static checks, prints failures only
 python testing-tools/check.py -v     # same run, prints every PASS line
 node testing-tools/harness.js        # toolbar script against a fake page
 ```
@@ -15,5 +15,7 @@ node testing-tools/harness.js        # toolbar script against a fake page
 `testing-tools/validate.py` is the page validator. It stays in the repository and is not part of the installed skill. `check.py` runs it on the demo page and requires a clean exit, then moves a card off the grid and requires a failure.
 
 The checker writes its probe files to `testing-tools/.artifacts` and removes the folder when the run is clean; a failed run keeps them for inspection. The folder is ignored by git. The tool files are ASCII with LF endings.
+
+`testing-tools/helpers/` holds optional page helpers that `check.py` does not run. `measure.js` collects SVG box, text and connector geometry from a page as JSON with Node and Playwright; set `BROWSER_PATH` to pick a Chromium binary. `analyze.py` reads that JSON and reports box fit margins, text overlaps and caption and side positions. `check_tags.py` reads it and reports side label padding inside tag boxes and the connectors. `check_file.py` inspects a page's structure, encodings, colours and ids against a template. `diffcheck.py` compares an old and new page and flags new literal colours, classes and element counts. The Python helpers use the standard library only.
 
 The checker asserts that `docs/demo.html` is byte-identical to `agent-skill/demo.html`, that `docs/index.html` is a filled copy of the index page with working links, and that the `:root` and dark color blocks match the first theme of each mode, so a theme or default change means updating the table, the blocks, the README name lists, and the `DARK` and `LIGHT` lists in both tool files.
