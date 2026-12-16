@@ -1,6 +1,6 @@
 # Fontsheet template guide
 
-Use `fontsheet-template.html` as the starting shell for a single-family font sheet. Copy it, rename the copy to `fontsheet-<fontname>.html` with the font name lowercase after `fontsheet`, and replace the sample copy in every section.
+Use `fontsheet-template.html` as the generic starting shell for any single-family font sheet. Copy it, rename the copy to `fontsheet-<fontname>.html` with the font name lowercase after `fontsheet`, and replace the template's sample faces, family names, title, page copy, license line and sample rows with those of the font being documented.
 
 ## Structure
 
