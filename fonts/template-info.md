@@ -13,7 +13,7 @@ Keep the section order: specimen, variable weights (upright and italic pairs), t
 - Declare static faces under a second family name, such as the family name plus `Fixed`, so they never collide with the variable faces.
 - Update the slider script when adding or renaming sample elements so weight changes reach both upright and italic samples.
 - Keep labels in the fixed-width label column so italic labels stay on one line.
-- Replace the title, lede and sample text; keep the empty closing rule footer.
+- Replace the page title and sample text; keep the empty closing rule footer.
 
 ## Rules
 

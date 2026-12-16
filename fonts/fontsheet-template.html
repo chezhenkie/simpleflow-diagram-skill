@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overview template</title>
+<title>Fontsheet template</title>
 <style>
   @font-face {
     font-family: "Geist";
@@ -39,7 +39,7 @@
   @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
   @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-BlackItalic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
 
-  /* Reusable single-family overview shell: Geist only */
+  /* Font sheet shell */
   :root {
     --paper: #f4f4f1;
     --card: #ffffff;
@@ -64,20 +64,6 @@
     max-width: 1060px;
     margin: 0 auto;
     padding: 48px 32px 64px;
-  }
-  header { margin-bottom: 36px; }
-  h1 {
-    font-size: 54px;
-    line-height: 1.05;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    margin: 0 0 12px;
-  }
-  .lede {
-    font-size: 18px;
-    color: var(--muted);
-    max-width: 700px;
-    margin: 0;
   }
   section {
     background: var(--card);
@@ -239,12 +225,6 @@
 </head>
 <body>
 <main>
-  <!-- Slot: page title and one-sentence lede -->
-  <header>
-    <h1>Overview template</h1>
-    <p class="lede">Single-family overview shell for Geist: prose, table, specimen, weights, slider, characters and fixed variants at the end.</p>
-  </header>
-
   <!-- Component: one-family specimen -->
   <section>
     <h2>Specimen</h2>
