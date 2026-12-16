@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview template</title>
+<style>
+  @font-face {
+    font-family: "Geist";
+    src: url("geist/Geist[wght].woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Geist";
+    src: url("geist/Geist-Italic[wght].woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+  }
+
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-Thin.woff2") format("woff2"); font-weight: 100; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-ThinItalic.woff2") format("woff2"); font-weight: 100; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-ExtraLight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-ExtraLightItalic.woff2") format("woff2"); font-weight: 200; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-LightItalic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-ExtraBoldItalic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Geist Fixed"; src: url("geist/Geist-BlackItalic.woff2") format("woff2"); font-weight: 900; font-style: italic; font-display: swap; }
+
+  /* Reusable single-family overview shell: Geist only */
+  :root {
+    --paper: #f4f4f1;
+    --card: #ffffff;
+    --ink: #14181d;
+    --muted: #5c6470;
+    --line: #d7d9de;
+    --accent: #b81f1f;
+    --code-bg: #14181d;
+    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  main {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+  }
+  header { margin-bottom: 36px; }
+  h1 {
+    font-size: 54px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+  }
+  .lede {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 26px 28px 28px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  h3 {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 22px 0 8px;
+  }
+  h3:first-of-type { margin-top: 0; }
+  p {
+    margin: 0 0 12px;
+    max-width: 760px;
+  }
+  p.muted { color: var(--muted); font-size: 14px; }
+  p:last-child { margin-bottom: 0; }
+  ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    max-width: 760px;
+  }
+  li { margin-bottom: 6px; }
+  li:last-child { margin-bottom: 0; }
+  code.inline {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  .big {
+    font-size: 72px;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  .big-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .weights { display: grid; gap: 4px; margin: 0; }
+  .wrow {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .wrow:last-child { border-bottom: 0; }
+  .wnum {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    width: 150px;
+    flex: none;
+  }
+  .wsample { font-size: 24px; letter-spacing: -0.01em; }
+  .variants .wsample { font-size: 19px; white-space: nowrap; }
+  .fixed-sans .wsample { font-family: "Geist Fixed"; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 4px 0 14px;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 9px 12px 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  td.num { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .code-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  pre {
+    margin: 0 0 12px;
+    background: var(--code-bg);
+    color: #e8e8e6;
+    border-radius: 8px;
+    padding: 18px 20px;
+    overflow: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  p.text {
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0 0 12px;
+    max-width: 720px;
+  }
+  p.text.small { font-size: 13px; color: var(--muted); }
+  p.text em { font-style: italic; }
+  p.text strong { font-weight: 600; }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .controls label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  input[type=range] { accent-color: var(--accent); width: 260px; }
+  .slider-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    min-width: 34px;
+    color: var(--ink);
+  }
+  .live-single { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; }
+  .glyphs-sans {
+    font-family: var(--sans);
+    font-size: 19px;
+    line-height: 1.7;
+    word-break: break-word;
+  }
+  footer { margin-top: 28px; }
+  .foot-rule {
+    border: 0;
+    border-top: 2px solid var(--accent);
+    width: 120px;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+<main>
+  <!-- Slot: page title and one-sentence lede -->
+  <header>
+    <h1>Overview template</h1>
+    <p class="lede">Single-family overview shell for Geist: prose, table, specimen, weights, slider, characters and fixed variants at the end.</p>
+  </header>
+
+  <!-- Component: one-family specimen -->
+  <section>
+    <h2>Specimen</h2>
+    <div class="big">Geist</div>
+    <div class="big-label">"Geist" 600 - running text and headings</div>
+  </section>
+
+  <!-- Component: variable weights, upright and italic pairs -->
+  <section>
+    <h2>Geist weights 100 to 900</h2>
+    <div class="weights">
+      <div class="wrow"><span class="wnum">100 Thin</span><span class="wsample" style="font-weight:100; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">100 Thin Italic</span><span class="wsample" style="font-weight:100; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">200 ExtraLight</span><span class="wsample" style="font-weight:200; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">200 ExtraLight Italic</span><span class="wsample" style="font-weight:200; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">300 Light</span><span class="wsample" style="font-weight:300; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">300 Light Italic</span><span class="wsample" style="font-weight:300; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">400 Regular</span><span class="wsample" style="font-weight:400; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">400 Regular Italic</span><span class="wsample" style="font-weight:400; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">500 Medium</span><span class="wsample" style="font-weight:500; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">500 Medium Italic</span><span class="wsample" style="font-weight:500; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">600 SemiBold</span><span class="wsample" style="font-weight:600; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">600 SemiBold Italic</span><span class="wsample" style="font-weight:600; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">700 Bold</span><span class="wsample" style="font-weight:700; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">700 Bold Italic</span><span class="wsample" style="font-weight:700; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">800 ExtraBold</span><span class="wsample" style="font-weight:800; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">800 ExtraBold Italic</span><span class="wsample" style="font-weight:800; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">900 Black</span><span class="wsample" style="font-weight:900; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">900 Black Italic</span><span class="wsample" style="font-weight:900; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+    </div>
+  </section>
+
+  <!-- Component: running text sizes -->
+  <section>
+    <h2>Geist running text</h2>
+    <p class="text">Body copy at 16 pixels with <strong>semibold emphasis</strong> and <em>italic text</em> sharing one variable family.</p>
+    <p class="text small">Caption at 13 pixels: numerals 0123456789 and secondary detail in the muted colour.</p>
+  </section>
+
+  <!-- Component: prose, table, muted note -->
+  <section>
+    <h2>Prose and table</h2>
+    <p>Lead paragraph introducing the subject. Keep lines plain and factual. Use <code class="inline">inline code</code> for names, flags and values.</p>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Value</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>First row</td><td class="num">128</td><td>Short note</td></tr>
+        <tr><td>Second row</td><td class="num">256</td><td>Short note</td></tr>
+        <tr><td>Third row</td><td class="num">512</td><td>Short note</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Small muted note under a table for units, versions or caveats.</p>
+  </section>
+
+  <!-- Component: bullets and code sample -->
+  <section>
+    <h2>Notes and code</h2>
+    <ul>
+      <li>Bullet for a rule, descriptor or loading note.</li>
+      <li>Second bullet with <code class="inline">inline code</code> inside.</li>
+    </ul>
+    <p class="code-label" style="margin-top:14px">sample</p>
+<pre><code>/* sample code block */
+const width = 1040;
+const ratio = 0;</code></pre>
+  </section>
+
+  <!-- Component: live wght slider, upright and italic together -->
+  <section>
+    <h2>Weight slider</h2>
+    <div class="controls">
+      <label for="w">weight</label>
+      <input id="w" type="range" min="100" max="900" step="10" value="500">
+      <span class="slider-val" id="wv">500</span>
+    </div>
+    <div class="live-single" id="ls">Layout, themes and text stay in one calm frame.</div>
+    <div class="live-single" id="lsi" style="font-style:italic; margin-top:6px">Layout, themes and text stay in one calm frame.</div>
+  </section>
+
+  <!-- Component: character rows -->
+  <section>
+    <h2>Character samples</h2>
+    <div class="glyphs-sans">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz 0123456789</div>
+    <div class="glyphs-sans">+ - * / \ ^ ~ ` ' " . , ; : ( ) [ ] { } &lt; &gt; _ # $ % &amp; @ ! ?</div>
+  </section>
+
+  <!-- Component: fixed variants at the end, one line each -->
+  <section class="variants fixed-sans">
+    <h2>Geist fixed variants</h2>
+    <div class="weights">
+      <div class="wrow"><span class="wnum">Thin 100</span><span class="wsample" style="font-weight:100; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Thin 100 Italic</span><span class="wsample" style="font-weight:100; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">ExtraLight 200</span><span class="wsample" style="font-weight:200; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">ExtraLight 200 Italic</span><span class="wsample" style="font-weight:200; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Light 300</span><span class="wsample" style="font-weight:300; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Light 300 Italic</span><span class="wsample" style="font-weight:300; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Regular 400</span><span class="wsample" style="font-weight:400; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Regular 400 Italic</span><span class="wsample" style="font-weight:400; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Medium 500</span><span class="wsample" style="font-weight:500; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Medium 500 Italic</span><span class="wsample" style="font-weight:500; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">SemiBold 600</span><span class="wsample" style="font-weight:600; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">SemiBold 600 Italic</span><span class="wsample" style="font-weight:600; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Bold 700</span><span class="wsample" style="font-weight:700; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Bold 700 Italic</span><span class="wsample" style="font-weight:700; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">ExtraBold 800</span><span class="wsample" style="font-weight:800; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">ExtraBold 800 Italic</span><span class="wsample" style="font-weight:800; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Black 900</span><span class="wsample" style="font-weight:900; font-style:normal">The quick brown fox jumps over the lazy dog</span></div>
+      <div class="wrow"><span class="wnum">Black 900 Italic</span><span class="wsample" style="font-weight:900; font-style:italic">The quick brown fox jumps over the lazy dog</span></div>
+    </div>
+  </section>
+
+  <footer><hr class="foot-rule"></footer>
+</main>
+<script>
+  var w = document.getElementById("w");
+  var ls = document.getElementById("ls");
+  var lsi = document.getElementById("lsi");
+  var wv = document.getElementById("wv");
+  function apply() {
+    var v = w.value;
+    ls.style.fontWeight = v;
+    lsi.style.fontWeight = v;
+    wv.textContent = v;
+  }
+  w.addEventListener("input", apply);
+  apply();
+</script>
+</body>
+</html>
