@@ -59,6 +59,31 @@ Brightness and saturation shift the current theme in seven steps each, from -3 t
 <img src="docs/slider-dark.png" alt="Brightness at -1 and the adjust panel in dark mode"><br>
 <img src="docs/slider-light.png" alt="Brightness at 2 and the adjust panel with bold 500 and size 18 in light mode">
 
+## Save a theme in a bookmark
+
+When the mode, theme, boldness or size changes, the toolbar rewrites the address bar with the current state as a query string, so bookmarking the page remembers those settings. Pick the mode, theme and typography first, then bookmark the address shown. The saved URL looks like `page.html?mode=dark&dark=harbor&light=vercel&bold=400&size=16`. Opening that bookmark restores the mode, both selected theme names, boldness and size. A saved link that carries a mode or theme name sets manual mode, so the page keeps that pick instead of following the operating system.
+
+The query carries the mode (`mode`), the dark theme name (`dark`), the light theme name (`light`), boldness (`bold`, 200 to 700 step 10) and size (`size`, 12.25 to 20 step 0.25). Invalid names and values are ignored.
+
+To return to the default state, remove the part of the URL from `?` to the end and press Enter. The page then opens on the operating system mode (`harbor` in dark, `vercel` in light) with boldness 400, size 16, and brightness and saturation at 0.
+
+In a saved link:
+
+- Mode: light or dark (`mode`).
+- Theme names for both modes: dark (`dark`) and light (`light`), including `print friendly` as `light=print`; both are kept when switching modes.
+- Boldness (`bold`) and size (`size`), applied to page text and flow diagram text; on a freeform map page the map canvas stays fixed while page text follows them.
+- The arrival marker `via=1` stays in the URL when the page was opened from a generated local `.html` link; it serves only the back button, not the theme.
+
+Not in a saved link:
+
+- Brightness and saturation slider positions; both start at 0 on load.
+- Theme colour values; the URL carries names only, and each page resolves them through its own theme table.
+- Open or closed foldouts, focus, hover and scroll position.
+- A separate print state; `print friendly` is selected as the light theme `print`.
+- Storage in the browser; nothing is saved in cookies or local storage.
+
+Local `.html` links on an index page carry the same query, so opening a linked page keeps the same settings without a bookmark.
+
 ## Index page
 
 A folder of finished diagram pages and documents can open on one index page. `agent-skill/index.html` is the template: copy it and fill the page sections and the document tables. Each page becomes a link card with a small inline SVG glyph and its name, so the index loads no external assets. Pages sit in sections by subject, each with a heading over an accent rule, and a document list splits into groups such as skill files and other docs. Every document table uses the same fixed column rule, so the Document and Covers columns line up down the page.
