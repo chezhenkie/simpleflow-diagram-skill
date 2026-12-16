@@ -94,33 +94,45 @@ def page_checks(raw, body, text):
     check("var THEMES" in body, "theme table present")
     table = text[text.find("var THEMES"):]
     dark = table[table.find("dark: {"):table.find("light: {")]
-    light = table[table.find("light: {"):table.find("var chosen")]
+    light = table[table.find("light: {"):table.find("var THUMB")]
     dark_names = re.findall(r"^\s{8}([a-z]+):\s*\{", dark, re.M)
     light_names = re.findall(r"^\s{8}([a-z]+):\s*\{", light, re.M)
-    check(len(dark_names) == 5, "five dark themes")
-    check(len(light_names) == 4, "four light themes")
+    check(dark_names == ["harbor", "github", "solarized", "oledblack", "ayu"], "five dark themes")
+    check(light_names == ["vercel", "tokyonight", "cursor", "orng", "print"], "five light themes")
     check("monokai" not in dark + light, "monokai removed")
-    check(re.search(r"var chosen = \{ dark: '(\w+)', light: '(\w+)' \}", table) is not None,
+    check(re.search(r"var state = \{ mode: '(\w+)', dark: '(\w+)', light: '(\w+)'", table) is not None,
           "default picks declared")
-    for key in ("--page-bg", "--page-ink", "--accent", "--card", "--line", "--muted"):
-        check(key in text[:text.find("</style>")], "token " + key)
-    check('id="print"' in body and 'id="mode"' in body, "print and mode controls")
-    check(body.find('id="back"') >= 0 and body.find('id="back"') < body.find('id="print"'),
+    style_text = text[:text.find("</style>")]
+    for key in ("--page-bg", "--page-ink", "--accent", "--card", "--line", "--muted", "--mock-scale"):
+        check(key in style_text, "token " + key)
+    check(style_text.count("@font-face") == 2
+          and style_text.count("data:font/woff2;base64,") == 2
+          and 'font-family: "Geist"' in style_text and 'font-family: "Geist Mono"' in style_text,
+          "embedded Geist and Geist Mono")
+    check("--font-ui:" in style_text and "--font-mono:" in style_text, "font tokens")
+    check("data-print" not in body and "--print-bg" not in style_text, "no print machinery")
+    check("print-color-adjust" not in style_text and "color-scheme: light !important" not in style_text,
+          "layout-only print css")
+    check('id="print"' in body and 'id="mode"' in body, "print row and mode controls")
+    check(body.find('id="back"') >= 0 and body.find('id="back"') < body.find('id="mode"'),
           "back control first")
+    check(body.find('id="mode"') < body.find('id="theme-btn"') < body.find('id="print"')
+          < body.find('id="brightness"') < body.find('id="adjust-btn"'), "bar control order")
     check(re.search(r'id="back"[^>]*disabled', body) is not None, "back starts disabled")
-    check("a.setAttribute('href', path + pickQuery() + '&via=1' + hash)" in body,
+    check("a.setAttribute('href', path + pickQuery(state) + '&via=1' + hash)" in body,
           "links carry the arrival marker")
     check("nav.canGoBack" in body and "window.history.length > 1" in body,
           "back reads the navigation api with a history fallback")
     check("/[?&]via=1\\b/.test(window.location.search)" in body,
           "back reads the arrival marker")
     check("window.history.back()" in body, "back calls browser history")
-    check(body.find('id="print"') < body.find('id="mode"') < body.find('id="dark-theme"')
-          < body.find('id="light-theme"'), "bar control order")
     check(re.search(r'id="mode"[^>]*role="switch"', body) is not None, "mode is a switch")
-    check(len(re.findall(r'role="menu"', body)) == 2, "two menus")
-    check(body.count('aria-haspopup="true"') == 2, "foldout popups declared")
-    check(body.count('aria-controls="') == 2, "foldouts point at menus")
+    check(len(re.findall(r'role="menu"', body)) == 1, "one theme menu")
+    check(re.search(r'id="theme-btn"[^>]*aria-controls="theme-menu"', body) is not None,
+          "theme button points at the menu")
+    check(re.search(r'id="adjust-btn"[^>]*aria-controls="adjust-panel"', body) is not None,
+          "adjust button points at the panel")
+    check('id="mock-weight"' in body and 'id="mock-size"' in body, "adjust panel sliders present")
 
 
 def shell_checks(page_style, page_scripts, template=None):

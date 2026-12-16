@@ -1,6 +1,6 @@
 ---
 name: simpleflow
-description: "Build a flow diagram as one standalone HTML page: one vertical main path, optional side channels, and a fixed toolbar with nine themes, light/dark switching and a print view already wired up. Built for repeatability: the template carries every repeated decision, so the agent writes only the cards and captions in one pass, and output stays consistent and short. Use when asked for a process flow, request path, pipeline, decision flow, state or lifecycle flow, a system map or topology, or to restyle an existing flow diagram to this style. It also builds an index page that lists several diagrams and documents, with small inline SVG glyphs and the same toolbar."
+description: "Build a flow diagram as one standalone HTML page: one vertical main path, optional side channels, and a fixed toolbar with ten themes, light/dark switching and a print-friendly light theme already wired up. Built for repeatability: the template carries every repeated decision, so the agent writes only the cards and captions in one pass, and output stays consistent and short. Use when asked for a process flow, request path, pipeline, decision flow, state or lifecycle flow, a system map or topology, or to restyle an existing flow diagram to this style. It also builds an index page that lists several diagrams and documents, with small inline SVG glyphs and the same toolbar."
 license: MIT
 ---
 
@@ -22,7 +22,7 @@ The writing rules below hold for every label, note and caption. [freeform-maps.m
 
 ## Goals
 
-- The same result every run. Copy the template, the theme table and the scripts; the grid, the toolbar and one of nine fixed themes do not change.
+- The same result every run. Copy the template, the theme table and the scripts; the grid, the toolbar and one of ten fixed themes do not change.
 - A small written part. Write only the page copy and the diagram cards; the template is copied, not rebuilt.
 - One pass. No colour or layout decisions, no second draft.
 
@@ -59,10 +59,10 @@ A map page follows the Check in freeform-maps.md: take whole-map screenshots in 
 ## Themes and modes
 
 - One theme covers the page and every diagram on it. Sections carry no class, no token block and no color of their own.
-- The reader picks the theme: five dark names and four light names in the two menus, each mode remembering its own choice.
-- The mode switch chooses light or dark and starts from the OS preference. Print is a separate toggle with fixed values.
-- A link between pages carries the mode and both theme names, never the six values. Each page resolves the names through its own table, so pages from different projects can share the choice while each keeps its own palette. A user change rewrites the current history entry, so Back and a reload keep the pick.
-- Brightness and saturation sliders adjust the applied palette in seven steps; they never change the saved pick and print ignores them.
+- The reader picks the theme from one `theme` menu: `print friendly` on top, then five dark names and four light names in two groups, each mode remembering its own choice.
+- The mode switch chooses light or dark and starts from the OS preference. `print friendly` is the light theme `print` with a white page, black ink and grey rules; printing any theme hides the toolbar, resets the main padding inside a 12 mm margin and keeps the selected colors and typography.
+- A link between pages carries the mode, both theme names, boldness and size, never the six values. Each page resolves the names through its own table, so pages from different projects can share the choice while each keeps its own palette. A user change rewrites the current history entry, so Back and a reload keep the pick.
+- Brightness and saturation sliders adjust the applied palette in seven steps; boldness and size set the text weight and scale. The sliders never change the saved pick, and boldness and size travel in links without stopping OS mode following.
 - Never hardcode a fill or stroke outside the template's classes and `var(--...)` tokens.
 
 ## Hard rules
@@ -70,7 +70,7 @@ A map page follows the Check in freeform-maps.md: take whole-map screenshots in 
 - ASCII only. Straight quotes, hyphen for dash, no arrows, bullets or other Unicode.
 - One `h1`, one `.sub` and one empty `footer` that draws the closing rule. Footer text is optional.
 - Inline scripts are limited to the head mode script and the toolbar script. No external JavaScript, CSS, fonts, images or icon sets. Must open from `file://`.
-- Toolbar: fixed, 24 px high, page background fill, no divider. Back button with a thin left arrow and lowercase `go back` at the left end, disabled until the tab has an earlier page; the other controls right aligned: print toggle labelled `print friendly`, mode switch, the `dark theme` and `light theme` menus, and the brightness and saturation sliders. Native controls, keyboard operable, labeled.
+- Toolbar: fixed, 24 px high, page background fill, no divider. Back button with a thin left arrow and lowercase `go back` at the left end, disabled until the tab has an earlier page; the other controls right aligned: mode switch, one `theme` foldout with `print friendly`, five dark names and four light names, a standalone brightness slider, and an `adjust` foldout with saturation, boldness and size. Native controls, keyboard operable, labeled.
 - Colors only through `var(--...)`. Tokens live on `:root`; the print override comes last.
 - Marker ids unique per page, prefixed by section. Pair each line class with the matching arrowhead.
 - Open a finished page once for the user. On a flow page take one light screenshot after the read with `?mode=light`, fix what it shows in one edit and take one confirmation shot. On a map page follow the Check in freeform-maps.md: the rendered page is the measurement, the whole map and 100% crops are inspected, layout defects are fixed by moving or resizing boxes or the canvas, and the map is re-shot until clean. No theme-by-theme renders, no PDFs; the template is checked in the repository, not on every page.

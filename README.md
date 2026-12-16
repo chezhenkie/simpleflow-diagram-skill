@@ -4,12 +4,12 @@
 
 # simpleflow diagram
 
-An agent skill that turns a process into a flow diagram, or a system into a map, on one HTML page. The template already provides everything around the diagram, with nine themes and a print-friendly mode, so a run writes only the diagram content. Seven themes start from a well-known programmer scheme and two are custom; in every case all the colours are retuned and placed for this page, then checked under colour-vision simulation and edited again. The written copy follows one set of writing rules, carried as its own chapter in the skill: plain professional English, facts behind every line, lines capped at 700 characters and wrapped at sentence ends, ASCII only.
+An agent skill that turns a process into a flow diagram, or a system into a map, on one HTML page. The template already provides everything around the diagram, with ten themes and a print-friendly light theme, so a run writes only the diagram content. Seven themes start from a well-known programmer scheme and two are custom; in every case all the colours are retuned and placed for this page, then checked under colour-vision simulation and edited again. The written copy follows one set of writing rules, carried as its own chapter in the skill: plain professional English, facts behind every line, lines capped at 700 characters and wrapped at sentence ends, ASCII only.
 
 - Speed and token cost: on the same model, a page built freehand takes 4 to 8 times longer, mostly in checks and revisions. The template is read once and copied, so a page adds a few hundred tokens of text and a second diagram needs no extra setup.
 - Optional index page: gathers several finished diagrams and documents onto one page in sections by subject, with each card a glyph and a name. Demo: [GITHUB INDEX PAGE SIMPLE FLOW SKILL](https://chezhenkie.github.io/simpleflow-diagram-skill/).
 - Readability: the type scale and spacing are tuned for reading, flow pages share one grid and map pages share the shell and label rules, and the palettes are tuned for colour-vision impaired readers; dark themes use light grey instead of white text against contrast glare.
-- Consistency: one of nine fixed themes and the same shell on every page, with a fixed grid for flows and a freeform canvas for maps, so pages from different models match.
+- Consistency: one of ten fixed themes and the same shell on every page, with a fixed grid for flows and a freeform canvas for maps, so pages from different models match.
 - Testing: multiple sub-agent runs followed a fixed cycle of run, evaluate, compare, edit, repeat, and the defects became rules, budgets and checklist lines.
 - Diagram size: a flow has one main path of up to seven rows, with a fork or side boxes only where needed; a longer flow becomes a second diagram on the same page without reading the template again. A map takes the canvas it needs, from a small 1040-wide diagram to a 6000 x 6000 combined systems map or a 4K or 8K board for video and presentations.
 - Switching themes: light, dark and print friendly are one click away, and the choice carries into linked pages.
@@ -23,17 +23,16 @@ The direct link to the palette corrections under colour vision simulation.
 
 ## Themes - OS mode following
 
-Nine themes ship with the template.
+Ten themes ship with the template.
 
 - Dark: harbor, github, solarized, oledblack, ayu.
-- Light: vercel, tokyonight, cursor, orng.
+- Light: vercel, tokyonight, cursor, orng, print (the `print friendly` white sheet).
 
 ### Shared theme names with the foton converter
 
-The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) is a separate program with the same nine theme names. The names are shared for interoperability: a link carries the mode and both names, and each page resolves them through its own table, so a theme picked in one tool opens in the other. The six values behind a name are tuned and applied for the page itself, and the two toolbars differ: the converter has a serif switch and sets running text, while a diagram page has no font control and carries cards and captions.
-The two tables stay apart; they are never copied into each other or aligned value by value. One index can list diagram pages and converted markdown pages together.
+The [foton md html converter](https://github.com/chezhenkie/foton-md-html-converter) is a separate program with the same nine theme names plus `print` as its tenth light theme. The names are shared for interoperability: a link carries the mode, both names, boldness and size, and each page resolves them through its own table, so a theme picked in one tool opens in the other. The six values behind a name are tuned and applied for the page itself, and the toolbars differ: the converter has a serif switch and sets running text, while a diagram page has no serif switch and carries cards and captions. The two tables stay apart; they are never copied into each other or aligned value by value. One index can list diagram pages and converted markdown pages together.
 
-A freeform map page can put several systems on one page, each in one of the nine themes on a shared grey field. The page shell keeps its own theme, and one system never mixes palettes.
+A freeform map page can put several systems on one page, each in one of the ten themes on a shared grey field. The page shell keeps its own theme, and one system never mixes palettes.
 
 ## Sample page
 
@@ -46,19 +45,19 @@ Light, dark and print-friendly theming:
 
 ## Toolbar
 
-The toolbar holds seven controls. `go back` sits at the left end, follows browser history and greys out when there is no earlier page. The mode switch picks light or dark, and the page follows the OS until the reader picks. The `dark theme` and `light theme` menus list five and four names, and each mode keeps its own pick. On a phone the bar wraps to two rows, the controls first and the sliders second, and the back and print labels and the dividers drop. Every local `.html` link carries the mode and both theme names, so a page opened from an index keeps the reader's pick; nothing is stored.
+The toolbar holds the page controls. `go back` sits at the left end, follows browser history and greys out when there is no earlier page. The mode switch picks light or dark, and the page follows the OS until the reader picks. The `theme` foldout lists `print friendly` at the top, then the five dark names with a moon icon on harbor and a divider, then the four remaining light names with a sun icon on vercel; each mode keeps its own pick. The brightness slider stands on its own, and the `adjust` foldout carries saturation, boldness (200 to 700, step 10) and size (12.25 to 20, step 0.25). On a phone the bar wraps to two rows at 780 px and below, labels drop, and the foldouts open below the bar. Every local `.html` link carries the mode, both theme names, boldness and size, so a page opened from an index keeps the reader's state; nothing is stored.
 
 <img src="docs/bar-dark.png" alt="Toolbar in dark mode"><br>
 <img src="docs/bar-light.png" alt="Toolbar in light mode">
 
-`print friendly` shows the printed colours and restores the theme when switched off.
+`print friendly` is the light theme `print` with white paper, black ink and grey rules, selected like any other name. Printing any theme hides the toolbar, resets the main padding inside a 12 mm page margin and keeps the selected colors and typography.
 
-<img src="docs/bar-print-friendly.png" alt="Toolbar with print friendly on">
+<img src="docs/bar-print-friendly.png" alt="Toolbar with the theme menu open on print friendly">
 
-Brightness and saturation shift the current theme in seven steps each, from -3 to +3, and leave the saved pick alone.
+Brightness and saturation shift the current theme in seven steps each, from -3 to +3, and leave the saved pick alone. Boldness and size set the page copy weight and scale and, on flow pages, the diagram text too; a freeform map page sets `data-layout="freeform"` on the html element so the map canvas stays at its base sizes. Both rewrite the current history entry and travel in links; invalid values are ignored.
 
-<img src="docs/slider-dark.png" alt="Brightness and saturation sliders in dark mode"><br>
-<img src="docs/slider-light.png" alt="Brightness and saturation sliders at -1 and +2 in light mode">
+<img src="docs/slider-dark.png" alt="Brightness at -1 and the adjust panel in dark mode"><br>
+<img src="docs/slider-light.png" alt="Brightness at 2 and the adjust panel with bold 500 and size 18 in light mode">
 
 ## Index page
 
@@ -69,6 +68,8 @@ A folder of finished diagram pages and documents can open on one index page. `ag
 `fonts/` holds the Geist and Geist Mono typefaces used by the documentation. Each family folder carries its WOFF2 files as a zip (`fonts/geist/geist.zip` and `fonts/geist-mono/geist-mono.zip`), the SIL Open Font License 1.1 text, research notes and a self-contained font sheet (`fonts/geist/fontsheet-geist.html` and `fonts/geist-mono/fontsheet-geist-mono.html`) with its PNG preview (`fontsheet-geist.png` and `fontsheet-geist-mono.png`).
 
 Every font sheet embeds its faces as base64 data URIs into `@font-face` rules and opens as one standalone HTML file with no external font files. Font sheet HTML files are large because the static faces are embedded next to the variable faces. `fonts/fontsheet-template.html` is the single-family starting shell with `fonts/template-info.md` as its agent guide and `fonts/fontsheet-template.png` as its preview. `fonts/woff-fonts-readme.md` explains WOFF and WOFF2 for readers: versions, compression, `@font-face`, variable and static files, hinting, licensing and serving notes.
+
+Diagram, index and sample pages embed Geist and Geist Mono normal variable WOFF2 as base64 `@font-face` rules with a concise OFL notice. UI text and SVG text use Geist, titles use Geist Mono, and no font file is fetched.
 
 <hr>
 <hr>
@@ -138,13 +139,13 @@ Run from the repo root:
 python testing-tools/check.py
 ```
 
-The script runs 482 static checks and covers ASCII and LF endings, the theme table, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
+The script runs 515 static checks and covers ASCII and LF endings, the theme table, embedded fonts and typography vars, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
 
 ## Limits
 
 - Flow pages: one main path per diagram, up to seven rows. A decision may fork into two cards on one row. Split longer flows into sections; text budgets are fixed, so cut text or split the step when it does not fit.
 - Map pages: the canvas is free within the shell. Spread out in height before widening, use a larger board for combined systems or presentation frames, and keep text inside its boxes.
-- Themes: one theme per page and no colors of the agent's own. The reader picks from nine installed themes. The choice travels in the links, so an index and its pages open on the same one. A freeform map page with several systems may give each system one theme on a grey field.
+- Themes: one theme per page and no colors of the agent's own. The reader picks from ten installed themes. The choice travels in the links, so an index and its pages open on the same one. A freeform map page with several systems may give each system one theme on a grey field.
 - ASCII only, inline SVG, no external assets.
 - An index lists pages; it is not a dashboard and carries no counts or status.
 

@@ -13,6 +13,8 @@ function El(attrs) {
       setProperty: function (k, v) { this.props[k] = String(v); }
     },
     textContent: '',
+    className: '',
+    innerHTML: '',
     setAttribute: function (k, v) { el.attrs[k] = String(v); },
     getAttribute: function (k) { return k in el.attrs ? el.attrs[k] : null; },
     addEventListener: function (k, fn) { el.handlers[k] = fn; },
@@ -32,28 +34,41 @@ function El(attrs) {
 }
 
 function makeContext(osDark, search, backLen) {
-  var root = El({ 'data-theme': 'light', 'data-print': 'off' });
+  var root = El({});
+  var meta = El({ content: 'light dark' });
   var mode = El({ 'aria-checked': 'true' });
-  var print = El({ 'aria-pressed': 'false' });
   var back = El({});
   back.disabled = true;
   var bri = El({});
   bri.value = '0';
   var sat = El({});
   sat.value = '0';
+  var weight = El({});
+  weight.value = '400';
+  var size = El({});
+  size.value = '16';
   var briOut = El({});
   var satOut = El({});
-  var darkBtn = El({ 'aria-expanded': 'false' });
-  var lightBtn = El({ 'aria-expanded': 'false' });
-  var darkMenu = El({});
-  var lightMenu = El({});
+  var weightOut = El({});
+  var sizeOut = El({});
+  var themeBtn = El({ 'aria-expanded': 'false' });
+  var themeMenu = El({});
+  var printIco = El({}); printIco.className = 'menu-ico';
+  var printLabel = El({}); printLabel.textContent = 'print friendly';
+  var print = El({ role: 'menuitemradio', 'data-mode': 'light', 'data-name': 'print', 'aria-checked': 'false' });
+  print.appendChild(printIco); print.appendChild(printLabel);
+  var sep = El({ role: 'separator' });
+  themeMenu.children.push(print, sep);
+  var adjustBtn = El({ 'aria-expanded': 'false' });
+  var adjustPanel = El({});
   mode.classes.on = true;
   var byId = {
-    back: back, mode: mode, print: print,
-    brightness: bri, saturation: sat,
+    back: back, mode: mode, brightness: bri, saturation: sat,
+    'mock-weight': weight, 'mock-size': size,
     'brightness-value': briOut, 'saturation-value': satOut,
-    'dark-theme': darkBtn, 'light-theme': lightBtn,
-    'dark-menu': darkMenu, 'light-menu': lightMenu
+    'mock-weight-val': weightOut, 'mock-size-val': sizeOut,
+    'theme-btn': themeBtn, 'theme-menu': themeMenu, print: print,
+    'adjust-btn': adjustBtn, 'adjust-panel': adjustPanel
   };
   var mq = {
     matches: osDark,
@@ -72,6 +87,7 @@ function makeContext(osDark, search, backLen) {
     handlers: {},
     getElementById: function (id) { return byId[id] || null; },
     createElement: function () { return El({}); },
+    querySelector: function (sel) { return sel === 'meta[name="color-scheme"]' ? meta : null; },
     querySelectorAll: function () { return [link, docLink]; },
     addEventListener: function (k, fn) { document.handlers[k] = fn; }
   };
@@ -90,12 +106,14 @@ function makeContext(osDark, search, backLen) {
     addEventListener: function (k, fn) { window.handlers[k] = fn; }
   };
   return {
-    root: root, mode: mode, print: print, back: back,
-    darkBtn: darkBtn, lightBtn: lightBtn,
-    bri: bri, sat: sat, briOut: briOut, satOut: satOut,
-    darkMenu: darkMenu, lightMenu: lightMenu, mq: mq, document: document, window: window,
-    link: link, docLink: docLink,
-    bg: function () { return root.style.props['--page-bg']; }
+    root: root, meta: meta, mode: mode, back: back,
+    themeBtn: themeBtn, themeMenu: themeMenu, print: print,
+    adjustBtn: adjustBtn, adjustPanel: adjustPanel,
+    bri: bri, sat: sat, weight: weight, size: size,
+    briOut: briOut, satOut: satOut, weightOut: weightOut, sizeOut: sizeOut,
+    mq: mq, document: document, window: window, link: link, docLink: docLink,
+    bg: function () { return root.style.props['--page-bg']; },
+    prop: function (k) { return root.style.props[k]; }
   };
 }
 
@@ -123,8 +141,19 @@ function ok(value, label) {
   }
 }
 
-function names(el) {
-  return el.children.map(function (c) { return c.textContent; }).join(',');
+function rows(menu) {
+  return menu.children.filter(function (c) { return c.getAttribute('role') === 'menuitemradio'; });
+}
+function names(menu) {
+  return rows(menu).map(function (r) {
+    var label = r.children.filter(function (c) { return c.className !== 'menu-ico'; })[0];
+    return label ? label.textContent : '';
+  }).join(',');
+}
+function row(menu, mode, name) {
+  return rows(menu).filter(function (r) {
+    return r.getAttribute('data-mode') === mode && r.getAttribute('data-name') === name;
+  })[0];
 }
 
 var DARK = 'harbor,github,solarized,oledblack,ayu';
@@ -133,18 +162,21 @@ var LIGHT = 'vercel,tokyonight,cursor,orng';
 var c = makeContext(false);
 run(c);
 ok(c.root.getAttribute('data-theme') === 'light', 'initial light theme');
+ok(c.meta.getAttribute('content') === 'light', 'boot narrows color-scheme meta to light');
 ok(c.mode.getAttribute('aria-checked') === 'true', 'initial light aria');
 ok(c.mode.classList.contains('on') === true, 'initial light thumb');
 ok(c.bg() === '#E1E2E7', 'initial vercel background');
-ok(names(c.darkMenu) === DARK, 'dark menu names');
-ok(names(c.lightMenu) === LIGHT, 'light menu names');
-ok(c.darkMenu.children[0].getAttribute('aria-checked') === 'true', 'dark default harbor marked');
-ok(c.darkMenu.children[4].getAttribute('aria-checked') === 'false', 'ayu not marked by default');
-ok(c.lightMenu.children[0].getAttribute('aria-checked') === 'true', 'light default vercel marked');
-ok(c.lightMenu.children[1].getAttribute('aria-checked') === 'false', 'tokyonight not marked by default');
-ok(c.link.getAttribute('href') === 'other-page.html?mode=light&dark=harbor&light=vercel&via=1',
-   'link carries the initial picks');
+ok(names(c.themeMenu) === 'print friendly,' + DARK + ',' + LIGHT, 'theme menu rows');
+ok(c.themeMenu.children.filter(function (x) { return x.getAttribute('role') === 'separator'; }).length === 2,
+   'two menu separators');
+ok(row(c.themeMenu, 'light', 'vercel').getAttribute('aria-checked') === 'true', 'vercel checked in light');
+ok(row(c.themeMenu, 'dark', 'harbor').getAttribute('aria-checked') === 'false', 'dark pick unchecked in light');
+ok(c.print.getAttribute('aria-checked') === 'false', 'print unchecked by default');
+ok(c.link.getAttribute('href') === 'other-page.html?mode=light&dark=harbor&light=vercel&bold=400&size=16&via=1',
+   'link carries initial state');
 ok(c.docLink.getAttribute('href') === 'notes.md', 'non-page links untouched');
+ok(c.prop('--mock-weight') === '400' && c.prop('--mock-weight-strong') === '600'
+   && c.prop('--mock-scale') === '1', 'default typography vars');
 ok(c.back.disabled === true, 'back disabled with no earlier page');
 
 ok(c.briOut.textContent === '0' && c.satOut.textContent === '0', 'slider readouts start at 0');
@@ -160,82 +192,138 @@ c.bri.handlers.input();
 ok(c.bg() === '#E1E2E7', 'brightness back to the shipped page');
 c.sat.value = '3';
 c.sat.handlers.input();
-ok(c.root.style.props['--accent'] !== '#AD720A', 'saturation moves the accent');
+ok(c.prop('--accent') !== '#AD720A', 'saturation moves the accent');
 ok(c.satOut.textContent === '3', 'saturation readout follows');
 c.sat.value = '0';
 c.sat.handlers.input();
-ok(c.root.style.props['--accent'] === '#AD720A', 'saturation back to the shipped accent');
+ok(c.prop('--accent') === '#AD720A', 'saturation back to the shipped accent');
 
 c.mq.set(true);
 ok(c.root.getAttribute('data-theme') === 'dark', 'os change to dark');
+ok(c.meta.getAttribute('content') === 'dark', 'meta follows os dark');
 ok(c.mode.getAttribute('aria-checked') === 'false', 'os dark aria');
-ok(c.bg() === '#0F1A2B', 'os dark uses harbor');
+ok(c.bg() === '#0C192E', 'os dark uses harbor');
+ok(row(c.themeMenu, 'dark', 'harbor').getAttribute('aria-checked') === 'true', 'dark pick marks in dark');
+ok(row(c.themeMenu, 'light', 'vercel').getAttribute('aria-checked') === 'false', 'light pick unmarks in dark');
 c.mq.set(false);
+ok(c.meta.getAttribute('content') === 'light', 'meta follows os light');
 ok(c.bg() === '#E1E2E7', 'os back to vercel');
 
-c.darkBtn.click();
-ok(c.darkMenu.classList.contains('open') === true, 'dark menu opens');
-ok(c.darkBtn.getAttribute('aria-expanded') === 'true', 'dark button expanded');
-ok(c.darkMenu.children[0].focused === true, 'menu opens on the marked row');
-c.document.activeElement = c.darkMenu.children[0];
-c.darkMenu.handlers.keydown.call(c.darkMenu, { key: 'ArrowDown', preventDefault: function () {} });
-ok(c.darkMenu.children[1].focused === true, 'arrow down moves one row');
-c.document.activeElement = c.darkMenu.children[1];
-c.darkMenu.handlers.keydown.call(c.darkMenu, { key: 'End', preventDefault: function () {} });
-ok(c.darkMenu.children[c.darkMenu.children.length - 1].focused === true, 'End moves to the last row');
+c.themeBtn.click();
+ok(c.themeMenu.classList.contains('open') === true, 'theme menu opens');
+ok(c.themeBtn.getAttribute('aria-expanded') === 'true', 'theme button expanded');
+ok(row(c.themeMenu, 'light', 'vercel').focused === true, 'menu opens on the checked row');
+var rws = rows(c.themeMenu);
+c.document.activeElement = row(c.themeMenu, 'light', 'vercel');
+c.themeMenu.handlers.keydown.call(c.themeMenu, { key: 'ArrowDown', preventDefault: function () {} });
+ok(row(c.themeMenu, 'light', 'tokyonight').focused === true, 'arrow down moves one row');
+c.document.activeElement = row(c.themeMenu, 'light', 'orng');
+c.themeMenu.handlers.keydown.call(c.themeMenu, { key: 'End', preventDefault: function () {} });
+ok(c.document.activeElement !== null, 'End keeps a focused row');
+ok(row(c.themeMenu, 'light', 'orng').focused === true, 'End moves to the last row');
+c.themeMenu.handlers.keydown.call(c.themeMenu, { key: 'Home', preventDefault: function () {} });
+ok(c.print.focused === true, 'Home moves to the first row');
+c.document.activeElement = row(c.themeMenu, 'light', 'vercel');
+c.themeMenu.handlers.keydown.call(c.themeMenu, { key: 'ArrowUp', preventDefault: function () {} });
+ok(row(c.themeMenu, 'dark', 'ayu').focused === true, 'arrow up skips the separator');
 c.document.handlers.keydown.call(c.document, { key: 'Escape' });
-ok(c.darkMenu.classList.contains('open') === false, 'escape closes the menu');
-ok(c.darkBtn.focused === true, 'escape returns focus to the theme button');
+ok(c.themeMenu.classList.contains('open') === false, 'escape closes the menu');
+ok(c.themeBtn.focused === true, 'escape returns focus to the theme button');
 
-c.darkBtn.click();
-c.darkMenu.children[0].click();
+c.themeBtn.click();
+row(c.themeMenu, 'dark', 'harbor').click();
 ok(c.root.getAttribute('data-theme') === 'dark', 'pick harbor switches to dark');
-ok(c.bg() === '#0F1A2B', 'harbor background applied');
-ok(c.darkMenu.children[0].getAttribute('aria-checked') === 'true', 'harbor marked');
-ok(c.darkMenu.children[4].getAttribute('aria-checked') === 'false', 'ayu unmarked');
-ok(c.darkMenu.classList.contains('open') === false, 'menu closes after pick');
-ok(c.darkBtn.getAttribute('aria-expanded') === 'false', 'button collapsed after pick');
+ok(c.meta.getAttribute('content') === 'dark', 'meta follows manual dark pick');
+ok(c.bg() === '#0C192E', 'harbor background applied');
+ok(row(c.themeMenu, 'dark', 'harbor').getAttribute('aria-checked') === 'true', 'harbor marked');
+ok(row(c.themeMenu, 'dark', 'ayu').getAttribute('aria-checked') === 'false', 'ayu unmarked');
+ok(c.themeMenu.classList.contains('open') === false, 'menu closes after pick');
+ok(c.themeBtn.getAttribute('aria-expanded') === 'false', 'button collapsed after pick');
+ok(c.themeBtn.focused === true, 'focus returns to the theme button after pick');
+ok(c.window.history.url === '?mode=dark&dark=harbor&light=vercel&bold=400&size=16',
+   'theme pick rewrites the history entry');
 
 c.mode.click();
+ok(c.meta.getAttribute('content') === 'light', 'meta follows mode switch to light');
 ok(c.bg() === '#E1E2E7', 'mode switch returns to vercel');
-ok(c.window.history.url === '?mode=light&dark=harbor&light=vercel',
+ok(c.window.history.url === '?mode=light&dark=harbor&light=vercel&bold=400&size=16',
    'mode change rewrites the history entry');
-c.lightBtn.click();
-c.lightMenu.children[1].click();
-ok(c.root.style.props['--line'] === '#6B7280', 'tokyonight light line applied');
-ok(c.link.getAttribute('href') === 'other-page.html?mode=light&dark=harbor&light=tokyonight&via=1',
+row(c.themeMenu, 'light', 'tokyonight').click();
+ok(c.prop('--line') === '#6B7280', 'tokyonight light line applied');
+ok(c.link.getAttribute('href') === 'other-page.html?mode=light&dark=harbor&light=tokyonight&bold=400&size=16&via=1',
    'link follows a theme pick');
-ok(c.window.history.url === '?mode=light&dark=harbor&light=tokyonight',
-   'theme pick rewrites the history entry');
+ok(c.window.history.url === '?mode=light&dark=harbor&light=tokyonight&bold=400&size=16',
+   'theme pick rewrites the history entry with the pick');
 c.mode.click();
-ok(c.bg() === '#0F1A2B', 'harbor remembered across mode switch');
-ok(c.window.history.url === '?mode=dark&dark=harbor&light=tokyonight',
+ok(c.bg() === '#0C192E', 'harbor remembered across mode switch');
+ok(c.window.history.url === '?mode=dark&dark=harbor&light=tokyonight&bold=400&size=16',
    'mode change from a pick rewrites the entry');
 c.mq.set(true);
 c.mq.set(false);
 ok(c.root.getAttribute('data-theme') === 'dark', 'os ignored after manual toggle');
 
 c.print.click();
-ok(c.root.getAttribute('data-print') === 'on', 'print on');
-ok(c.print.getAttribute('aria-pressed') === 'true', 'print aria on');
-ok(c.bg() === 'var(--print-bg)', 'print white page');
-ok(c.root.style.props['--muted'] === 'var(--print-muted)', 'print muted aliases the palette');
-ok(c.root.style.props['--thumb'] === '#CBCBCB', 'print light thumb');
-c.bri.value = '1';
+ok(c.root.getAttribute('data-theme') === 'light', 'print friendly switches to light');
+ok(c.bg() === '#FFFFFF' && c.prop('--card') === '#FFFFFF', 'print theme white page and card');
+ok(c.prop('--page-ink') === '#000000' && c.prop('--accent') === '#000000', 'print theme black ink');
+ok(c.prop('--page-muted') === '#333333' && c.prop('--page-line') === '#9A9A9A', 'print theme muted and line');
+ok(c.print.getAttribute('aria-checked') === 'true', 'print row checked');
+ok(row(c.themeMenu, 'light', 'vercel').getAttribute('aria-checked') === 'false', 'vercel unchecked in print');
+ok(c.prop('--thumb') === '#CBCBCB' && c.prop('--thumb-line') === '#888888', 'print uses light thumb');
+c.bri.value = '-1';
 c.bri.handlers.input();
-ok(c.bg() === 'var(--print-bg)', 'print ignores the sliders');
+ok(c.prop('--page-bg') !== '#FFFFFF', 'print theme adjusts with the sliders');
 c.bri.value = '0';
 c.bri.handlers.input();
-c.print.click();
-ok(c.root.getAttribute('data-print') === 'off', 'print off');
-ok(c.bg() === '#0F1A2B', 'print off restores harbor');
-ok(c.root.style.props['--thumb'] === '#2E2E2E', 'print off restores dark thumb');
-ok(c.root.style.props['--thumb-line'] === '#777777', 'print off restores dark thumb line');
-ok(c.print.getAttribute('aria-pressed') === 'false', 'print aria off');
+ok(c.bg() === '#FFFFFF' && c.prop('--accent') === '#000000', 'print theme back at zero steps');
+c.mode.click();
+ok(c.root.getAttribute('data-theme') === 'dark', 'mode switch leaves the print light pick');
+ok(c.prop('--page-bg') === '#0C192E', 'dark keeps harbor after print');
+c.mode.click();
+ok(c.bg() === '#FFFFFF', 'light remembers print friendly');
 
-c.darkBtn.click();
-c.darkMenu.children[4].click();
-ok(c.bg() === '#0B0E14', 'ayu selected again');
+c.adjustBtn.click();
+ok(c.adjustPanel.classList.contains('open') === true, 'adjust panel opens');
+ok(c.adjustBtn.getAttribute('aria-expanded') === 'true', 'adjust button expanded');
+c.themeBtn.click();
+ok(c.themeMenu.classList.contains('open') === true, 'theme menu opens');
+ok(c.adjustPanel.classList.contains('open') === false, 'opening the theme menu closes the adjust panel');
+c.adjustBtn.click();
+ok(c.adjustPanel.classList.contains('open') === true, 'adjust opens from theme open');
+ok(c.themeMenu.classList.contains('open') === false, 'opening adjust closes the theme menu');
+c.document.handlers.keydown.call(c.document, { key: 'Escape' });
+ok(c.adjustPanel.classList.contains('open') === false, 'escape closes the adjust panel');
+ok(c.adjustBtn.focused === true, 'escape returns focus to adjust');
+var outside = { closest: function () { return null; } };
+c.adjustBtn.click();
+c.document.handlers.click.call(c.document, { target: outside });
+ok(c.adjustPanel.classList.contains('open') === false, 'outside click closes adjust');
+c.themeBtn.click();
+c.document.handlers.click.call(c.document, { target: outside });
+ok(c.themeMenu.classList.contains('open') === false, 'outside click closes theme menu');
+
+// Typography controls: bold and size rewrite history, keep OS following, and travel in links.
+var t = makeContext(false);
+run(t);
+t.weight.value = '600';
+t.weight.handlers.input();
+ok(t.prop('--mock-weight') === '600' && t.prop('--mock-weight-strong') === '800', 'bold slider sets weights');
+ok(t.weightOut.textContent === '600', 'bold readout follows');
+ok(t.window.history.url === '?mode=light&dark=harbor&light=vercel&bold=600&size=16', 'bold writes the history entry');
+ok(t.link.getAttribute('href') === 'other-page.html?mode=light&dark=harbor&light=vercel&bold=600&size=16&via=1',
+   'bold travels in links');
+t.size.value = '18.5';
+t.size.handlers.input();
+ok(t.prop('--mock-scale') === String(18.5 / 16), 'size slider sets the scale');
+ok(t.sizeOut.textContent === '18.50', 'size readout shows two decimals');
+ok(t.link.getAttribute('href') === 'other-page.html?mode=light&dark=harbor&light=vercel&bold=600&size=18.5&via=1',
+   'size travels in links');
+t.mq.set(true);
+ok(t.root.getAttribute('data-theme') === 'dark', 'os still follows after bold and size');
+t.weight.value = '999';
+t.weight.handlers.input();
+ok(t.prop('--mock-weight') === '400' && t.prop('--mock-weight-strong') === '600',
+   'invalid bold falls back to 400 in the engine');
 
 var b = makeContext(false, '', 2);
 run(b);
@@ -281,37 +369,66 @@ ok(s.back.title === 'Go back', 'back title follows the state');
 var d = makeContext(true);
 run(d);
 ok(d.root.getAttribute('data-theme') === 'dark', 'initial os dark theme');
-ok(d.bg() === '#0F1A2B', 'initial os dark harbor');
+ok(d.bg() === '#0C192E', 'initial os dark harbor');
 ok(d.mode.getAttribute('aria-checked') === 'false', 'initial os dark aria');
-ok(d.print.getAttribute('aria-pressed') === 'false', 'initial print off');
 d.mq.set(false);
 ok(d.root.getAttribute('data-theme') === 'light', 'os follow before manual');
 ok(d.bg() === '#E1E2E7', 'os light vercel');
 
 var g = makeContext(false);
 run(g);
-g.lightBtn.click();
-g.lightMenu.children[1].click();
+row(g.themeMenu, 'light', 'tokyonight').click();
 ok(g.root.getAttribute('data-theme') === 'light', 'theme pick stays light');
-ok(g.root.style.props['--line'] === '#6B7280', 'tokyonight line after pick');
+ok(g.prop('--line') === '#6B7280', 'tokyonight line after pick');
 g.mq.set(true);
 ok(g.root.getAttribute('data-theme') === 'light', 'theme pick stops os follow');
-ok(g.root.style.props['--line'] === '#6B7280', 'theme pick survives os change');
+ok(g.prop('--line') === '#6B7280', 'theme pick survives os change');
 
-var p = makeContext(false, '?mode=dark&dark=ayu&light=cursor&via=1');
+var p = makeContext(false, '?mode=dark&dark=ayu&light=cursor&bold=600&size=18&via=1');
+p.window.location.protocol = 'http:';
 run(p);
 ok(p.root.getAttribute('data-theme') === 'dark', 'link mode read on load');
 ok(p.bg() === '#0B0E14', 'link dark pick applied');
-ok(p.darkMenu.children[4].getAttribute('aria-checked') === 'true', 'link dark pick marked');
-ok(p.lightMenu.children[2].getAttribute('aria-checked') === 'true', 'link light pick marked');
-ok(p.link.getAttribute('href') === 'other-page.html?mode=dark&dark=ayu&light=cursor&via=1',
+ok(row(p.themeMenu, 'dark', 'ayu').getAttribute('aria-checked') === 'true', 'link dark pick marked');
+ok(row(p.themeMenu, 'light', 'cursor').getAttribute('aria-checked') === 'false', 'inactive mode pick unmarked');
+ok(p.prop('--mock-weight') === '600' && p.prop('--mock-weight-strong') === '800', 'link bold applied');
+ok(p.prop('--mock-scale') === String(18 / 16), 'link size applied');
+ok(p.weightOut.textContent === '600' && p.sizeOut.textContent === '18.00', 'link typography readouts');
+ok(p.link.getAttribute('href') === 'other-page.html?mode=dark&dark=ayu&light=cursor&bold=600&size=18&via=1',
    'link state carried onward');
-ok(!('change' in p.mq.handlers), 'no os listener when the link carries the mode');
+ok(p.window.history.url === '?mode=dark&dark=ayu&light=cursor&bold=600&size=18&via=1',
+   'initial link state stays in the history entry with the marker');
 p.mq.set(false);
 ok(p.root.getAttribute('data-theme') === 'dark', 'link state survives an os change');
-p.darkMenu.children[0].click();
-ok(p.window.history.url === '?mode=dark&dark=harbor&light=cursor&via=1',
+row(p.themeMenu, 'dark', 'harbor').click();
+ok(p.window.history.url === '?mode=dark&dark=harbor&light=cursor&bold=600&size=18&via=1',
    'arrival marker survives a theme pick');
+ok(row(p.themeMenu, 'light', 'cursor').getAttribute('aria-checked') === 'false',
+   'inactive light pick stays unmarked');
+
+var inv = makeContext(false, '?mode=light&dark=constructor&light=print&bold=555&size=17.1');
+run(inv);
+ok(inv.root.getAttribute('data-theme') === 'light', 'invalid query keeps the mode');
+ok(inv.bg() === '#FFFFFF', 'print name accepted as a light theme');
+ok(inv.print.getAttribute('aria-checked') === 'true', 'print marked from link');
+ok(inv.prop('--mock-weight') === '400' && inv.prop('--mock-scale') === '1', 'invalid bold and size ignored');
+ok(inv.window.history.url === '?mode=light&dark=harbor&light=print&bold=400&size=16',
+   'invalid query fields are dropped from the entry');
+
+var uni = makeContext(false, '?bold=500&size=18');
+run(uni);
+ok(uni.root.getAttribute('data-theme') === 'light', 'typography-only query starts in os mode');
+ok(uni.prop('--mock-weight') === '500', 'typography-only query applies bold');
+uni.mq.set(true);
+ok(uni.root.getAttribute('data-theme') === 'dark', 'typography-only query keeps os following');
+ok(uni.bg() === '#0C192E', 'os dark after typography-only query');
+ok(uni.window.history.url === '?mode=dark&dark=harbor&light=vercel&bold=500&size=18',
+   'bold change syncs the entry without manual mode');
+
+var junk = makeContext(false, '?foo=bar&dark=constructor');
+run(junk);
+ok(junk.root.getAttribute('data-theme') === 'light' && junk.bg() === '#E1E2E7', 'unknown fields and names ignored');
+ok(junk.window.history.url === '', 'unknown fields do not rewrite the entry');
 
 if (failures) {
   console.log('harness failures: ' + failures);

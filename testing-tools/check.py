@@ -73,8 +73,7 @@ check(demo.count("<h1") == 1, "demo one h1")
 check(demo.count('<p class="sub">') == 1, "demo one sub")
 check(demo.count("<footer") == 1 and "<footer></footer>" in demo, "demo empty footer line")
 check(pages == demo, "pages demo matches demo")
-check(re.search(r'<html[^>]*data-theme="light"[^>]*data-print="off"', demo[:200]),
-      "demo initial state attributes")
+check(re.search(r'<html lang="en">', demo[:200]) is not None, "demo initial html element")
 check(len(re.findall(r"<section>", demo)) == 1, "demo one bare section")
 check(not re.search(r"<section[^>]+>", demo), "no section attributes")
 check('<span class="meta">' not in demo, "no palette meta labels")
@@ -83,90 +82,113 @@ check('<span class="meta">' not in demo, "no palette meta labels")
 tb_m = re.search(r'<div id="tb".*?\n</div>', demo, re.S)
 tb = tb_m.group(0) if tb_m else ""
 check(bool(tb), "demo top bar")
-order = [tb.find(x) for x in ('id="back"', 'id="print"', 'id="mode"', 'id="dark-theme"',
-                              'id="light-theme"', 'id="brightness"', 'id="saturation"')]
+order = [tb.find(x) for x in ('id="back"', 'id="mode"', 'id="theme-btn"', 'id="print"',
+                              'id="brightness"', 'id="adjust-btn"')]
 check(all(v >= 0 for v in order) and order == sorted(order),
-      "bar order back, print, mode, dark, light, brightness, saturation")
+      "bar order back, mode, theme, print row, brightness, adjust")
 check(re.search(r'<button class="tb-btn back" id="back"[^>]*disabled[^>]*aria-label="Go back"', tb) is not None,
       "back control starts disabled")
-check(re.search(r'<button class="tb-btn" id="print"[^>]*aria-pressed="false"', tb) is not None,
-      "print control")
 check(re.search(r'<button class="toggle on" id="mode"[^>]*role="switch"[^>]*aria-checked="true"', tb) is not None,
       "mode switch")
-check(re.search(r'<button class="tb-btn fold" id="dark-theme"[^>]*aria-expanded="false"'
-                r'[^>]*aria-haspopup="true"[^>]*aria-controls="dark-menu"', tb) is not None,
-      "dark theme foldout button")
-check(re.search(r'<button class="tb-btn fold" id="light-theme"[^>]*aria-expanded="false"'
-                r'[^>]*aria-haspopup="true"[^>]*aria-controls="light-menu"', tb) is not None,
-      "light theme foldout button")
-check(re.search(r'<div class="menu" id="dark-menu" role="menu" aria-label="Dark theme"></div>', tb) is not None,
-      "dark menu empty shell")
-check(re.search(r'<div class="menu" id="light-menu" role="menu" aria-label="Light theme"></div>', tb) is not None,
-      "light menu empty shell")
-for bid in ("back", "print", "mode"):
+check(re.search(r'<button class="tb-btn fold" id="theme-btn"[^>]*aria-expanded="false"'
+                r'[^>]*aria-haspopup="true"[^>]*aria-controls="theme-menu"', tb) is not None,
+      "theme foldout button")
+check(re.search(r'<div class="menu" id="theme-menu" role="menu" aria-label="Theme">', tb) is not None,
+      "theme menu shell")
+check(re.search(r'<button id="print" type="button" role="menuitemradio" aria-checked="false"'
+                r' data-mode="light" data-name="print" title="Print friendly">', tb) is not None,
+      "print friendly row")
+check(re.search(r'<div class="menu-sep" role="separator"></div>', tb) is not None,
+      "menu separator in the markup")
+check(re.search(r'<button class="tb-btn fold" id="adjust-btn"[^>]*aria-expanded="false"'
+                r'[^>]*aria-haspopup="true"[^>]*aria-controls="adjust-panel"', tb) is not None,
+      "adjust foldout button")
+check(re.search(r'<div class="slider-panel" id="adjust-panel" role="group"'
+                r' aria-label="Saturation, boldness and size">', tb) is not None,
+      "adjust panel shell")
+for bid in ("back", "mode"):
     m = re.search(r'<button[^>]*id="%s"[^>]*>' % bid, tb)
     tag = m.group(0) if m else ""
     check('aria-label="' in tag and 'title="' in tag, "bar label " + bid)
-for bid in ("dark-theme", "light-theme"):
+for bid in ("theme-btn", "adjust-btn"):
     m = re.search(r'<button[^>]*id="%s"[^>]*>' % bid, tb)
     tag = m.group(0) if m else ""
     check('title="' in tag, "bar title " + bid)
-check(tb.count("<svg") == 6 and len(re.findall(r'<svg[^>]*aria-hidden="true"', tb)) == 6,
-      "bar six icons")
+check(tb.count("<svg") == 8 and len(re.findall(r'<svg[^>]*aria-hidden="true"', tb)) == 7,
+      "bar eight icons with the print icon inside its hidden gutter")
 check('stroke-width="1.4"' in tb and '<path d="M20 12H5M11 6l-6 6 6 6"/>' in tb,
       "back thin left arrow")
-check(">dark theme</button>" in tb and ">light theme</button>" in tb, "theme button text")
+check(">theme</button>" in tb and ">adjust</button>" in tb, "foldout button text")
 theme_btns = re.findall(r'<button class="tb-btn fold".*?</button>', tb, re.S)
-check(len(theme_btns) == 2 and all("<svg" not in b for b in theme_btns), "no icons in theme buttons")
-check(re.sub(r"<[^>]+>", "", tb).split() == ["go", "back", "print", "friendly", "dark", "theme",
-                                             "light", "theme", "0", "0"],
+check(len(theme_btns) == 2 and all("<svg" not in b for b in theme_btns), "no icons in foldout buttons")
+check(re.sub(r"<[^>]+>", "", tb).split() == ["go", "back", "theme", "print", "friendly", "0",
+                                             "adjust", "sat", "0", "bold", "400", "size", "16.00"],
       "bar visible text")
+check(tb.count('role="menuitemradio"') == 1 and tb.count('data-name="print"') == 1,
+      "static print row in the menu")
 for sid in ("brightness", "saturation"):
     m = re.search(r'<input[^>]*id="%s"[^>]*>' % sid, tb)
     tag = m.group(0) if m else ""
     check('type="range"' in tag and 'min="-3"' in tag and 'max="3"' in tag
           and 'step="1"' in tag and 'value="0"' in tag and 'aria-label="' in tag,
           "slider " + sid)
-check(tb.find('id="light-theme"') < tb.find('id="brightness"'), "sliders right of the theme buttons")
-check(tb.count('class="sl"') == 2 and tb.count('class="v"') == 2, "two sliders with readouts")
+check('id="mock-weight"' in tb and 'min="200" max="700" step="10" value="400"' in tb
+      and 'id="mock-size"' in tb and 'min="12.25" max="20" step="0.25" value="16"' in tb,
+      "adjust slider ranges")
+check('id="mock-weight-val"' in tb and '>400</output>' in tb
+      and 'id="mock-size-val"' in tb and '>16.00</output>' in tb, "adjust readouts")
+check(tb.find('id="theme-btn"') < tb.find('id="print"') < tb.find('id="brightness"')
+      and tb.find('id="brightness"') < tb.find('id="adjust-btn"'), "controls in order")
+check(tb.count('class="sl"') == 4 and tb.count('class="v"') == 4, "four sliders with readouts")
 
 # Bar and menu CSS
 check(re.search(r"#tb\s*\{[^}]*position:\s*fixed", demo) is not None, "bar fixed")
 check(re.search(r"#tb\s*\{[^}]*height:\s*24px", demo) is not None, "bar 24 px")
 check(re.search(r"#tb\s*\{[^}]*justify-content:\s*flex-end", demo) is not None, "bar right aligned")
-check(re.search(r"#tb\s*\{[^}]*font:\s*10px/1", demo) is not None, "bar 10 px font")
+check(re.search(r"#tb\s*\{[^}]*font:\s*10px/1 var\(--font-ui\)", demo) is not None, "bar 10 px Geist font")
 check(re.search(r"#tb\s*\{[^}]*background:\s*var\(--page-bg\)", demo) is not None,
       "bar page background")
 tb_css = re.search(r"#tb\s*\{.*?\}", demo, re.S).group(0)
 check("border-bottom" not in tb_css, "bar no divider")
 check(re.search(r"#tb\s*\{[^}]*padding:\s*0 28px", demo) is not None, "bar inset")
-check("@media (max-width: 680px)" in demo and "flex-wrap: wrap" in demo,
+check("@media (max-width: 780px)" in demo and "flex-wrap: wrap" in demo,
       "bar wraps on a narrow screen")
 check(".brk { display: none; }" in demo and "#tb .brk { display: block" in demo
       and "#tb .tb-btn span { display: none; }" in demo, "bar sliders start a second row")
-check(re.search(r"\.tb-btn\s*\{[^}]*height:\s*18px", demo) is not None
-      and re.search(r"\.tb-btn\s*\{[^}]*padding:\s*0 6px", demo) is not None
-      and re.search(r"\.tb-btn\s*\{[^}]*gap:\s*4px", demo) is not None, "bar button size")
+check(re.search(r"\.tb-btn\s*\{[^}]*height:\s*21px", demo) is not None
+      and re.search(r"\.tb-btn\s*\{[^}]*padding:\s*0 8px", demo) is not None
+      and re.search(r"\.tb-btn\s*\{[^}]*gap:\s*4px", demo) is not None
+      and re.search(r"\.tb-btn\s*\{[^}]*font-size:\s*11px;\s*font-weight:\s*600", demo) is not None,
+      "bar button size and type")
 check(re.search(r"\.tb-btn:disabled\s*\{\s*opacity:\s*0\.4;\s*cursor:\s*default;\s*\}", demo) is not None,
       "back greys out when disabled")
 check(re.search(r"\.tb-btn\.back\s*\{\s*font-weight:\s*300;", demo) is not None,
       "back thin lettering")
 check(re.search(r"\.tb-btn\.back\s*\{[^}]*margin-right:\s*auto", demo) is not None,
       "back sits at the left end")
-check(re.search(r"\.tb-btn\.fold\s*\{\s*min-width:\s*68px;\s*\}", demo) is not None,
-      "theme buttons equal width")
+check(re.search(r"\.tb-btn\.fold\s*\{\s*min-width:\s*74px;\s*\}", demo) is not None,
+      "foldout buttons 74 px wide")
 check(re.search(r"\.tb-btn\.fold::after\s*\{[^}]*border-top:\s*4px solid currentColor", demo)
-      is not None, "theme button caret")
+      is not None, "foldout button caret")
 check(re.search(r"\.menu\s*\{[^}]*position:\s*absolute", demo) is not None, "menu overlay")
-check(re.search(r"\.menu\s*\{[^}]*top:\s*21px", demo) is not None, "menu below bar")
+check(re.search(r"\.menu\s*\{[^}]*top:\s*23px", demo) is not None, "menu below bar")
 check(re.search(r"\.menu\.open\s*\{\s*display:\s*flex;\s*\}", demo) is not None, "menu open state")
+check(re.search(r"\.menu button\s*\{[^}]*height:\s*18px", demo) is not None
+      and re.search(r"\.menu button\s*\{[^}]*gap:\s*6px", demo) is not None,
+      "menu row size and icon gap")
+check(".menu .menu-sep { height: 1px; margin: 3px 0; background: var(--tb-line); }" in demo,
+      "menu separators")
+check(".menu-ico { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; flex: none; }" in demo,
+      "menu icon gutter")
 check(re.search(r'\.menu button\[aria-checked="true"\]\s*\{[^}]*background:\s*var\(--accent\)', demo)
       is not None, "menu selected uses accent")
-check(re.search(r'html\[data-theme="dark"\] \.menu button:hover:not\(\[aria-checked="true"\]\),\s*'
-                r'html\[data-theme="dark"\] \.menu button:focus-visible:not\(\[aria-checked="true"\]\)\s*'
+check(re.search(r'(?<!html\[data-theme="dark"\] )\.menu button:hover:not\(\[aria-checked="true"\]\),\s*'
+                r'(?<!html\[data-theme="dark"\] )\.menu button:focus-visible:not\(\[aria-checked="true"\]\)\s*'
                 r'\{[^}]*background:\s*color-mix\(in srgb,\s*var\(--accent\) 20%,\s*var\(--page-bg\)\)'
-                r'[^}]*color:\s*var\(--page-ink\)', demo) is not None,
-      "dark menu hover takes the accent tint")
+                r'[^}]*color:\s*var\(--page-ink\)', demo) is not None
+      and '.menu button:hover, .menu button:focus-visible' not in demo
+      and 'html[data-theme="dark"] .menu button:hover' not in demo,
+      "menu hover takes the accent tint in both modes")
 check(re.search(r"\.toggle\s*\{[^}]*width:\s*44px;[^}]*height:\s*20px", demo) is not None,
       "mode switch 44 x 20")
 check(re.search(r"\.toggle-thumb\s*\{[^}]*width:\s*16px;[^}]*height:\s*16px", demo) is not None,
@@ -175,41 +197,66 @@ check(".toggle .ico-l { left: 7px;" in demo and ".toggle .ico-r { right: 8px;" i
       "switch icons centered")
 check(re.search(r"\.sl input\[type=range\]\s*\{[^}]*width:\s*48px", demo) is not None,
       "slider 48 px track")
-check(re.search(r"\.sl input\[type=range\]::-webkit-slider-thumb\s*\{[^}]*width:\s*10px", demo) is not None,
-      "slider 10 px thumb")
-check(".tb-btn.on { background: var(--tb-ink); color: var(--page-bg);" in demo, "print active fill")
+check(re.search(r"\.sl input\[type=range\]::-webkit-slider-thumb\s*\{[^}]*width:\s*16px", demo) is not None,
+      "slider 16 px thumb")
+check(re.search(r"\.slider-panel\s*\{[^}]*width:\s*366px", demo) is not None
+      and ".slider-panel.open { display: flex; }" in demo, "adjust panel 366 px")
+check(re.search(r"\.slider-panel label\s*\{[^}]*width:\s*42px", demo) is not None
+      and re.search(r"\.slider-panel \.sl \.v\s*\{[^}]*min-width:\s*48px", demo) is not None,
+      "adjust panel labels and readouts")
+check("position: fixed; top: 62px; right: 10px; left: auto;" in demo,
+      "flyouts fixed below the bar on mobile")
 check(not re.search(r'<svg\b[^>]*\s(?:width|height)="', demo), "no fixed svg size")
-check(re.search(r"h2\s*\{[^}]*display:\s*inline-block;[^}]*font:\s*600 15px/1\.4 ui-monospace[^;]*;[^}]*border-bottom:\s*2px solid var\(--accent\)", demo)
-      is not None, "h2 title uses console font and accent rule")
+check(re.search(r"h2\s*\{[^}]*font-family:\s*var\(--font-mono\)[^}]*font-weight:\s*var\(--mock-weight-strong\)[^}]*border-bottom:\s*2px solid var\(--accent\)", demo, re.S)
+      is not None, "h2 title uses Geist Mono and accent rule")
 
-# Print rules: one palette in :root, aliased by @media print and by the bar script.
+# Fonts and typography
+check(demo.count("@font-face") == 2 and demo.count("data:font/woff2;base64,") == 2,
+      "two embedded font faces")
+check('font-family: "Geist";' in demo and 'font-family: "Geist Mono";' in demo
+      and demo.count("font-weight: 100 900") == 2 and demo.count("font-display: swap") == 2,
+      "Geist and Geist Mono variable faces")
+check('<!-- Geist and Geist Mono fonts: Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font), SIL Open Font License 1.1 (https://openfontlicense.org). -->' in demo,
+      "concise font notice after the title")
+check('--font-ui: "Geist", ui-sans-serif, system-ui, sans-serif;' in demo
+      and '--font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Consolas, monospace;' in demo,
+      "Geist stacks")
+check('font: 15px/1.45' not in demo and "Segoe UI" not in demo and "Cascadia Mono" not in demo,
+      "OS UI and console stacks replaced")
+check("font-family: var(--font-ui);" in demo and "font-size: calc(15px * var(--mock-scale));" in demo
+      and "font-weight: var(--mock-weight);" in demo, "body uses Geist and typography vars")
+check("svg { display: block; width: 100%; height: auto; }" in demo
+      and ".t { fill: var(--ink); font-size: calc(14.5px * var(--mock-scale)); font-weight: var(--mock-weight-strong); }" in demo
+      and ".d { fill: var(--muted); font-size: calc(12.5px * var(--mock-scale)); }" in demo
+      and ".cap { fill: var(--muted); font-size: calc(11.5px * var(--mock-scale)); }" in demo
+      and ".side { fill: var(--muted); font-size: calc(11.5px * var(--mock-scale)); }" in demo,
+      "flow diagram text scales with the typography vars")
+check('html[data-layout="freeform"] svg { font-weight: 400; }' in demo
+      and 'html[data-layout="freeform"] .t { font-size: 14.5px; font-weight: 600; }' in demo
+      and 'html[data-layout="freeform"] .d { font-size: 12.5px; }' in demo
+      and 'html[data-layout="freeform"] .cap { font-size: 11.5px; }' in demo
+      and 'html[data-layout="freeform"] .side { font-size: 11.5px; }' in demo,
+      "freeform layout keeps the map canvas text fixed")
+check('<html lang="en" data-layout="freeform">' in topo
+      and '<html lang="en" data-layout="freeform">' in text("docs/beluga-deep-v2.html")
+      and '<html lang="en" data-layout="freeform">' not in demo, "map samples mark the freeform layout")
+check("--mock-weight: 400;" in demo and "--mock-weight-strong: 600;" in demo and "--mock-scale: 1;" in demo,
+      "typography defaults")
+
+# Print rules: layout-only for every theme, print friendly is a normal light theme.
 ps = demo.find("@media print {")
 pe = demo.find("</style>", ps)
 pblock = demo[ps:pe] if ps >= 0 and pe > ps else ""
 check("#tb { display: none; }" in pblock, "print hides bar")
 check("@page { margin: 12mm; }" in pblock, "print page margin")
-check("break-inside: avoid" in pblock, "print break rule")
-check("print-color-adjust: exact" in pblock, "print color adjust")
-check("color-scheme: light !important;" in pblock, "print color scheme")
-check(demo.count("--print-bg: #FFFFFF;") == 1 and demo.count("--print-ink: #000000;") == 1
-      and demo.count("--print-muted: #333333;") == 1 and demo.count("--print-line: #9A9A9A;") == 1,
-      "one print palette")
-check("--page-bg: var(--print-bg) !important;" in pblock
-      and "--page-ink: var(--print-ink) !important;" in pblock
-      and "--accent: var(--print-ink) !important;" in pblock, "print tokens alias the palette")
+check("main { max-width: none; padding: 0; }" in pblock, "print removes the wrap width")
+check("section { break-inside: avoid; }" in pblock, "print break rule")
+check("print-color-adjust" not in demo, "no forced print color adjust")
+check("--print-bg" not in demo and "--print-ink" not in demo and "--print-muted" not in demo
+      and "--print-line" not in demo and "data-print" not in demo, "no print palette or state")
 check(not re.search(r"#[0-9a-fA-F]{3,6}", pblock), "print block has no literal colors")
-check("body { background: var(--page-bg) !important; color: var(--page-ink) !important; }" in pblock,
-      "print white page")
-check("h2 { background: transparent !important" not in pblock, "print title keeps the base rule")
-check(".loop { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-dasharray: 0.1 6; stroke-linecap: round; }" in demo,
-      "loop line style")
-check('html[data-print="on"] h2 {' not in demo, "no per-state title override")
-check(".card, .tag { fill: var(--card) !important; stroke: var(--line) !important; }" in pblock,
-      "print card fill")
-check(".t { fill: var(--ink) !important; }" in pblock, "print title ink")
-check(".d, .cap, .side { fill: var(--muted) !important; }" in pblock, "print muted ink")
-check(".arrow-a { stroke: var(--accent) !important; }" in pblock, "print accent arrow")
-check(".arrow, .dash, .loop { stroke: var(--muted) !important; }" in pblock, "print loop stroke")
+check("color-scheme" not in pblock and "background" not in pblock and "color:" not in pblock,
+      "print block leaves colors alone")
 
 # Theme table
 scripts = re.findall(r"<script>(.*?)</script>", demo, re.S)
@@ -238,15 +285,17 @@ if raw:
         themes = {}
 check(set(themes) == {"dark", "light"}, "theme table has two modes")
 DARK = ["harbor", "github", "solarized", "oledblack", "ayu"]
-LIGHT = ["vercel", "tokyonight", "cursor", "orng"]
+LIGHT = ["vercel", "tokyonight", "cursor", "orng", "print"]
 check(list(themes.get("dark", {})) == DARK, "five dark themes in order")
-check(list(themes.get("light", {})) == LIGHT, "four light themes in order")
+check(list(themes.get("light", {})) == LIGHT, "five light themes in order")
 for mode in ("dark", "light"):
     for name, t in themes.get(mode, {}).items():
         check(sorted(t) == ["accent", "bg", "card", "ink", "line", "muted"],
               "%s %s six tokens" % (mode, name))
         check(all(re.match(r"^#[0-9A-F]{6}$", v) for v in t.values()),
               "%s %s uppercase hex" % (mode, name))
+check(themes.get("light", {}).get("print") == {"bg": "#FFFFFF", "card": "#FFFFFF", "ink": "#000000",
+      "muted": "#333333", "line": "#9A9A9A", "accent": "#000000"}, "print theme fixed light values")
 
 # Default token blocks match the first theme of each mode
 root_css = re.search(r":root\s*\{(.*?)\}", demo, re.S).group(1)
@@ -257,42 +306,62 @@ for key, var in (("bg", "page-bg"), ("card", "card"), ("ink", "ink"),
                  ("muted", "muted"), ("line", "line"), ("accent", "accent")):
     check(one_hex(root_css, var) == cur.get(key, "").lower(), "vercel default " + var)
     check(one_hex(dark_css, var) == harb.get(key, "").lower(), "harbor default " + var)
+check(one_hex(root_css, "thumb") == "#cbcbcb" and one_hex(root_css, "thumb-line") == "#888888",
+      "light thumb tokens")
+check(one_hex(dark_css, "thumb") == "#2e2e2e" and one_hex(dark_css, "thumb-line") == "#777777",
+      "dark thumb tokens")
+check(re.search(r'<meta name="color-scheme" content="light dark">\n'
+                r'<meta name="darkreader-lock" content="">', demo.split("<style>")[0]) is not None,
+      "forced-dark opt-out metas in static head")
+check("color-scheme: only light;" in root_css and "color-scheme: only dark;" in dark_css
+      and "color-scheme: light;" not in root_css and "color-scheme: dark;" not in dark_css,
+      "color-scheme only pins the selected scheme")
 check("--mint" not in demo and "--page-mint" not in demo, "no mint token")
 check(".diagram" not in demo, "no per-section palette class")
 check(not re.search(r'\.d\d\s*\{', demo), "no palette slot rules")
 
 # Scripts and assets
-check(not re.search(r'<script[^>]+src=|<link\b|@import|https?://', demo), "no external assets")
+demo_plain = re.sub(r"<!--.*?-->", "", demo, flags=re.S)
+check(not re.search(r'<script[^>]+src=|<link\b|@import|https?://', demo_plain), "no external assets")
 check("localStorage" not in demo and "sessionStorage" not in demo, "no storage")
-check("setAttribute('data-theme'" in scripts[0], "head sets theme")
-for fn in ("function applyTheme", "function applyPrint", "function buildMenu",
-           "function syncMenus", "function closeMenus", "function inkOn",
-           "function adjustHex", "function syncSliders", "function stepOf",
-           "function setMode", "function setPrint"):
+check("setAttribute('data-theme'" in scripts[0] and "--mock-weight" in scripts[0]
+      and "--mock-scale" in scripts[0], "head boot sets theme and typography")
+check('meta[name="color-scheme"]' in scripts[0]
+      and "meta.setAttribute('content', scheme)" in scripts[0],
+      "boot syncs the color-scheme meta")
+check('var colorMeta = document.querySelector(\'meta[name="color-scheme"]\');' in script
+      and "colorMeta.setAttribute('content', mode)" in script,
+      "theme apply syncs the color-scheme meta")
+check("var ThemeEngine" in script and "var LinkState" in script and "var MenuBar" in script,
+      "render, link and bar scripts present")
+for fn in ("function apply", "function adjustColor", "function inkOn", "function parseWeight",
+           "function parseSize", "function readParams", "function pickQuery", "function syncLinks",
+           "function syncUrl", "function init", "function buildMenu", "function syncMenus",
+           "function closeMenus", "function closeAdjust", "function toggleMenu", "function menuKey",
+           "function setMode", "function setTheme", "function setValues", "function isManual"):
     check(fn in script, "bar script has " + fn[9:])
-check("--pick-ink" in script and "inkOn(accent)" in script, "menu pick ink derived")
+check("--pick-ink" in script and "inkOn(adjustColor(theme.accent, b, s))" in script, "menu pick ink derived")
 check("0.179" in script, "accent ink contrast threshold")
-check("parseInt(el.value, 10)" in script and "Math.max(-3, Math.min(3" in script,
-      "slider steps clamped")
-check("b * 0.08" in script and "s * 0.15" in script, "slider step factors")
-check(script.count("addEventListener('input'") == 2, "both sliders wired")
-check(script.count("syncSliders();") == 3, "sliders synced on load and on input")
-check("'--thumb': THUMB[mode].bg, '--thumb-line': THUMB[mode].line" in script,
-      "theme sets switch thumb per mode")
-check(script.count("'#2E2E2E'") == 1 and script.count("'#CBCBCB'") == 1,
+check("Math.max(-3, Math.min(3" in script and "parseInt(el.value, 10)" in script, "slider steps clamped")
+check("step * 0.08" in script and "step * 0.15" in script, "slider step factors")
+check(script.count("addEventListener('input'") == 4, "four sliders wired")
+check("setAttribute('data-mode', mode)" in script and "setAttribute('data-name', name)" in script,
+      "menu rows carry mode and name")
+check("state.bold !== 400 || state.size !== 16" in script, "typography syncs the history entry")
+check("'&bold=' + state.bold + '&size=' + state.size" in script, "links carry bold and size")
+check("'--thumb': THUMB[mode].bg" in script and "'#2E2E2E'" in script and "'#CBCBCB'" in script,
       "one switch thumb pair per mode")
 check("function menuKey" in script and "ArrowDown" in script and "Home" in script,
       "menu arrow keys")
 check("prefers-reduced-motion" in demo, "reduced motion rule")
 check("outline-offset: 1px" in demo, "focus ring inside the viewport")
-check('html[data-print="on"] { color-scheme: light; }' in demo, "print mode light color scheme")
 check("menuitemradio" in script, "menu rows are menuitemradio")
 check("prefers-color-scheme" in scripts[0] and "prefers-color-scheme" in script, "os preference read")
 check("if (!manual)" in script, "os follow until manual")
-check("setMode(savedMode" in script, "print restores saved mode")
-check("a.setAttribute('href', path + pickQuery() + '&via=1' + hash)" in script,
+check("setTheme('light', 'print')" in script, "print friendly row selects the print theme")
+check("a.setAttribute('href', path + pickQuery(state) + '&via=1' + hash)" in script,
       "links carry the arrival marker")
-check("pickQuery() + via + window.location.hash" in script
+check("pickQuery(state) + via + window.location.hash" in script
       and "/[?&]via=1\\b/.test(window.location.search)" in script,
       "history entry keeps the arrival marker")
 check("var nav = window.navigation" in script and "nav.canGoBack" in script,
@@ -307,14 +376,16 @@ check("window.history.back()" in script
 # Template
 check(tpl.count("<h1") == 1 and tpl.count('<p class="sub">') == 1
       and tpl.count("<footer></footer>") == 1, "template page copy slots and footer line")
-check("<section" not in tpl and tpl.count("<svg") == 6, "template no diagrams")
+tpl_plain = re.sub(r"<script>.*?</script>", "", tpl, flags=re.S)
+check("<section" not in tpl and tpl_plain.count("<svg") == 8, "template no diagrams")
 check("Diagram slot:" in tpl, "template diagram slot")
 check(re.search(r'<div id="tb".*?\n</div>', tpl, re.S).group(0) == tb,
       "template bar matches demo")
 check(re.findall(r"<script>(.*?)</script>", tpl, re.S) == scripts, "template scripts match demo")
 check(re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
       == re.search(r"<style>(.*?)</style>", demo, re.S).group(1), "template styles match demo")
-check(not re.search(r'<script[^>]+src=|<link\b|@import|https?://', tpl), "template no external assets")
+check(not re.search(r'<script[^>]+src=|<link\b|@import|https?://',
+                     re.sub(r"<!--.*?-->", "", tpl, flags=re.S)), "template no external assets")
 
 # Index shell: same bar, tokens and scripts, plus link cards and a documents table.
 istyles = re.findall(r"<style>(.*?)</style>", idx, re.S)
@@ -323,7 +394,11 @@ check(bool(istyles) and istyles[0] == re.search(r"<style>(.*?)</style>", demo, r
       "index shared style matches demo")
 check(len(istyles) == 2 and all(k in istyles[1] for k in (".grid {", ".entry {", ".glyph {", ".docs {")),
       "index grid, entry, glyph and docs styles")
-check(".sub { font-size: 15px; line-height: 1.5; }" in istyles[1], "index subtitle larger than the page subtitle")
+check(".sub { font-size: calc(15px * var(--mock-scale)); line-height: 1.5; }" in istyles[1],
+      "index subtitle larger than the page subtitle")
+check(".name { font-size: calc(16px * var(--mock-scale)); font-weight: var(--mock-weight-strong); }" in istyles[1]
+      and "font-size: calc(13.5px * var(--mock-scale));" in istyles[1],
+      "index cards and document tables follow the typography vars")
 check("table-layout: fixed" in istyles[1] and "width: 32%" in istyles[1],
       "index document columns fixed and shared")
 check(re.search(r'<div id="tb".*?\n</div>', idx, re.S).group(0) == tb,
@@ -353,19 +428,22 @@ if glyph:
         check(True, "index glyph parses")
     except Exception:
         check(False, "index glyph parses")
-check(not re.search(r'<script[^>]+src=|<link\b|@import|https?://', idx), "index no external assets")
+check(not re.search(r'<script[^>]+src=|<link\b|@import|https?://',
+                     re.sub(r"<!--.*?-->", "", idx, flags=re.S)), "index no external assets")
 for fn in ("function readParams", "function pickQuery", "function syncLinks"):
     check(fn in script, "bar script has " + fn[9:])
 check("window.location.search" in script and "/[?&]mode=(dark|light)\\b/" in scripts[0],
       "mode read from the link before paint")
-check(script.index("var startMode = readParams();") < script.index("buildMenu('dark-menu'"),
-      "params read before the menus are built")
-check("'?mode=' + (isDark() ? 'dark' : 'light')" in script
-      and "'&dark=' + chosen.dark" in script and "'&light=' + chosen.light" in script,
-      "link query carries mode and both picks")
-check("syncLinks();" in script, "theme change rewrites the links")
-check("function syncUrl" in script and "history.replaceState" in script
-      and script.count("syncUrl();") == 2, "theme change rewrites the history entry")
+check(script.index("var params = LinkState.readParams()") < script.index("MenuBar.init("),
+      "params read before the menu bar initializes")
+check("'?mode=' + (state.mode === 'dark' ? 'dark' : 'light')" in script
+      and "'&dark=' + state.dark" in script and "'&light=' + state.light" in script
+      and "'&bold=' + state.bold" in script and "'&size=' + state.size" in script,
+      "link query carries mode, both picks and typography")
+check("LinkState.syncLinks(state);" in script and "LinkState.syncLinks(MenuBar.getValues());" in script,
+      "theme change rewrites the links")
+check("function syncUrl(state)" in script and "history.replaceState" in script
+      and script.count("LinkState.syncUrl(state);") == 1, "theme change rewrites the history entry")
 
 # Pages index: the filled index shell served from docs.
 live = text("docs/index.html")
@@ -397,7 +475,8 @@ check(live.count('class="docs"') == 2 and ">Document<" in live and ">Covers<" in
 check('class="desc"' not in live and ".desc {" not in istyles[1], "pages index cards carry no description")
 check("localStorage" not in live and "sessionStorage" not in live, "pages index no storage")
 check(not hexes(live.split("<body>")[1].split("</main>")[0]), "pages index no hex colors in body")
-check(not re.search(r'<script[^>]+src=|<link\b|@import|https?://', live),
+check(not re.search(r'<script[^>]+src=|<link\b|@import|https?://',
+                     re.sub(r"<!--.*?-->", "", live, flags=re.S)),
       "pages index no external assets")
 for n, s in enumerate(re.findall(r'<svg class="glyph".*?</svg>', live, re.S)):
     try:
@@ -418,8 +497,9 @@ check(re.search(r'<div id="tb".*?\n</div>', samp, re.S).group(0) == tb,
 check(samp.count("<h1") == 1 and samp.count("<footer></footer>") == 1, "sample page structure and footer line")
 
 # SVGs, markers, geometry, budgets
-svgs = re.findall(r"<svg\b.*?</svg>", demo, re.S)
-check(len(svgs) == 7, "demo seven inline svgs")
+demo_markup = re.sub(r"<script>.*?</script>", "", demo, flags=re.S)
+svgs = re.findall(r"<svg\b.*?</svg>", demo_markup, re.S)
+check(len(svgs) == 9, "demo nine inline svgs")
 for n, s in enumerate(svgs):
     try:
         ET.fromstring(s)
@@ -572,11 +652,11 @@ check("the same result every run" in low and "small written part" in low and "on
 check("## Goals" in skill, "skill goals section")
 check("no external javascript" in low and "no javascript" not in low, "skill script rule")
 check("five dark names and four light names" in low, "skill theme count")
-check("print toggle labelled `print friendly`" in low, "skill print label")
-check("dark theme` and `light theme` foldouts" in low or "`dark theme` and `light theme`" in low,
-      "skill foldout labels")
+check("`print friendly` is the light theme `print`" in low, "skill print theme")
+check("one `theme` menu" in low and "five dark names and four light names" in low,
+      "skill theme menu labels")
 check("sections carry no class" in low, "skill no section colors")
-check("print theme" in low, "skill print mention")
+check("light theme `print`" in low, "skill print mention")
 check("head with the h2 title" in low, "skill section head")
 check("ascii only" in low, "skill ascii rule")
 check("diagram body in manual section 10" in low, "skill diagram body")
@@ -654,8 +734,8 @@ check('<section class="diagram' not in man and "<section>\n  <div class=\"head\"
 check("palette pair" not in man.lower(), "manual no palette pairs")
 check("--mint" not in man and "P0" not in man, "manual no mint or P0")
 check("lowercase in a console font" in man and "at least 360 px wide" in man, "manual title rule")
-check("auto width, 18 px high" in man, "manual print button size")
-check("68 px minimum width" in man, "manual theme button size")
+check("21 px high" in man and "at least 74 px wide" in man, "manual toolbar control sizes")
+check("28 px inset" in man and "780 px" in man, "manual toolbar inset and wrap breakpoint")
 check("role=\"menu\"" in man and "menuitemradio" in man, "manual menu markup")
 check("Escape closes the menu" in man, "manual escape close")
 check("Each mode remembers its own theme" in man, "manual mode memory")
@@ -680,6 +760,8 @@ check("do not work out spacing on paper or build a number table" in fm.lower()
       and "visual checking is the heart of freeform map mode" in fm.lower()
       and "flow pages stay predetermined by the grid" in fm.lower(),
       "map visual check rule")
+check('data-layout="freeform"' in fm and "leave the map canvas at its base sizes" in fm,
+      "map guide marks the freeform layout")
 check("take a close view at 100%" in fm.lower() and "restructure it" in fm.lower(),
       "map screenshot loop")
 check("gatehouse commands" in fm and "root folders" in fm and "<verb>" in fm,
@@ -751,16 +833,17 @@ check("<hr>\n<hr>\n<hr>\n\n## Install" in rd, "readme three rules above install"
 check("Windows" not in rd and "PowerShell" not in rd and "%USERPROFILE%" not in rd,
       "readme no os specifics")
 check("palettes.html" not in rd and "palette pair" not in rd, "readme no palette sheet")
-check("dark theme" in rd and "light theme" in rd, "readme theme foldouts")
+check("`theme` foldout" in rd and "five dark names" in rd and "four remaining light names" in rd,
+      "readme theme foldout")
 check("colour-vision impaired" in rd and "a few hundred tokens" in rd and "seven rows" in rd
       and "no extra setup" in rd and "instead of white text" in rd
       and "run, evaluate, compare, edit, repeat" in rd
       and "multiple sub-agent runs" in rd, "readme value bullets")
 check("gathers several finished diagrams and documents onto one page" in rd
       and rd.count("- Optional index page:") == 1, "readme index bullet")
-check("one of nine fixed themes" in rd and "nine installed themes" in rd, "readme theme count")
+check("one of ten fixed themes" in rd and "ten installed themes" in rd, "readme theme count")
 check("a map takes the canvas it needs" in rd.lower() and "6000 x 6000" in rd
-      and "each in one of the nine themes on a shared grey field" in rd.lower()
+      and "each in one of the ten themes on a shared grey field" in rd.lower()
       and "layout, canvas, theme and screenshot check rules" in rd.lower(),
       "readme map canvas, themes and check rules")
 check("## Readability and colour vision" in rd
@@ -770,7 +853,7 @@ check("## Readability and colour vision" in rd
 check("## Index page" in rd, "readme index section")
 check("agent-skill/index.html" in rd, "readme index shell")
 check("The skill is six files" in rd and "payload" not in rd, "readme six files")
-check("keeps the reader's pick" in rd, "readme theme carry")
+check("keeps the reader's state" in rd, "readme theme carry")
 check("one light screenshot" in rd.lower() and "no pdfs" in rd.lower(), "readme render rule")
 check("a few hundred tokens" in rd, "readme token figure")
 check("written part stays small" in man, "manual cost note")

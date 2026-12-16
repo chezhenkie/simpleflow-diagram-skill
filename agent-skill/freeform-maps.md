@@ -1,6 +1,6 @@
 # Freeform map mode
 
-A map page keeps the simpleflow shell and drops the flow grid. The toolbar, the themes, print and the class names stay; the 108 px pitch, the 470 px column, the split rows and the lane numbers do not apply.
+A map page keeps the simpleflow shell and drops the flow grid. The toolbar, the themes, print and the class names stay; the 108 px pitch, the 470 px column, the split rows and the lane numbers do not apply. Set `data-layout="freeform"` on the `html` element so the size and bold controls leave the map canvas at its base sizes and weights; page copy outside the SVG still follows them.
 
 Use it when the subject is a system rather than a sequence: components side by side, stacks or zones inside a host, a runtime container inside its stack, parent and child relations, ownership, or a process set where several paths exist at once. The map is judged by its topology, so the canvas takes the room the system needs and may grow tall, wide or very large. Visual checking is the engine of this mode: screenshot rounds find cramped gaps, collisions and weak composition far faster and with better results than planning spacing on paper. Flow pages stay predetermined by the grid and do not need this loop. The writing rules in SKILL.md hold for every label, note and caption.
 
@@ -35,7 +35,7 @@ When the viewBox is wider than the flow column, set that map page's `main` max-w
 
 Use grey layers from the theme's own values to make the drawing stand out: tint `var(--line)`, `var(--muted)` or `var(--page-bg)` with opacity in backdrops, bands, water or poster frames behind cards and tags. Theme tints carry through dark and light modes and add no new colour.
 
-A combined map can put several environments on one page. Each system takes one theme from the nine and draws it as a themed panel on a shared neutral grey field: the system's background, card fill, borders, text and accent come from the six values of that theme, so one theme stays whole inside one system. The six values come unchanged from the template's theme table. The shell toolbar, page title and section heads keep the page theme.
+A combined map can put several environments on one page. Each system takes one theme from the ten and draws it as a themed panel on a shared neutral grey field: the system's background, card fill, borders, text and accent come from the six values of that theme, so one theme stays whole inside one system. The six values come unchanged from the template's theme table. The shell toolbar, page title and section heads keep the page theme.
 
 When roles, owners or states crowd a drawing, split the map into two sections or move the detail to a table below the map. The table frees room on the drawing and keeps the map readable.
 
