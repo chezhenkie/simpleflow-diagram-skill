@@ -68,7 +68,7 @@ A folder of finished diagram pages and documents can open on one index page. `ag
 
 `fonts/` holds the Geist and Geist Mono typefaces used by the documentation. Each family folder carries its WOFF2 files as a zip (`fonts/geist/geist.zip` and `fonts/geist-mono/geist-mono.zip`), the SIL Open Font License 1.1 text, research notes and a self-contained font sheet (`fonts/geist/fontsheet-geist.html` and `fonts/geist-mono/fontsheet-geist-mono.html`) with its PNG preview (`fontsheet-geist.png` and `fontsheet-geist-mono.png`).
 
-Every font sheet embeds its faces as base64 data URIs into `@font-face` rules and opens as one standalone HTML file with no external font files. `fonts/fontsheet-template.html` is the single-family starting shell with `fonts/template-info.md` as its agent guide and `fonts/fontsheet-template.png` as its preview. `fonts/woff-fonts-readme.md` explains WOFF and WOFF2 for readers: versions, compression, `@font-face`, variable and static files, hinting, licensing and serving notes.
+Every font sheet embeds its faces as base64 data URIs into `@font-face` rules and opens as one standalone HTML file with no external font files. Font sheet HTML files are large because the static faces are embedded next to the variable faces. `fonts/fontsheet-template.html` is the single-family starting shell with `fonts/template-info.md` as its agent guide and `fonts/fontsheet-template.png` as its preview. `fonts/woff-fonts-readme.md` explains WOFF and WOFF2 for readers: versions, compression, `@font-face`, variable and static files, hinting, licensing and serving notes.
 
 <hr>
 <hr>
