@@ -1,6 +1,5 @@
 <img src="docs/readme-beluga-deep.png" alt="Beluga Deep freeform map poster built with simpleflow">
 
-<a href="https://chezhenkie.github.io/simpleflow-diagram-skill/"><img src="docs/readme-hero.png" alt="Card payment flow page split into four diagonal bands: harbor dark, vercel light, ayu dark and print friendly"></a>
 
 # simpleflow diagram
 
