@@ -9,16 +9,15 @@ An agent skill that turns a process into a flow diagram, or a system into a map,
 - Optional index page: gathers several finished diagrams and documents onto one page in sections by subject, with each card a glyph and a name. Demo: [GITHUB INDEX PAGE SIMPLE FLOW SKILL](https://chezhenkie.github.io/simpleflow-diagram-skill/).
 - Readability: the type scale and spacing are tuned for reading, flow pages share one grid and map pages share the shell and label rules, and the palettes are tuned for colour-vision impaired readers; dark themes use light grey instead of white text against contrast glare.
 - Consistency: one of ten fixed themes and the same shell on every page, with a fixed grid for flows and a freeform canvas for maps, so pages from different models match.
-- Testing: multiple sub-agent runs followed a fixed cycle of run, evaluate, compare, edit, repeat, and the defects became rules, budgets and checklist lines.
 - Diagram size: a flow has one main path of up to seven rows, with a fork or side boxes only where needed; a longer flow becomes a second diagram on the same page without reading the template again. A map takes the canvas it needs, from a small 1040-wide diagram to a 6000 x 6000 combined systems map or a 4K or 8K board for video and presentations.
 - Switching themes: light, dark and print friendly are one click away, and the choice carries into linked pages.
 - Checks: on a flow page one light screenshot after the read, plus one confirmation shot after a repair; a map page is checked from whole-map screenshots and 100% crops, fixing the layout and re-shooting until the spacing reads clean; no PDFs and no renders per theme.
 
 ## Readability and colour vision
 
-- [color-vision impaired theme corrections](https://chezhenkie.github.io/simpleflow-diagram-skill/color-vision-audit-comparison.html)
+- [colour vision audit](https://chezhenkie.github.io/simpleflow-diagram-skill/color-vision-audit-comparison.html)
 
-The direct link to the palette corrections under colour vision simulation.
+The direct link to the contrast ratios under colour vision simulation.
 
 ## Themes - OS mode following
 
@@ -163,7 +162,7 @@ Run from the repo root:
 python testing-tools/check.py
 ```
 
-The script runs 525 static checks and covers ASCII and LF endings, the theme table, embedded fonts and typography vars, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
+The script runs 524 static checks and covers ASCII and LF endings, the theme table, embedded fonts and typography vars, SVG geometry, that the template and demo agree, the page validator on the demo, and the toolbar script. Python 3 and Node are required.
 
 ## Limits
 

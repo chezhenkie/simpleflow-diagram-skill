@@ -449,7 +449,7 @@ qQMzrR5tbWvkVyFLexjil1R0R74L0wLvDs5BeqpifVtYeGeNs7/v73x3NE/dacJXVrue1cG8G31bmimc
   --page-line:#C9CCD1;
   --card:#FFFFFF;
   --accent:#9A6400;
-  --pick-ink:#000000;
+  --pick-ink:#FFFFFF;
   --tb-ink:#4E545C;
   --tb-line:#C9CCD1;
   --thumb:#CBCBCB;
@@ -692,7 +692,7 @@ footer          empty, draws the closing rule; text is optional</code></pre>
 <p>A theme is six values: <code>bg</code> page, <code>card</code> card and tag fill, <code>ink</code> page text and card titles, <code>muted</code> descriptions, captions, connectors, footer and toolbar ink, <code>line</code> card and tag borders and toolbar lines, <code>accent</code> title rule, focus border and action arrow.</p>
 <p>Ten themes ship in the template: five dark and five light. Dark: <code>harbor</code>, <code>github</code>, <code>solarized</code>, <code>oledblack</code>, <code>ayu</code>. Light: <code>vercel</code>, <code>tokyonight</code>, <code>cursor</code>, <code>orng</code>, <code>print</code>. Light opens on <code>vercel</code>, dark on <code>harbor</code>. <code>print friendly</code> is the light theme <code>print</code> with <code>#FFFFFF</code> page and card, <code>#000000</code> ink and accent, <code>#333333</code> muted and <code>#9A9A9A</code> line.</p>
 <p>The nine names are shared with the foton md html converter for interoperability; the six values are not. Both tools ship <code>print</code> as a tenth light theme. Each tool tunes and applies its own table for its page, and the toolbars differ: the converter has a serif switch and sets running text, while a diagram page has no serif switch and carries cards and captions. The two tables stay apart; never copy one into the other or align them value by value.</p>
-<p>Five mark pairs keep a small shortfall under colour-vision simulation and are accepted deviations: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.</p>
+<p>Five mark pairs keep a small shortfall under colour-vision simulation: vercel accent on page 2.91:1, tokyonight accent on card 2.97:1, tokyonight checked label 4.31:1, orng checked label 4.00:1 and harbor line on card 2.89:1. The focus card still reads by 2 px width, the other line marks clear 3:1 and the labels are text. Do not retune these tokens without an explicit request.</p>
 <ul>
 <li>The agent does not pick, mix or author colors. The theme script in <code>template.html</code> writes the six values as CSS custom properties.</li>
 <li>A diagram carries no colors of its own: no class on a section, no per-section token block, no inline <code>fill</code> or <code>stroke</code> with a color value. A freeform map page with several systems may scope one theme&#39;s six values per system wrapper; <code>freeform-maps.md</code> holds that exception.</li>
@@ -883,20 +883,20 @@ viewBox height  tag y + 32, or last card top + 102 without a tag</code></pre>
 <h2 id="12-checklist"><span class="num">12</span>12. Checklist</h2>
 <div class="rule"></div>
 <ul>
-<li>[ ] ASCII only, LF endings, straight quotes, hyphen for dashes.</li>
-<li>[ ] One main, one h1, one sub, one empty footer that draws the closing rule; the h2 reads <code>subject: outcome</code> in lowercase.</li>
-<li>[ ] One or more sections, each with a head, a note and one SVG; <code>role=&quot;img&quot;</code> and an aria-label on the SVG; no fixed width or height.</li>
-<li>[ ] Main column x=300 width 470, or two 222 cards at 300 and 548; pitch 108, height 70; viewBox <code>0 0 1040 H</code>; card and tag corners rx 3.</li>
-<li>[ ] Arrows and captions: one arrow at x=535 in a row gap, caption at x=549 at y+18; split arrows at 411 and 659, captions at 425 and 673; a merge back into one 470 card keeps the 411 and 659 pair, captions optional; if one branch ends, the gap holds one arrow at 535.</li>
-<li>[ ] Title at +26, descriptions at +44 and +59, a third line at +74 only on a 90/100 side card; text at x+18, or x+16 on a side box; one title per card.</li>
-<li>[ ] Budgets: written three under, main 62, split 25, side 25 or 23, title 21, caption 39 or 15, tag 75; the hard limits stay main 65, split 28, side 28 or 26, title 24 on every card, caption 42 or 18, tag 78.</li>
-<li>[ ] Up to seven main rows; side boxes 210 at x=40 and 220 at x=800, 70/90/100 high on a row or 20 lower; a side stub uses mid at top + h/2 and stops 10 px before the main card or 4 px before the side box.</li>
-<li>[ ] One focus card, zero to two accent connectors (<code>arrow-a</code>); <code>arrow</code> and <code>dash</code> use the muted marker, <code>arrow-a</code> the accent marker; <code>dash</code> for sides, <code>loop</code> for returns.</li>
-<li>[ ] Loop lanes at 226/206/186/166 and 824/844/864/884, four segments and upward, free marks, path before the cards; loop label 12 characters.</li>
-<li>[ ] Tag optional at 300, 470 wide, 26 high, last top + 98 with viewBox at tag y + 32, or last top + 102; tag text at y+17.</li>
-<li>[ ] Marker ids unique on the page, prefixed by section, and defined for every arrowhead.</li>
-<li>[ ] One theme for the page, no section class, no per-diagram colors; two inline scripts, template copied byte for byte; no external assets, network URLs or storage.</li>
-<li>[ ] Written part checked by reading; one light shot after the read, one repair edit and one confirmation shot; the page opened once for the user; no per-page theme, menu or print pass.</li>
+<li><input type="checkbox" disabled> ASCII only, LF endings, straight quotes, hyphen for dashes.</li>
+<li><input type="checkbox" disabled> One main, one h1, one sub, one empty footer that draws the closing rule; the h2 reads <code>subject: outcome</code> in lowercase.</li>
+<li><input type="checkbox" disabled> One or more sections, each with a head, a note and one SVG; <code>role=&quot;img&quot;</code> and an aria-label on the SVG; no fixed width or height.</li>
+<li><input type="checkbox" disabled> Main column x=300 width 470, or two 222 cards at 300 and 548; pitch 108, height 70; viewBox <code>0 0 1040 H</code>; card and tag corners rx 3.</li>
+<li><input type="checkbox" disabled> Arrows and captions: one arrow at x=535 in a row gap, caption at x=549 at y+18; split arrows at 411 and 659, captions at 425 and 673; a merge back into one 470 card keeps the 411 and 659 pair, captions optional; if one branch ends, the gap holds one arrow at 535.</li>
+<li><input type="checkbox" disabled> Title at +26, descriptions at +44 and +59, a third line at +74 only on a 90/100 side card; text at x+18, or x+16 on a side box; one title per card.</li>
+<li><input type="checkbox" disabled> Budgets: written three under, main 62, split 25, side 25 or 23, title 21, caption 39 or 15, tag 75; the hard limits stay main 65, split 28, side 28 or 26, title 24 on every card, caption 42 or 18, tag 78.</li>
+<li><input type="checkbox" disabled> Up to seven main rows; side boxes 210 at x=40 and 220 at x=800, 70/90/100 high on a row or 20 lower; a side stub uses mid at top + h/2 and stops 10 px before the main card or 4 px before the side box.</li>
+<li><input type="checkbox" disabled> One focus card, zero to two accent connectors (<code>arrow-a</code>); <code>arrow</code> and <code>dash</code> use the muted marker, <code>arrow-a</code> the accent marker; <code>dash</code> for sides, <code>loop</code> for returns.</li>
+<li><input type="checkbox" disabled> Loop lanes at 226/206/186/166 and 824/844/864/884, four segments and upward, free marks, path before the cards; loop label 12 characters.</li>
+<li><input type="checkbox" disabled> Tag optional at 300, 470 wide, 26 high, last top + 98 with viewBox at tag y + 32, or last top + 102; tag text at y+17.</li>
+<li><input type="checkbox" disabled> Marker ids unique on the page, prefixed by section, and defined for every arrowhead.</li>
+<li><input type="checkbox" disabled> One theme for the page, no section class, no per-diagram colors; two inline scripts, template copied byte for byte; no external assets, network URLs or storage.</li>
+<li><input type="checkbox" disabled> Written part checked by reading; one light shot after the read, one repair edit and one confirmation shot; the page opened once for the user; no per-page theme, menu or print pass.</li>
 </ul>
 <h2 id="13-toolbar-and-modes"><span class="num">13</span>13. Toolbar and modes</h2>
 <div class="rule"></div>

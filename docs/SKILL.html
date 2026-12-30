@@ -449,7 +449,7 @@ qQMzrR5tbWvkVyFLexjil1R0R74L0wLvDs5BeqpifVtYeGeNs7/v73x3NE/dacJXVrue1cG8G31bmimc
   --page-line:#C9CCD1;
   --card:#FFFFFF;
   --accent:#9A6400;
-  --pick-ink:#000000;
+  --pick-ink:#FFFFFF;
   --tb-ink:#4E545C;
   --tb-line:#C9CCD1;
   --thumb:#CBCBCB;
@@ -666,7 +666,7 @@ pre code{background:none;color:inherit;border:0;padding:0}
     <h1 id="simpleflow-diagram">simpleflow diagram</h1>
   </header>
   <main>
-<p>One self-contained <code>.html</code> page per topic, or one page with several diagrams. Start from <a href="template.html">template.html</a>: the layout, the themes, the mode switch and the print view are already in it. A folder of finished pages and documents can open on <a href="index.html">index.html</a>, a second template with link cards and a document table.</p>
+<p>One self-contained <code>.html</code> page per topic, or one page with several diagrams. Start from <a href="https://github.com/chezhenkie/simpleflow-diagram-skill/blob/main/agent-skill/template.html">template.html</a>: the layout, the themes, the mode switch and the print view are already in it. A folder of finished pages and documents can open on <a href="index.html">index.html</a>, a second template with link cards and a document table.</p>
 <h2 id="page-types"><span class="num">1</span>Page types</h2>
 <div class="rule"></div>
 <ul>
@@ -676,9 +676,9 @@ pre code{background:none;color:inherit;border:0;padding:0}
 </ul>
 <h2 id="freeform-map-mode"><span class="num">2</span>freeform map mode</h2>
 <div class="rule"></div>
-<p>A map page starts from <code>template.html</code> and drops the flow grid. Use it when the subject is a system rather than a sequence: stacks or zones inside a host, a runtime container inside its stack, components side by side, a core with its clients. The map is judged by its topology, so the canvas takes the room the subject needs: spread out in height first, widen when columns need it, and use a larger board for a combined systems map or a video or presentation frame. Several systems on one page may each carry one theme from the nine on a grey field.</p>
+<p>A map page starts from <code>template.html</code> and drops the flow grid. Use it when the subject is a system rather than a sequence: stacks or zones inside a host, a runtime container inside its stack, components side by side, a core with its clients. The map is judged by its topology, so the canvas takes the room the subject needs: spread out in height first, widen when columns need it, and use a larger board for a combined systems map or a video or presentation frame. Several systems on one page may each carry one theme from the ten on a grey field.</p>
 <p>Visual checking is central to map pages. The rendered screenshot at 100% is the measurement, and whole-map screenshot rounds find cramped gaps, collisions and weak composition far faster than spacing arithmetic. Flow pages stay predetermined by the grid and do not need this loop.</p>
-<p>The writing rules below hold for every label, note and caption. <a href="freeform-maps.md">freeform-maps.md</a> carries the layout, theme and check rules, and manual section 15 holds the runtime container and label box rules.</p>
+<p>The writing rules below hold for every label, note and caption. <a href="freeform-maps.html">freeform-maps.html</a> carries the layout, theme and check rules, and manual section 15 holds the runtime container and label box rules.</p>
 <h2 id="goals"><span class="num">3</span>Goals</h2>
 <div class="rule"></div>
 <ul>
@@ -687,7 +687,7 @@ pre code{background:none;color:inherit;border:0;padding:0}
 <li>One pass. No colour or layout decisions, no second draft.</li>
 </ul>
 <p>Do not choose colors or restyle controls; the page follows whichever theme the reader picks.</p>
-<p>The full contract lives in <a href="style-manual.md">style-manual.md</a>. <a href="demo.html">demo.html</a> is the same template with one filled diagram.</p>
+<p>The full contract lives in <a href="style-manual.html">style-manual.html</a>. <a href="demo.html">demo.html</a> is the same template with one filled diagram.</p>
 <h2 id="writing-rules"><span class="num">4</span>Writing rules</h2>
 <div class="rule"></div>
 <p>The page copy follows these writing rules: the subtitle, the group names, the entry names, the document rows, the labels and a footer where one is used. They hold for this skill, its manual, the README, the changelog and every page it writes.</p>
@@ -711,10 +711,8 @@ pre code{background:none;color:inherit;border:0;padding:0}
 <li>Keep the grid in manual section 5: main column, pitch, card heights, tag, side boxes, split row and merge.</li>
 <li>Fill text within the manual section 6 budgets, written three characters under each limit.</li>
 <li>Mark one focus card and zero to two accent connectors per diagram. Solid for the main path, dashed for side channels, dotted for returns.</li>
-<li>Check the written part by reading it once, by eye, against the manual section 12 checklist; manual section 11 holds the check rules. On a page that already holds a diagram, read only the new section. Take one light screenshot with <code>?mode=light</code> after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives it is named in the reply to the user; take one confirmation shot and stop.</li>
-</ol>
-<p>A map page follows the Check in freeform-maps.md: take whole-map screenshots in light mode, inspect the complete image and 100% crops, fix layout defects by moving or resizing boxes or the canvas, and re-shoot until the rendering reads clean. Open the page once when it is done; if it is already open, let the user refresh.</p>
-<ol>
+<li>Check the written part by reading it once, by eye, against the manual section 12 checklist; manual section 11 holds the check rules. On a page that already holds a diagram, read only the new section. Take one light screenshot with <code>?mode=light</code> after the read. Every defect the read or the shot shows gets one repair edit, and a defect that survives it is named in the reply to the user; take one confirmation shot and stop.
+A map page follows the Check in freeform-maps.md: take whole-map screenshots in light mode, inspect the complete image and 100% crops, fix layout defects by moving or resizing boxes or the canvas, and re-shoot until the rendering reads clean. Open the page once when it is done; if it is already open, let the user refresh.</li>
 <li>After the user has viewed the page, ask whether the diagram file can be deleted. Do not delete it unasked.</li>
 </ol>
 <h2 id="themes-and-modes"><span class="num">6</span>Themes and modes</h2>

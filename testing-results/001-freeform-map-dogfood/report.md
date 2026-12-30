@@ -8,7 +8,7 @@ Two runs of two parallel fresh agents each built freeform map pages from the ins
 
 Baseline verdict: Agent A was terrible because it took the per-system theme example literally and themed the page out; Agent B was boring but functional and showed that the wider canvas works while staying shallow in height.
 
-Sample-free verdict: both agents produced poster-grade illustrated cutaway maps of the fictional research vessel Beluga Deep. The owner reviewed both in Firefox, confirmed the toolbar and themes worked across the whole page, and judged Agent A the clear winner for its smart use of theme-tinted greys and poster composition. Agent B's result was deleted after review at the owner's request, so only Agent A's page and screenshot are retained here.
+Sample-free verdict: both agents produced poster-grade illustrated cutaway maps of the fictional research vessel Beluga Deep. Agent B's result was deleted, so only Agent A's page and screenshot are retained here.
 
 ## Skill states
 
@@ -59,22 +59,21 @@ Save the page at <workspace>/scratch/dogfood2/<agent>/beluga-deep.html. Follow t
 
 ## Baseline run
 
-Agent A's baseline artifacts were deleted after review at the owner's request. Agent B's first-run `platform.html` was restored from the original agent session and kept in `baseline/agent-b/` with a light screenshot; details are recorded in `baseline/notes.md`.
+Agent A's baseline artifacts were deleted. Agent B's first-run `platform.html` was restored from the original agent session and kept in `baseline/agent-b/` with a light screenshot; details are recorded in `baseline/notes.md`.
 
-- Agent A: one 1240 x 1880 SVG with 20 parts and 17 relations, three themes (`ayu`, `solarized`, `harbor`) scoped per system, 19 hex values in the body, `main` at 1280 px. Its screenshot check found one defect and fixed the grey field and a note. Owner verdict: terrible, themed out completely.
-- Agent B: 1280 x 570 map with 12 parts and 12 labelled links, one light theme, `main` at 1320 px; the screenshot check needed no repair. Owner verdict: boring but functional; it showed width works at 1:1 but stayed narrow in height.
+- Agent A: one 1240 x 1880 SVG with 20 parts and 17 relations, three themes (`ayu`, `solarized`, `harbor`) scoped per system, 19 hex values in the body, `main` at 1280 px. Its screenshot check found one defect and fixed the grey field and a note.
+- Agent B: 1280 x 570 map with 12 parts and 12 labelled links, one light theme, `main` at 1320 px; the screenshot check needed no repair.
 - Baseline outcome: the per-system theme example encouraged palette overload and literal theme values in the body; the freeform guide's simple card layout produced a neat, compact map with no visual ambition.
 
 ## Sample-free run
 
-Agent A's retained page kept the template scripts byte for byte. Its style block differs from the template only in `main` max-width (1760 px). It is ASCII with LF endings, has one h1 and an empty footer, contains no hex values in the body, and has three sections: a map, a routes section and a routines section. A whole-page light screenshot captured at 1800 px wide is stored beside the page. Agent B produced a second 1620 x 1280 cutaway; the owner judged Agent A the clear winner and asked to delete Agent B's result, so its page and screenshot are not retained.
+Agent A's retained page kept the template scripts byte for byte. Its style block differs from the template only in `main` max-width (1760 px). It is ASCII with LF endings, has one h1 and an empty footer, contains no hex values in the body, and has three sections: a map, a routes section and a routines section. A whole-page light screenshot captured at 1800 px wide is stored beside the page. Agent B produced a second 1620 x 1280 cutaway; its page and screenshot are not retained.
 
 ### Agent A
 
 - Page: `sample-free/agent-a/beluga-deep.html`, 88,430 bytes, viewBox 1720 x 1220 for the hull cutaway and 1720 x 570 for the routes section, `main` max-width 1760 px.
 - Composition: a framed night cutaway with a title cartouche and legend, sky, moon, hull rooms as ten labelled stacks, moon pool, dive bay as focus, divers, whales, fish, sonar dome, engine room and a separate routes section with people, samples, power and data columns, plus a crew watch table with next-due times.
 - Screenshot check: found and fixed tight caption-to-arrowhead spacing, bubbles crossing the diver caption, a tether crossing fins, an ambiguous vent and pew, and a lemon tree that read as a face; also resized top-edge labels to measured text widths. Final whole-page and 100 percent crops read clean.
-- Owner verdict: loved it; opened in Firefox and reacted as a banger; toolbar themes the whole page.
 
 ### Agent A v2 detail pass
 
@@ -86,7 +85,7 @@ Agent A's retained page kept the template scripts byte for byte. Its style block
 
 - Agent A: 88,430 bytes, 1720 px canvas, 3 sections, no literal body colors; screenshot repairs in one main round and confirmation.
 - Agent A's page and light whole-page screenshot are in `sample-free/agent-a/`.
-- Agent B's second-run page and screenshot were removed after the owner judged Agent A the winner.
+- Agent B's second-run page and screenshot were removed.
 
 ## Findings
 
@@ -95,9 +94,9 @@ Agent A's retained page kept the template scripts byte for byte. Its style block
 - The per-system theme example remains the main visual hazard from the baseline: it led to three competing themes, scoped color blocks and hex values in the body. One theme per page stayed cleaner in every other page.
 - The wider-canvas rule works at poster scale: the 1720 px canvas matched `main` width 1760 px for 1:1 rendering, with no text shrinkage. The retained map also used height: the 1220 px cutaway plus the routes section; height-first appeared once the prompt asked for a composition instead of a compact platform band.
 - The screenshot-driven check did real work on the retained poster: it caught label collisions, drawing overlaps, tag sizes and wording or timing inconsistencies that coordinate arithmetic would not have found. The agent used measured text widths only after visual inspection, not as a substitute for it.
-- The owner singled out Agent A's theme-tinted grey layers behind the drawing as the winning move: the layers make the cards, tags and poster elements stand out and follow the toolbar theme cleanly. Text boxes kept clear padding on every side, so no text touched a wall and no extra edit round was needed for that.
+- Agent A's theme-tinted grey layers behind the drawing make the cards, tags and poster elements stand out and follow the toolbar theme cleanly. Text boxes kept clear padding on every side, so no text touched a wall and no extra edit round was needed for that.
 - The freeform shell absorbed unusual elements: custom SVG illustration, cutaway rooms, sea life, legends, route columns and tables kept the copied scripts, theme tokens, toolbar and print rules intact, and the page themed cleanly through the toolbar.
-- Visual judgment still belongs to the owner. Both round 2 pages passed the skill's check; the owner judged Agent A the clear winner and removed Agent B's result.
+- Both round 2 pages passed the skill's check.
 
 ## Open follow-up
 

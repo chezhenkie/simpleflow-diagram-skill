@@ -2,11 +2,11 @@
 
 ## Summary
 
-Nine runs on the five-file skill at the time of the test, all with a bare task prompt and Windows Firefox: five build one DNS diagram on a page, four build three diagrams on one page. A one-diagram page takes 98.5 s, 9.4 turns and 41,642 end context, with 5 of 5 pages passing the validator. A three-diagram page takes 125.3 s, 11.5 turns and 48,732 end context, 4 of 4 passing. Two extra diagrams add 26.8 s, 2.1 turns and 7,089 context, so end context grows 17 percent while wall time grows 27 percent and a diagram costs 41.8 s instead of 98.5 s.
+Nine runs on the five-file skill, all with a bare task prompt and Windows Firefox: five build one DNS diagram on a page, four build three diagrams on one page. A one-diagram page takes 98.5 s, 9.4 turns and 41,642 end context, with 5 of 5 pages passing the validator. A three-diagram page takes 125.3 s, 11.5 turns and 48,732 end context, 4 of 4 passing. Two extra diagrams add 26.8 s, 2.1 turns and 7,089 context, so end context grows 17 percent while wall time grows 27 percent and a diagram costs 41.8 s instead of 98.5 s.
 
 End context is the figure the agent interface shows in its footer: the input plus the cached prefix of the last request. It stays between 38 and 56k in every run, 4 to 6 percent of a million-token window.
 
-The trials that shaped the workflow, each against its own comparison, so the percentages do not add:
+The trials, each against its own comparison, so the percentages do not add:
 
 | Change | Reduction |
 |---|---|
@@ -20,7 +20,7 @@ The trials that shaped the workflow, each against its own comparison, so the per
 
 The one-diagram prompt: draw the DNS lookup flow as a simpleflow diagram, save it at the given path, open it once in the running Firefox. The three-diagram prompt names DNS lookup, TLS handshake and HTTP request on one page. No prompt asks for a report, a list of checks or a defect hunt, and no run is touched while it works.
 
-Five agents ran the one-diagram task in separate folders and four ran the three-diagram task, all in parallel. Instructions, model and skill were identical within each set; only the destination path differed. A maintainer ran the validator after each run, since the validator is a tool outside the skill:
+Five agents ran the one-diagram task in separate folders and four ran the three-diagram task, all in parallel. Instructions, model and skill were identical within each set; only the destination path differed. The validator is a tool outside the skill:
 
 ```sh
 python testing-tools/validate.py <page>.html agent-skill/template.html
@@ -51,17 +51,16 @@ The spread is 2.06x in wall time and 1.20x in end context. f1 is the slow end at
 | e4 | 128.5 | 10 | 48,993 | pass 586 |
 | Mean | 125.3 | 11.5 | 48,732 | 4/4 |
 
-Three diagrams per page lower the cost of a diagram to 41.8 s, against 98.5 s for a page of one, because the manual and template read are paid once. End context rises by only 7,089 tokens, about a fifth, which is the section bodies and captions; the diagram bodies are small beside the 21 KB manual.
+Three diagrams per page lower the cost of a diagram to 41.8 s, against 98.5 s for a page of one, because the manual and template read are paid once. End context rises by only 7,089 tokens, about a fifth, which is the section bodies and captions; the diagram bodies are small beside the style manual.
 
-The 4 of 4 result follows the merge rule, the three-character budget margin and the one-repair cap. The round before them, on the same task, had four runs with two failures: a merge drawn as two arrows that the validator refused, and side-card lines one character over budget. Both are now contract, and the margin is what a read can see.
+The 4 of 4 result follows the merge rule, the three-character budget margin and the one-repair cap. The margin is what a read can see.
 
 ## Final state
 
-- Skill at the time of the runs: five files, no executable, no runtime, installed copy matching the repository. The current skill has six files and includes freeform map mode.
-- Static checks at the time of the runs: 397, zero failures. Toolbar harness: ok. Demo validator: 245, zero failures. The current repository has 525 static checks and 257 demo validator checks.
-- Nine test pages passed; the run before the merge and margin rules had two failures of four.
+- The current skill has six files and includes freeform map mode.
+- The current repository has 524 static checks and 257 demo validator checks.
+- Nine test pages passed.
 - No per-page browser pass. The template is checked in the repository, the written part is read once, the page is opened once.
-- The test pages were removed after the figures were recorded; this report is the record.
 
 ## Limits
 
@@ -69,7 +68,6 @@ The 4 of 4 result follows the merge rule, the three-character budget margin and 
 - The three-diagram arm has no fresh-page comparison inside this round; the marginal figures come from the two means.
 - End context is the last request's prompt, not the sum of every turn; the two are kept apart.
 - The validator is a maintainer tool; the skill neither reads nor runs it.
-- The 360 px toolbar and the head-script theme application were open template findings at the time of the runs, as were the text contrast shortfalls against the accepted mark deviations.
 
 ## One run
 
@@ -79,5 +77,5 @@ The prompt for the page below, with the destination shortened:
 Draw the DNS lookup flow as a simpleflow diagram. Save it as dns.html in the workspace. Then open it once as a new tab in the Firefox that is already running. No second browser, no screenshots, no validator, no report. Reply with the file path only.
 ```
 
-The page the agent wrote is `sample-one-diagram.html`, embedded at the end of this document. It is the f4 run: 67.5 s, 8 turns, 38,384 end context, 254 checks.
+The page the agent wrote is [sample-one-diagram.html](sample-one-diagram.html). It is the f4 run: 67.5 s, 8 turns, 38,384 end context, 254 checks.
 
